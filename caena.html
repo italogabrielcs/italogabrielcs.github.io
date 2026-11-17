@@ -120,7 +120,7 @@
           <i class="fa-solid fa-cloud-arrow-up text-emerald-400"></i> Firebase Sincronizado
         </span>
          <span class="hidden md:inline-flex items-center gap-1.5 text-caena-gold bg-caena-gold/10 px-2.5 py-1 rounded-md border border-caena-gold/20 font-mono font-bold">
-          v1.16.0
+          v1.15.1
         </span>
       </div>
 
@@ -275,7 +275,7 @@
              <h3 class="font-display text-xl font-bold text-white flex items-center gap-2">
                <i class="fa-solid fa-box-open text-emerald-400"></i> Inventário Geral de Componentes
              </h3>
-             <p class="text-xs text-slate-400 mt-1">Lista consolidada de peças e os projetos que as requisitaram (com suas quantidades).</p>
+             <p class="text-xs text-slate-400 mt-1">Lista consolidada de peças e os projetos que as requisitaram.</p>
            </div>
            <button onclick="exportInventoryTXT()" class="gradient-tech text-slate-950 font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-2 shadow-lg transition">
              <i class="fa-solid fa-download"></i> Exportar Lista (.txt)
@@ -315,8 +315,8 @@
                   <p class="text-[11px] font-mono uppercase tracking-wider text-caena-gold mb-1 flex items-center gap-1.5"><i class="fa-solid fa-bullseye"></i> Problema Real & Impacto Vital:</p>
                   <p id="activeProjectProblem" class="text-slate-200 text-sm leading-relaxed"></p>
                 </div>
-                <div class="flex flex-col gap-2 pt-1">
-                  <span class="text-xs font-mono text-slate-400"><i class="fa-solid fa-microchip text-caena-orange mr-1"></i>Componentes e Quantidades:</span>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <span class="text-xs font-mono text-slate-400 mr-1"><i class="fa-solid fa-microchip text-caena-orange mr-1"></i>Componentes:</span>
                   <div id="activeTeamComponents" class="flex flex-wrap gap-1.5"></div>
                 </div>
               </div>
@@ -380,7 +380,7 @@
           <button onclick="toggleLogForm()" class="gradient-tech text-slate-950 font-display font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-md flex items-center gap-2 transition"><i class="fa-solid fa-plus"></i> Registrar Aula</button>
         </div>
 
-        <form id="classLogForm" onsubmit="handleSaveClassLog(event)" class="glass-card rounded-2xl p-5 space-y-4 border border-caena-orange/40 hidden">
+        <form id="classLogForm" onsubmit="handleSaveClassLog(event)" class="glass-card rounded-2xl p-5 space-y-4 border border-caena-orange/40">
           <div class="flex items-center justify-between border-b border-white/10 pb-3">
             <h3 class="font-display font-bold text-base text-white flex items-center gap-2"><i class="fa-solid fa-pen-nib text-caena-orange"></i> Novo Registro para <span id="logFormTeamName" class="text-caena-gold"></span></h3>
             <input type="hidden" id="editingLogId" value="" />
@@ -416,7 +416,7 @@
             </div>
           </div>
           <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="toggleLogForm()" class="px-4 py-2 rounded-xl bg-white/5 text-xs font-semibold text-slate-300">Cancelar</button>
+            <button type="button" onclick="resetClassLogForm()" class="px-4 py-2 rounded-xl bg-white/5 text-xs font-semibold text-slate-300">Limpar</button>
             <button type="submit" class="gradient-tech text-slate-950 font-display font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg flex items-center gap-2"><i class="fa-solid fa-floppy-disk"></i> <span id="logSubmitBtnText">Salvar Registro</span></button>
           </div>
         </form>
@@ -439,7 +439,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
       <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full gradient-tech"></span><span class="font-display font-bold text-white">Inclusão Tech 2026.2 • CAENA</span></div>
       <div class="flex items-center gap-4">
-        <span class="text-caena-gold font-mono font-bold">v1.16.0</span>
+        <span class="text-caena-gold font-mono font-bold">v1.15.1</span>
         <span class="hidden sm:inline">•</span>
         <span>Gestão de Projetos Finais de Robótica</span>
       </div>
@@ -475,14 +475,11 @@
         </div>
         
         <div>
-          <div class="flex items-center justify-between mb-2">
-             <label class="block text-xs font-mono text-slate-300">Componentes e Quantidades</label>
-             <span class="text-[9px] text-slate-400 bg-white/5 px-2 py-0.5 rounded border border-white/10">Defina o nº de unidades necessárias</span>
-          </div>
-          <div id="modalComponentsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-3"></div>
+          <label class="block text-xs font-mono text-slate-300 mb-2">Componentes Utilizados</label>
+          <div id="modalComponentsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs mb-2"></div>
           <div class="flex gap-2">
-            <input type="text" id="newComponentInput" placeholder="Outro componente? Digite..." class="flex-1 rounded-lg bg-caena-surface border border-caena-border px-3 py-2 text-xs text-white focus:outline-none focus:border-caena-orange">
-            <button type="button" onclick="addNewComponent()" class="px-4 py-2 rounded-lg bg-caena-orange/20 text-caena-gold hover:bg-caena-orange hover:text-slate-900 transition text-xs font-bold">Adicionar à lista</button>
+            <input type="text" id="newComponentInput" placeholder="Outro componente? Digite..." class="flex-1 rounded-lg bg-caena-surface border border-caena-border px-3 py-1.5 text-xs text-white focus:outline-none focus:border-caena-orange">
+            <button type="button" onclick="addNewComponent()" class="px-3 py-1.5 rounded-lg bg-caena-orange/20 text-caena-gold hover:bg-caena-orange hover:text-slate-900 transition text-xs font-bold">Adicionar</button>
           </div>
         </div>
 
@@ -609,50 +606,45 @@
       const val = input.value.trim();
       if (!val) return;
       const grid = document.getElementById('modalComponentsGrid');
-      
-      const div = document.createElement('div');
-      div.className = "flex items-center justify-between p-2 rounded-lg bg-caena-bg border border-white/10 relative group component-item";
-      div.innerHTML = `
-        <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
-            <input type="checkbox" value="${escapeHtml(val)}" checked onchange="this.closest('.component-item').querySelector('input[type=number]').disabled = !this.checked" class="accent-caena-orange shrink-0">
-            <span class="text-slate-200 truncate pr-2 text-[11px]">${escapeHtml(val)}</span>
-        </label>
-        <div class="flex items-center gap-1 shrink-0">
-            <input type="number" min="1" max="99" value="1" class="w-12 rounded bg-caena-surface border border-caena-border px-1 py-0.5 text-[10px] text-center text-white focus:border-caena-orange outline-none transition-opacity">
-            <button type="button" onclick="this.closest('.component-item').remove()" class="text-red-500 opacity-0 group-hover:opacity-100 transition-opacity ml-1" title="Remover"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-      `;
-      grid.appendChild(div);
+      const label = document.createElement('label');
+      label.className = "flex items-center gap-2 p-2 rounded-lg bg-caena-bg border border-white/10 cursor-pointer relative group";
+      label.innerHTML = `<input type="checkbox" name="teamComponent" value="${escapeHtml(val)}" checked class="accent-caena-orange"><span class="text-slate-200 truncate pr-4">${escapeHtml(val)}</span><button type="button" onclick="event.preventDefault(); this.parentElement.remove()" class="absolute right-2 text-red-500 opacity-0 group-hover:opacity-100 transition-opacity" title="Remover"><i class="fa-solid fa-xmark"></i></button>`;
+      grid.appendChild(label);
       input.value = '';
     };
 
     window.handleSaveTeam = (e) => {
       e.preventDefault();
-      const id = document.getElementById('modalTeamId').value || 'team-' + Date.now();
+      const modalId = document.getElementById('modalTeamId').value;
+      const isNew = !modalId;
+      const id = modalId || 'team-' + Date.now();
+      const existingTeam = isNew ? null : state.teams.find(x=>x.id===id);
       
-      const componentsToSave = [];
-      document.querySelectorAll('.component-item').forEach(el => {
-          const cb = el.querySelector('input[type="checkbox"]');
-          if (cb && cb.checked) {
-              const qtyInput = el.querySelector('input[type="number"]');
-              componentsToSave.push({ name: cb.value, qty: parseInt(qtyInput.value) || 1 });
-          }
-      });
-
       const t = {
-        id, teamName: document.getElementById('modalTeamName').value, projectName: document.getElementById('modalProjectName').value, problemDescription: document.getElementById('modalProjectProblem').value, points: id.startsWith('team-')?0:(state.teams.find(x=>x.id===id).points||0),
+        id, 
+        teamName: document.getElementById('modalTeamName').value, 
+        projectName: document.getElementById('modalProjectName').value, 
+        problemDescription: document.getElementById('modalProjectProblem').value, 
+        points: isNew ? 0 : (existingTeam.points || 0),
         roles: { prompt: document.getElementById('rolePrompt').value, hardware: document.getElementById('roleHardware').value, code: document.getElementById('roleCode').value, tester: document.getElementById('roleTester').value },
-        components: componentsToSave,
+        components: Array.from(document.querySelectorAll('input[name="teamComponent"]:checked')).map(el=>el.value),
         tinkercadUrl: document.getElementById('modalTinkercadUrl').value, codeUrl: document.getElementById('modalCodeUrl').value,
         imageUrl: document.getElementById('modalImageUrl').value, driveUrl: document.getElementById('modalDriveUrl').value,
-        steps: id.startsWith('team-')?OFFICIAL_PILLARS.reduce((a,p)=>{p.steps.forEach(s=>a[s.key]={status:'pending',notes:'',score:0});return a;},{}):state.teams.find(x=>x.id===id).steps,
-        logs: id.startsWith('team-')?[]:state.teams.find(x=>x.id===id).logs
+        steps: isNew ? OFFICIAL_PILLARS.reduce((a,p)=>{p.steps.forEach(s=>a[s.key]={status:'pending',notes:'',score:0});return a;},{}) : existingTeam.steps,
+        logs: isNew ? [] : (existingTeam.logs || [])
       };
-      if(id.startsWith('team-') && !document.getElementById('modalTeamId').value) { state.teams.push(t); state.selectedTeamId=id; } else { state.teams[state.teams.findIndex(x=>x.id===id)] = t; }
-      saveState(); closeTeamModal(); showToast('Equipe salva!');
+      
+      if(isNew) { 
+        state.teams.push(t); 
+        state.selectedTeamId=id; 
+      } else { 
+        state.teams[state.teams.findIndex(x=>x.id===id)] = t; 
+      }
+      
+      saveState(); 
+      closeTeamModal(); 
+      showToast('Equipe salva!');
     };
-
-    window.toggleLogForm = () => { const f = document.getElementById('classLogForm'); f.classList.toggle('hidden'); if(!f.classList.contains('hidden')){ window.setDefaultLogDate(); f.scrollIntoView({behavior: 'smooth'}); } };
 
     window.handleSaveClassLog = (e) => {
       e.preventDefault();
@@ -662,7 +654,7 @@
       if(!team.logs) team.logs = [];
       const idx = team.logs.findIndex(l=>l.id===logId);
       if(idx > -1) team.logs[idx] = log; else team.logs.unshift(log);
-      saveState(); resetClassLogForm(); document.getElementById('classLogForm').classList.add('hidden'); showToast('Diário salvo!');
+      saveState(); resetClassLogForm(); showToast('Diário salvo!');
     };
 
     window.handleStepStatusChange = (key, val) => { const t = state.teams.find(x=>x.id===state.selectedTeamId); if(t){ if(!t.steps)t.steps={}; if(!t.steps[key])t.steps[key]={}; t.steps[key].status=val; saveState(); } };
@@ -689,10 +681,10 @@
     window.toggleGlobalDoubtFilter = () => { state.globalDoubtFilter = !state.globalDoubtFilter; renderAll(); };
     window.setTeamLogFilter = (f) => { state.teamLogFilter = f; renderActiveTeamWorkspace(); };
     window.resetClassLogForm = () => { document.getElementById('editingLogId').value=''; document.getElementById('logAdvancesInput').value=''; document.getElementById('logDoubtsInput').value=''; document.getElementById('logNextStepsInput').value=''; document.getElementById('logSubmitBtnText').innerText='Salvar Registro'; window.setDefaultLogDate(); };
-    window.editClassLog = (id) => { const l=state.teams.find(t=>t.id===state.selectedTeamId)?.logs?.find(x=>x.id===id); if(l){ document.getElementById('editingLogId').value=l.id; document.getElementById('logLessonSelect').value=l.lesson; document.getElementById('logDateInput').value=l.date; document.getElementById('logAdvancesInput').value=l.advances; document.getElementById('logDoubtsInput').value=l.doubts; document.getElementById('logNextStepsInput').value=l.nextSteps; document.getElementById('classLogForm').classList.remove('hidden'); document.getElementById('classLogForm').scrollIntoView(); } };
+    window.editClassLog = (id) => { const l=state.teams.find(t=>t.id===state.selectedTeamId)?.logs?.find(x=>x.id===id); if(l){ document.getElementById('editingLogId').value=l.id; document.getElementById('logLessonSelect').value=l.lesson; document.getElementById('logDateInput').value=l.date; document.getElementById('logAdvancesInput').value=l.advances; document.getElementById('logDoubtsInput').value=l.doubts; document.getElementById('logNextStepsInput').value=l.nextSteps; document.getElementById('classLogForm').scrollIntoView(); } };
     window.confirmDeleteClassLog = (id) => { openConfirmModal('Excluir?', 'Deseja remover este registro?', () => { const t=state.teams.find(x=>x.id===state.selectedTeamId); if(t){ t.logs=t.logs.filter(l=>l.id!==id); saveState(); renderAll(); } }); };
     window.confirmDeleteTeam = (id) => { 
-        if(!state.isAdmin) return showToast('Apenas o professor pode excluir equipes.', 'error');
+        if(!state.isAdmin) return showToast('Apenas o professor pode excluir equipas.', 'error');
         if(state.teams.length<=1)return showToast('Mantenha 1 equipe no mínimo','error'); 
         openConfirmModal('Apagar Equipe?', 'Certeza que deseja excluir o projeto e todo o histórico?', () => { state.teams=state.teams.filter(t=>t.id!==id); state.selectedTeamId=state.teams[0].id; saveState(); renderAll(); }); 
     };
@@ -711,31 +703,13 @@
         document.getElementById('modalImageUrl').value=t?.imageUrl||''; 
         document.getElementById('modalDriveUrl').value=t?.driveUrl||''; 
         
-        const savedComps = t?.components || AVAILABLE_COMPONENTS.slice(0,3).map(c => ({name: c, qty: 1})); 
-        const normalizedSaved = savedComps.map(c => typeof c === 'string' ? {name: c, qty: 1} : c);
-        const savedNames = normalizedSaved.map(c => c.name);
+        const sc = t?.components || AVAILABLE_COMPONENTS.slice(0,3); 
+        const allComps = [...new Set([...AVAILABLE_COMPONENTS, ...sc])]; 
         
-        const allCompsNames = [...new Set([...AVAILABLE_COMPONENTS, ...savedNames])]; 
-        
-        document.getElementById('modalComponentsGrid').innerHTML = allCompsNames.map(c => {
+        document.getElementById('modalComponentsGrid').innerHTML = allComps.map(c => {
             const isCustom = !AVAILABLE_COMPONENTS.includes(c);
-            const compData = normalizedSaved.find(x => x.name === c);
-            const isChecked = !!compData;
-            const qty = compData ? compData.qty : 1;
-            
-            const deleteBtn = isCustom ? `<button type="button" onclick="this.closest('.component-item').remove()" class="text-red-500 opacity-0 group-hover:opacity-100 transition-opacity ml-1" title="Remover"><i class="fa-solid fa-xmark"></i></button>` : '';
-            
-            return `
-            <div class="flex items-center justify-between p-2 rounded-lg bg-caena-bg border border-white/10 relative group component-item">
-                <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
-                    <input type="checkbox" value="${escapeHtml(c)}" ${isChecked?'checked':''} onchange="this.closest('.component-item').querySelector('input[type=number]').disabled = !this.checked" class="accent-caena-orange shrink-0">
-                    <span class="text-slate-200 truncate pr-2 text-[11px]">${escapeHtml(c)}</span>
-                </label>
-                <div class="flex items-center gap-1 shrink-0">
-                    <input type="number" min="1" max="99" value="${qty}" ${!isChecked?'disabled':''} class="w-12 rounded bg-caena-surface border border-caena-border px-1 py-0.5 text-[10px] text-center text-white focus:border-caena-orange outline-none disabled:opacity-30 transition-opacity">
-                    ${deleteBtn}
-                </div>
-            </div>`;
+            const deleteBtn = isCustom ? `<button type="button" onclick="event.preventDefault(); this.parentElement.remove()" class="absolute right-2 text-red-500 opacity-0 group-hover:opacity-100 transition-opacity" title="Remover componente"><i class="fa-solid fa-xmark"></i></button>` : '';
+            return `<label class="flex items-center gap-2 p-2 rounded-lg bg-caena-bg border border-white/10 cursor-pointer relative group"><input type="checkbox" name="teamComponent" value="${escapeHtml(c)}" ${sc.includes(c)?'checked':''} class="accent-caena-orange"><span class="text-slate-200 truncate ${isCustom ? 'pr-4' : ''}">${escapeHtml(c)}</span>${deleteBtn}</label>`;
         }).join(''); 
         
         document.getElementById('teamModal').classList.remove('hidden'); 
@@ -795,15 +769,7 @@
 
     function getFilteredAndRankedTeams() {
       const rankedTeams = [...state.teams].sort((a,b) => calculateMetrics(b).rankingScore - calculateMetrics(a).rankingScore);
-      return rankedTeams.filter(t => { 
-          const m = calculateMetrics(t); 
-          if(state.globalDoubtFilter && !m.openDoubts) return false; 
-          if(state.searchQuery) {
-              const compNames = (t.components||[]).map(c => typeof c === 'string' ? c : c.name).join(' ');
-              return (t.teamName+' '+t.projectName+' '+compNames).toLowerCase().includes(state.searchQuery); 
-          }
-          return true; 
-      });
+      return rankedTeams.filter(t => { const m = calculateMetrics(t); if(state.globalDoubtFilter && !m.openDoubts) return false; if(state.searchQuery) return (t.teamName+' '+t.projectName+' '+(t.components||[]).join(' ')).toLowerCase().includes(state.searchQuery); return true; });
     }
 
     function renderAll() {
@@ -838,40 +804,37 @@
       document.getElementById('overviewGridContainer').innerHTML = getFilteredAndRankedTeams().map(t => { const m = calculateMetrics(t); return `<div class="glass-card p-4 rounded-xl border border-white/10"><h3 class="text-caena-gold font-bold text-xs font-mono">${escapeHtml(t.teamName)}</h3><p class="text-white text-base font-bold truncate">${escapeHtml(t.projectName)}</p><div class="mt-3 text-xs bg-caena-bg/50 p-2 rounded flex justify-between"><span>Progresso: ${m.totalPct}%</span><span class="text-caena-gold font-bold">★ ${m.rankingScore} pts</span></div><button onclick="selectTeam('${t.id}');setViewMode('detail')" class="w-full mt-3 bg-caena-orange/20 hover:bg-caena-orange text-caena-gold hover:text-slate-900 transition p-2 rounded text-xs font-bold">Abrir Bancada</button></div>`; }).join('');
     }
 
-    // Inventory Updated for Object/Quantity format
+    // Inventory Updated - Now shows Project Name
     function renderInventory() {
         const inventory = {};
         state.teams.forEach(team => {
             if(team.components) {
                 team.components.forEach(comp => {
-                    const name = typeof comp === 'string' ? comp : comp.name;
-                    const qty = typeof comp === 'string' ? 1 : (comp.qty || 1);
-                    
-                    if(!inventory[name]) inventory[name] = { totalQty: 0, teams: [] };
-                    inventory[name].totalQty += qty;
-                    inventory[name].teams.push({ name: team.projectName || team.teamName, qty });
+                    if(!inventory[comp]) inventory[comp] = { count: 0, teams: [] };
+                    inventory[comp].count += 1;
+                    inventory[comp].teams.push(team.projectName || team.teamName);
                 });
             }
         });
 
-        const sortedComps = Object.keys(inventory).sort((a, b) => inventory[b].totalQty - inventory[a].totalQty);
+        const sortedComps = Object.keys(inventory).sort((a, b) => inventory[b].count - inventory[a].count);
         
         if(sortedComps.length === 0) {
             document.getElementById('inventoryContainer').innerHTML = `<div class="col-span-full text-slate-400 text-sm">Nenhum componente registado.</div>`;
             return;
         }
 
-        document.getElementById('inventoryContainer').innerHTML = sortedComps.map(name => {
+        document.getElementById('inventoryContainer').innerHTML = sortedComps.map(comp => {
             return `
             <div class="glass-card p-4 rounded-xl border border-emerald-500/20 flex flex-col gap-2">
                 <div class="flex items-center justify-between border-b border-white/10 pb-2">
-                   <span class="text-sm font-bold text-white">${escapeHtml(name)}</span>
-                   <span class="text-lg font-display font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded" title="Total Necessário">${inventory[name].totalQty}</span>
+                   <span class="text-sm font-bold text-white">${escapeHtml(comp)}</span>
+                   <span class="text-lg font-display font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">${inventory[comp].count}</span>
                 </div>
                 <div>
                    <p class="text-[10px] text-slate-400 uppercase mb-1">Requisitado por (Projeto):</p>
-                   <div class="flex flex-wrap gap-1.5">
-                      ${inventory[name].teams.map(t => `<span class="text-[10px] text-slate-300 bg-white/5 border border-white/10 px-2 py-0.5 rounded flex items-center gap-1">${escapeHtml(t.name)} <strong class="text-caena-orange">x${t.qty}</strong></span>`).join('')}
+                   <div class="flex flex-wrap gap-1">
+                      ${inventory[comp].teams.map(t => `<span class="text-[10px] text-slate-300 bg-white/5 border border-white/10 px-1.5 py-0.5 rounded">${escapeHtml(t)}</span>`).join('')}
                    </div>
                 </div>
             </div>
@@ -882,24 +845,8 @@
     window.exportInventoryTXT = () => {
         let txt = "Inventário de Componentes - Robótica CAENA\n===========================================\n\n";
         const inventory = {};
-        state.teams.forEach(team => { 
-            if(team.components) { 
-                team.components.forEach(c => { 
-                    const name = typeof c === 'string' ? c : c.name;
-                    const qty = typeof c === 'string' ? 1 : (c.qty || 1);
-                    if(!inventory[name]) inventory[name] = { totalQty: 0, teams: [] };
-                    inventory[name].totalQty += qty;
-                    inventory[name].teams.push({ name: team.projectName || team.teamName, qty });
-                }); 
-            } 
-        });
-        
-        Object.keys(inventory).sort().forEach(name => { 
-            txt += `${name} (Total: ${inventory[name].totalQty})\n`; 
-            inventory[name].teams.forEach(t => txt += ` - ${t.name} (x${t.qty})\n`); 
-            txt += `\n`; 
-        });
-        
+        state.teams.forEach(team => { if(team.components) { team.components.forEach(c => { if(!inventory[c]) inventory[c] = []; inventory[c].push(team.projectName || team.teamName); }); } });
+        Object.keys(inventory).sort().forEach(c => { txt += `${c} (Total: ${inventory[c].length})\n`; inventory[c].forEach(t => txt += ` - ${t}\n`); txt += `\n`; });
         const blob = new Blob([txt], { type: 'text/plain' });
         const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `Inventario_CAENA_${new Date().toISOString().slice(0,10)}.txt`; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
     };
@@ -919,14 +866,7 @@
       document.getElementById('pillarPctDesign').innerText = m.pillarScores.design+'%';
       document.getElementById('activeTeamPointsTotal').innerText = m.rankingScore + ' pts';
       document.getElementById('activeTeamPointsExtra').innerText = team.points || 0;
-      
-      // Render components with quantities safely
-      const compsList = (team.components || []).map(c => {
-          const name = typeof c === 'string' ? c : c.name;
-          const qty = typeof c === 'string' ? 1 : (c.qty || 1);
-          return `<span class="px-2 py-1 rounded bg-white/5 border border-white/10 text-[10px] text-slate-300 flex items-center gap-1">${escapeHtml(name)} <span class="bg-caena-orange/20 text-caena-orange px-1 rounded font-bold">x${qty}</span></span>`;
-      }).join('');
-      document.getElementById('activeTeamComponents').innerHTML = compsList;
+      document.getElementById('activeTeamComponents').innerHTML = (team.components||[]).map(c=>`<span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] text-slate-300">${escapeHtml(c)}</span>`).join('');
       
       // Image & Links Updates
       const imgEl = document.getElementById('activeTeamImage');
