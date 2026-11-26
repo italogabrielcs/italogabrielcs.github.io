@@ -4,21 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Inclusão Tech 2026.2 • Projetos Finais CAENA</title>
-  
+
   <!-- Favicon Emoji (Robô) -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
-  
+
   <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  
+
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
+
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -58,7 +58,7 @@
 
     body {
       background-color: var(--bg-primary);
-      background-image: 
+      background-image:
         radial-gradient(circle at 12% 10%, rgba(255, 84, 0, 0.14) 0%, transparent 35%),
         radial-gradient(circle at 88% 15%, rgba(255, 184, 0, 0.10) 0%, transparent 35%),
         radial-gradient(circle at 50% 90%, rgba(19, 31, 66, 0.9) 0%, transparent 60%);
@@ -74,17 +74,17 @@
     .glass-card { background: rgba(28, 37, 65, 0.85); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.08); transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
     .glass-card:hover { border-color: rgba(255, 184, 0, 0.35); }
     .team-tab-active { background: linear-gradient(135deg, rgba(255, 84, 0, 0.22) 0%, rgba(255, 184, 0, 0.14) 100%); border-color: #FF5400 !important; box-shadow: 0 10px 25px -5px rgba(255, 84, 0, 0.25); }
-    
+
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #0B132B; }
     ::-webkit-scrollbar-thumb { background: #2A3863; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #FF5400; }
-    
+
     @keyframes pulse-border { 0%, 100% { border-color: rgba(239, 68, 68, 0.45); } 50% { border-color: rgba(239, 68, 68, 0.95); } }
     .doubt-pulse { animation: pulse-border 2s infinite; }
 
     /* Ocultar setas dos inputs numéricos */
-    input[type=number]::-webkit-inner-spin-button, 
+    input[type=number]::-webkit-inner-spin-button,
     input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
     input[type=number] { -moz-appearance: textfield; }
 
@@ -120,12 +120,12 @@
           <i class="fa-solid fa-cloud-arrow-up text-emerald-400"></i> Firebase Sincronizado
         </span>
         <span class="hidden md:inline-flex items-center gap-1.5 text-caena-gold bg-caena-gold/10 px-2.5 py-1 rounded-md border border-caena-gold/20 font-mono font-bold">
-          v1.16.2
+          v1.19.0
         </span>
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
-        <button onclick="openDeadlineNoticeModal(true)" title="Ver aviso da reta final" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-300 font-medium transition cursor-pointer">
+        <button onclick="openDeadlineNoticeModal()" title="Ver aviso da reta final" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-300 font-medium transition cursor-pointer">
           <i class="fa-solid fa-bell"></i>
           <span class="hidden sm:inline">Aviso Prazo</span>
         </button>
@@ -151,7 +151,7 @@
   <header class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 pb-4">
     <div class="glass-panel rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-2xl">
       <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-gradient-to-br from-caena-orange/20 to-caena-gold/5 blur-2xl pointer-events-none"></div>
-      
+
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 relative z-10">
         <div class="space-y-2 max-w-2xl">
           <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-caena-gold bg-caena-gold/10 border border-caena-gold/30 px-3 py-1 rounded-full">
@@ -172,9 +172,9 @@
               <i class="fa-regular fa-calendar-xmark text-red-400 text-lg"></i>
             </div>
             <div>
-              <p class="text-[10px] text-slate-400 font-mono uppercase">Entrega: 26 de Nov</p>
+              <p class="text-[10px] text-slate-400 font-mono uppercase">Entrega: Hoje até 17h</p>
               <p id="countdownTimer" class="font-display font-bold text-white text-sm">Calculando...</p>
-              <p id="classCountdown" class="text-[11px] font-mono text-caena-gold mt-0.5">Calculando aulas...</p>
+              <p id="classCountdown" class="text-[11px] font-mono text-caena-gold mt-0.5">Calculando...</p>
             </div>
           </div>
 
@@ -222,7 +222,7 @@
             <div id="kpiDoubtsIconBox" class="w-11 h-11 rounded-xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 text-lg shrink-0"><i class="fa-solid fa-hand-sparkles"></i></div>
             <div>
               <p class="text-xs text-slate-400 font-medium group-hover:text-white transition">Dúvidas Abertas</p>
-              <div class="flex items-baseline gap-2"><p id="kpiOpenDoubts" class="font-display text-2xl font-bold text-red-400">0</p><span id="kpiTotalLogs" class="text-[11px] font-mono text-slate-400">(0 aulas)</span></div>
+              <div class="flex items-baseline gap-2"><p id="kpiOpenDoubts" class="font-display text-2xl font-bold text-red-400">0</p><span id="kpiTotalLogs" class="text-[11px] font-mono text-slate-400">(0 aulas no diário)</span></div>
             </div>
           </div>
           <span id="doubtFilterBadge" class="hidden text-[10px] font-mono px-2 py-0.5 rounded bg-red-500 text-white">FILTRO</span>
@@ -232,31 +232,36 @@
   </header>
 
   <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-16 flex-1 space-y-6">
-    
-    <!-- SELETOR DE EQUIPES E ABAS -->
+
+    <!-- SELETOR DE PROJETOS E ABAS -->
     <section class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div class="flex items-center gap-2">
-          <h2 class="font-display text-base sm:text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-layer-group text-caena-orange"></i><span>Selecione a Equipe / Bancada</span></h2>
+          <h2 class="font-display text-base sm:text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-layer-group text-caena-orange"></i><span>Selecione o Projeto / Bancada</span></h2>
           <span id="teamCountBadge" class="text-xs font-mono px-2 py-0.5 rounded-md bg-white/10 text-slate-300"></span>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
-          <div class="relative flex-1 sm:w-64">
+          <div class="relative flex-1 sm:w-60">
             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-            <input type="text" id="teamSearchInput" oninput="handleSearchTeams(this.value)" placeholder="Buscar equipe ou aluno..." class="w-full pl-9 pr-8 py-2 rounded-xl bg-caena-bg/90 border border-caena-border text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-caena-orange transition" />
-            <button id="clearSearchBtn" onclick="clearTeamSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs"><i class="fa-solid fa-xmark"></i></button>
+            <input type="text" id="teamSearchInput" oninput="handleSearchTeams(this.value)" placeholder="Buscar projeto, equipe ou aluno..." class="w-full pl-9 pr-8 py-2 rounded-xl bg-caena-bg/90 border border-caena-border text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-caena-orange transition" />
+            <button id="clearSearchBtn" onclick="clearTeamSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
           </div>
-          <div class="inline-flex rounded-xl bg-caena-bg p-1 border border-caena-border flex-wrap">
+          <div class="inline-flex rounded-xl bg-caena-bg p-1 border border-caena-border flex-wrap gap-0.5">
             <button id="btnViewDetail" onclick="setViewMode('detail')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-caena-orange text-slate-950 cursor-pointer"><i class="fa-solid fa-sliders mr-1"></i> Bancada da Equipe</button>
             <button id="btnViewOverview" onclick="setViewMode('overview')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white cursor-pointer"><i class="fa-solid fa-table-cells-large mr-1"></i> Painel da Turma / Ranking</button>
             <button id="btnViewInventory" onclick="setViewMode('inventory')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white cursor-pointer"><i class="fa-solid fa-box-open mr-1"></i> Inventário</button>
+            <button id="btnViewPast" onclick="setViewMode('past')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white cursor-pointer inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              <span>Semestres Passados</span>
+              <span id="pastProjectsCountBadge" class="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-white/10">0</span>
+            </button>
           </div>
         </div>
       </div>
       <div id="teamSelectorContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
     </section>
 
-    <!-- ESTADO VAZIO (QUANDO NÃO HÁ EQUIPES) -->
+    <!-- ESTADO VAZIO (QUANDO NÃO HÁ EQUIPES NO SEMESTRE ATUAL) -->
     <section id="emptyStateSection" class="hidden glass-panel rounded-2xl p-10 text-center space-y-4">
       <div class="w-16 h-16 rounded-2xl bg-caena-orange/15 border border-caena-orange/30 text-caena-orange flex items-center justify-center text-3xl mx-auto">
         <i class="fa-solid fa-robot"></i>
@@ -307,15 +312,37 @@
       </div>
     </section>
 
+    <!-- SEÇÃO: PROJETOS DE SEMESTRES PASSADOS (EXPOSIÇÃO) -->
+    <section id="pastProjectsSection" class="hidden space-y-6">
+      <div class="glass-panel rounded-2xl p-5 sm:p-6 border-t-4 border-purple-400">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase text-purple-300 bg-purple-500/15 border border-purple-500/30 px-2.5 py-0.5 rounded-full mb-1.5">
+              <i class="fa-solid fa-sparkles"></i> Galeria da Exposição
+            </div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-clock-rotate-left text-purple-400"></i> Projetos de Semestres Passados
+            </h3>
+            <p class="text-xs text-slate-400 mt-1">Projetos desenvolvidos em turmas anteriores do CAENA que também estarão em exposição (cadastro simplificado com membros e materiais).</p>
+          </div>
+          <button onclick="openPastProjectModal()" class="gradient-tech hover:opacity-95 text-slate-950 font-display font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-caena-orange/20 transition transform active:scale-95 cursor-pointer shrink-0">
+            <i class="fa-solid fa-plus-circle"></i> Adicionar Projeto Anterior
+          </button>
+        </div>
+        <div id="pastProjectsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
     <!-- SEÇÃO: BANCADA DA EQUIPE SELECIONADA -->
     <div id="activeTeamWorkspace" class="space-y-6">
-      
+
       <!-- CABEÇALHO DO PROJETO -->
-      <section class="glass-panel rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+      <section id="activeTeamHeaderCard" class="glass-panel rounded-2xl p-5 sm:p-6 relative overflow-hidden">
         <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-5 pb-5 border-b border-white/10">
           <div class="space-y-2.5 flex-1">
             <div class="flex flex-wrap items-center gap-2">
               <span id="activeTeamBadge" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-caena-orange/20 border border-caena-orange/40 text-caena-gold"></span>
+              <span id="activeTeamDelayedBadge" class="hidden px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-red-500/20 border border-red-500/50 text-red-300 animate-pulse"><i class="fa-solid fa-clock mr-1"></i>PROJETO ATRASADO</span>
               <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 border border-white/10 text-slate-300">Impacto Vital</span>
               <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-caena-gold/15 border border-caena-gold/30 text-caena-gold text-xs font-mono">
                 <i class="fa-solid fa-star"></i> <span id="activeTeamPointsTotal">0 pts</span>
@@ -327,7 +354,7 @@
                 <button onclick="adjustTeamPoints(-1)" class="admin-only px-1.5 py-0.5 bg-red-500/20 hover:bg-red-500/40 text-red-400 rounded text-[10px] font-bold transition hidden cursor-pointer">-</button>
               </div>
             </div>
-            
+
             <div class="flex flex-col md:flex-row gap-4 pt-1">
               <div class="flex-1 space-y-3">
                 <h2 id="activeProjectName" class="font-display text-2xl sm:text-3xl font-bold text-white leading-tight"></h2>
@@ -340,7 +367,7 @@
                   <div id="activeTeamComponents" class="flex flex-wrap gap-1.5"></div>
                 </div>
               </div>
-              
+
               <!-- Imagem do Protótipo -->
               <div class="w-full md:w-64 shrink-0 flex flex-col justify-center border border-white/10 rounded-xl overflow-hidden bg-caena-bg/50 relative group">
                 <img id="activeTeamImage" src="" alt="Protótipo da equipe" class="img-preview" />
@@ -459,14 +486,14 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
       <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full gradient-tech"></span><span class="font-display font-bold text-white">Inclusão Tech 2026.2 • CAENA</span></div>
       <div class="flex items-center gap-4">
-        <span class="text-caena-gold font-mono font-bold">v1.16.2</span>
+        <span class="text-caena-gold font-mono font-bold">v1.19.0</span>
         <span class="hidden sm:inline">•</span>
         <span>Gestão de Projetos Finais de Robótica</span>
       </div>
     </div>
   </footer>
 
-  <!-- MODAL CADASTRO / EDIÇÃO DE EQUIPE -->
+  <!-- MODAL CADASTRO / EDIÇÃO DE EQUIPE (SEMESTRE ATUAL) -->
   <div id="teamModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto">
     <div class="glass-panel rounded-2xl max-w-3xl w-full p-6 border border-caena-orange/40 shadow-2xl my-8 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-4 border-b border-white/10">
@@ -476,11 +503,11 @@
       <form id="teamForm" onsubmit="handleSaveTeam(event)" class="space-y-5 mt-5">
         <input type="hidden" id="modalTeamId" value="" />
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div><label class="block text-xs font-mono text-slate-300 mb-1">Nome da Equipe *</label><input type="text" id="modalTeamName" required class="w-full rounded-xl bg-caena-bg border border-caena-border px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-caena-orange" /></div>
           <div class="sm:col-span-2"><label class="block text-xs font-mono text-slate-300 mb-1">Projeto Final (Impacto Vital) *</label><input type="text" id="modalProjectName" required class="w-full rounded-xl bg-caena-bg border border-caena-border px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-caena-orange" /></div>
+          <div><label class="block text-xs font-mono text-slate-300 mb-1">Nome da Equipe *</label><input type="text" id="modalTeamName" required class="w-full rounded-xl bg-caena-bg border border-caena-border px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-caena-orange" /></div>
         </div>
         <div><label class="block text-xs font-mono text-slate-300 mb-1">Problema Real & Impacto *</label><textarea id="modalProjectProblem" rows="2" required class="w-full rounded-xl bg-caena-bg border border-caena-border p-3 text-sm text-white focus:outline-none focus:border-caena-orange"></textarea></div>
-        
+
         <div class="bg-caena-bg/60 rounded-xl p-4 border border-white/10 space-y-3">
           <div class="mb-3">
             <p class="text-xs font-mono uppercase text-caena-gold"><i class="fa-solid fa-users"></i> Responsáveis na Equipe</p>
@@ -493,13 +520,13 @@
             <div><label class="block text-[11px] font-bold text-slate-300">Testes & Qualidade (Debugger)</label><input type="text" id="roleTester" placeholder="Nome do(a) estudante" class="w-full rounded-lg bg-caena-surface border border-caena-border px-3 py-2 text-xs text-white" /></div>
           </div>
         </div>
-        
+
         <div>
           <label class="block text-xs font-mono text-slate-300 mb-2">Componentes Utilizados (Marque e informe a quantidade)</label>
           <div id="modalComponentsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-3"></div>
           <div class="flex gap-2">
             <input type="text" id="newComponentInput" placeholder="Outro componente? Digite o nome..." class="flex-1 rounded-lg bg-caena-surface border border-caena-border px-3 py-1.5 text-xs text-white focus:outline-none focus:border-caena-orange">
-            <button type="button" onclick="addNewComponent()" class="px-3 py-1.5 rounded-lg bg-caena-orange/20 text-caena-gold hover:bg-caena-orange hover:text-slate-900 transition text-xs font-bold cursor-pointer">Adicionar</button>
+            <button type="button" onclick="addNewComponent('modalComponentsGrid', 'newComponentInput')" class="px-3 py-1.5 rounded-lg bg-caena-orange/20 text-caena-gold hover:bg-caena-orange hover:text-slate-900 transition text-xs font-bold cursor-pointer">Adicionar</button>
           </div>
         </div>
 
@@ -509,15 +536,84 @@
             <div><label class="block text-xs font-mono text-slate-300 mb-1">Link Código C++ (Codeshare)</label><input type="url" id="modalCodeUrl" placeholder="Opcional" class="w-full rounded-xl bg-caena-bg border border-caena-border px-3 py-2 text-xs text-white" /></div>
           </div>
           <div class="space-y-3 p-3 rounded-xl bg-blue-900/20 border border-blue-500/30">
-            <div class="flex items-center gap-2 mb-1 text-blue-300 text-xs font-mono font-bold"><i class="fa-solid fa-cloud-arrow-up"></i> Documentação (Drive)</div>
-            <div><label class="block text-[11px] text-slate-300 mb-1">URL da Imagem do Protótipo (Drive/Imgur)</label><input type="url" id="modalImageUrl" placeholder="Link direto para a foto .jpg/.png" class="w-full rounded-lg bg-caena-bg border border-caena-border px-3 py-2 text-xs text-white" /></div>
-            <div><label class="block text-[11px] text-slate-300 mb-1">Pasta Google Drive da Equipe</label><input type="url" id="modalDriveUrl" placeholder="Link da pasta compartilhada" class="w-full rounded-lg bg-caena-bg border border-caena-border px-3 py-2 text-xs text-white" /></div>
+            <div class="flex items-center gap-2 mb-1 text-blue-300 text-xs font-mono font-bold"><i class="fa-solid fa-link"></i> Material de Apoio</div>
+            <div><label class="block text-[11px] text-slate-300 mb-1">URL da Imagem do Protótipo</label><input type="url" id="modalImageUrl" placeholder="Link direto para a foto .jpg/.png" class="w-full rounded-lg bg-caena-bg border border-caena-border px-3 py-2 text-xs text-white" /></div>
+            <div><label class="block text-[11px] text-slate-300 mb-1">Link de Apoio</label><input type="url" id="modalDriveUrl" placeholder="Link de apoio ao projeto (pasta/doc)" class="w-full rounded-lg bg-caena-bg border border-caena-border px-3 py-2 text-xs text-white" /></div>
           </div>
         </div>
 
         <div class="flex justify-end gap-3 pt-4 border-t border-white/10">
           <button type="button" onclick="closeTeamModal()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-slate-300 cursor-pointer">Cancelar</button>
           <button type="submit" class="gradient-tech text-slate-950 font-bold px-6 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">Salvar Equipe</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL CADASTRO / EDIÇÃO DE PROJETO DE SEMESTRE PASSADO -->
+  <div id="pastProjectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto">
+    <div class="glass-panel rounded-2xl max-w-3xl w-full p-6 border border-purple-400/50 shadow-2xl my-8 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div>
+          <span class="text-[11px] font-mono uppercase text-purple-300">Exposição • Semestres Passados</span>
+          <h3 id="pastProjectModalTitle" class="font-display text-xl font-bold text-white">Adicionar Projeto de Semestre Passado</h3>
+        </div>
+        <button onclick="closePastProjectModal()" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="pastProjectForm" onsubmit="handleSavePastProject(event)" class="space-y-5 mt-5">
+        <input type="hidden" id="modalPastId" value="" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-mono text-slate-300 mb-1">Nome do Projeto *</label>
+            <input type="text" id="modalPastProjectName" required placeholder="Ex: Bengala Inteligente com Sensor" class="w-full rounded-xl bg-caena-bg border border-caena-border px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-slate-300 mb-1">Semestre (Opcional)</label>
+            <input type="text" id="modalPastSemester" placeholder="Ex: 2026.1 / 2025.2" class="w-full rounded-xl bg-caena-bg border border-caena-border px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-400" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono text-slate-300 mb-1">Problema Real & Impacto *</label>
+          <textarea id="modalPastProblem" rows="2" required placeholder="Descreva o problema resolvido e o impacto do projeto..." class="w-full rounded-xl bg-caena-bg border border-caena-border p-3 text-sm text-white focus:outline-none focus:border-purple-400"></textarea>
+        </div>
+
+        <div class="bg-caena-bg/60 rounded-xl p-4 border border-white/10 space-y-2">
+          <label class="block text-xs font-mono uppercase text-purple-300"><i class="fa-solid fa-user-group mr-1"></i> Membros do Projeto (Estudantes) *</label>
+          <p class="text-[10px] text-slate-400">Informe apenas os nomes dos membros separados por vírgula ou um por linha.</p>
+          <textarea id="modalPastMembers" rows="2" required placeholder="Ex: Ana Silva, João Santos, Maria Oliveira" class="w-full rounded-lg bg-caena-surface border border-caena-border p-3 text-xs sm:text-sm text-white focus:outline-none focus:border-purple-400"></textarea>
+        </div>
+
+        <div class="bg-emerald-950/20 rounded-xl p-4 border border-emerald-500/30 space-y-2">
+          <label class="block text-xs font-mono uppercase text-emerald-300"><i class="fa-solid fa-screwdriver-wrench mr-1"></i> Alunos que Repararam para a Formatura (Opcional)</label>
+          <p class="text-[10px] text-slate-400">Informe os estudantes que revisaram ou repararam o projeto para exibição na formatura (separados por vírgula ou um por linha).</p>
+          <textarea id="modalPastRepairers" rows="2" placeholder="Ex: Carlos Lima, Beatriz Souza" class="w-full rounded-lg bg-caena-surface border border-caena-border p-3 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-400"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono text-slate-300 mb-2">Componentes Utilizados (Opcional)</label>
+          <div id="modalPastComponentsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-3"></div>
+          <div class="flex gap-2">
+            <input type="text" id="newPastComponentInput" placeholder="Outro componente? Digite o nome..." class="flex-1 rounded-lg bg-caena-surface border border-caena-border px-3 py-1.5 text-xs text-white focus:outline-none focus:border-purple-400">
+            <button type="button" onclick="addNewComponent('modalPastComponentsGrid', 'newPastComponentInput')" class="px-3 py-1.5 rounded-lg bg-purple-500/20 text-purple-300 hover:bg-purple-500 hover:text-white transition text-xs font-bold cursor-pointer">Adicionar</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-3">
+            <div><label class="block text-xs font-mono text-slate-300 mb-1">Link Tinkercad</label><input type="url" id="modalPastTinkercadUrl" placeholder="Opcional" class="w-full rounded-xl bg-caena-bg border border-caena-border px-3 py-2 text-xs text-white" /></div>
+            <div><label class="block text-xs font-mono text-slate-300 mb-1">Link Código C++</label><input type="url" id="modalPastCodeUrl" placeholder="Opcional" class="w-full rounded-xl bg-caena-bg border border-caena-border px-3 py-2 text-xs text-white" /></div>
+          </div>
+          <div class="space-y-3 p-3 rounded-xl bg-blue-900/20 border border-blue-500/30">
+            <div class="flex items-center gap-2 mb-1 text-blue-300 text-xs font-mono font-bold"><i class="fa-solid fa-link"></i> Material de Apoio</div>
+            <div><label class="block text-[11px] text-slate-300 mb-1">URL da Imagem do Protótipo</label><input type="url" id="modalPastImageUrl" placeholder="Link direto para a foto .jpg/.png" class="w-full rounded-lg bg-caena-bg border border-caena-border px-3 py-2 text-xs text-white" /></div>
+            <div><label class="block text-[11px] text-slate-300 mb-1">Link de Apoio</label><input type="url" id="modalPastDriveUrl" placeholder="Link de apoio ao projeto (pasta/doc)" class="w-full rounded-lg bg-caena-bg border border-caena-border px-3 py-2 text-xs text-white" /></div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-4 border-t border-white/10">
+          <button type="button" onclick="closePastProjectModal()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-slate-300 cursor-pointer">Cancelar</button>
+          <button type="submit" class="gradient-tech text-slate-950 font-bold px-6 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">Salvar Projeto</button>
         </div>
       </form>
     </div>
@@ -546,7 +642,7 @@
       </div>
     </div>
   </div>
-  
+
   <!-- MODAL SENHA PROFESSOR -->
   <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
     <div class="glass-panel rounded-2xl max-w-sm w-full p-6 border border-slate-500/40 text-center">
@@ -561,74 +657,77 @@
     </div>
   </div>
 
-  <!-- MODAL AVISO PRAZO FINAL -->
-  <div id="deadlineNoticeModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
-    <div class="glass-panel rounded-2xl max-w-lg w-full p-6 border-2 border-caena-orange/60 shadow-2xl shadow-caena-orange/20 relative overflow-hidden my-8">
+  <!-- MODAL AVISO PRAZO FINAL (RESPONSIVO) -->
+  <div id="deadlineNoticeModal" onclick="if(event.target === this) closeDeadlineNoticeModal()" class="fixed inset-0 z-[60] hidden items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-sm">
+    <div class="glass-panel rounded-2xl max-w-lg w-full max-h-[90dvh] flex flex-col border-2 border-caena-orange/60 shadow-2xl shadow-caena-orange/20 relative overflow-hidden">
       <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-caena-orange/20 blur-2xl pointer-events-none"></div>
-      
-      <div class="flex items-start justify-between gap-3 pb-4 border-b border-white/10 relative z-10">
-        <div class="flex items-center gap-3">
-          <div class="w-12 h-12 rounded-xl bg-red-500/20 border border-red-500/40 flex items-center justify-center text-red-400 text-2xl shrink-0 animate-pulse">
+
+      <!-- Cabeçalho fixo -->
+      <div class="flex items-start justify-between gap-2.5 sm:gap-3 p-4 sm:p-6 pb-3 sm:pb-4 border-b border-white/10 relative z-10 shrink-0">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-red-500/20 border border-red-500/40 flex items-center justify-center text-red-400 text-lg sm:text-2xl shrink-0 animate-pulse">
             <i class="fa-solid fa-hourglass-half"></i>
           </div>
-          <div>
+          <div class="min-w-0">
             <span class="inline-block text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-500/30 font-bold mb-1">
               🚨 Atenção Equipes • Reta Final
             </span>
-            <h3 class="font-display text-lg sm:text-xl font-bold text-white leading-tight">
+            <h3 class="font-display text-base sm:text-xl font-bold text-white leading-tight">
               O prazo de entrega está acabando!
             </h3>
           </div>
         </div>
-        <button onclick="closeDeadlineNoticeModal()" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 transition shrink-0 cursor-pointer">
+        <button onclick="closeDeadlineNoticeModal()" aria-label="Fechar aviso" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 transition shrink-0 flex items-center justify-center cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <div class="space-y-3.5 py-5 text-sm text-slate-200 relative z-10">
+      <!-- Conteúdo rolável -->
+      <div class="space-y-3 sm:space-y-3.5 p-4 sm:p-6 py-4 text-sm text-slate-200 relative z-10 overflow-y-auto flex-1">
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-          A entrega dos projetos finais está chegando (<strong class="text-caena-gold">26 de Novembro</strong>). Confiram os pontos obrigatórios para garantir a nota máxima da equipe:
+          A entrega dos projetos finais é <strong class="text-caena-gold">hoje (26 de Novembro) até as 17h</strong>. Confiram os pontos obrigatórios para garantir a nota máxima da equipe:
         </p>
 
-        <div class="bg-caena-bg/80 border border-caena-orange/30 rounded-xl p-3.5 flex items-start gap-3">
-          <div class="w-8 h-8 rounded-lg bg-caena-orange/20 text-caena-orange flex items-center justify-center shrink-0 mt-0.5">
+        <div class="bg-caena-bg/80 border border-caena-orange/30 rounded-xl p-3 sm:p-3.5 flex items-start gap-2.5 sm:gap-3">
+          <div class="w-8 h-8 rounded-lg bg-caena-orange/20 text-caena-orange flex items-center justify-center shrink-0 mt-0.5 text-sm">
             <i class="fa-solid fa-list-check"></i>
           </div>
-          <div>
+          <div class="min-w-0">
             <h4 class="font-display font-bold text-white text-xs sm:text-sm">Preencham todos os campos do projeto</h4>
-            <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">
-              Verifiquem se os dados da equipe, componentes, links (Tinkercad, Código, Drive), foto do protótipo e todas as <strong>12 Etapas de Desenvolvimento</strong> estão completos e atualizados.
+            <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5 leading-relaxed">
+              Verifiquem se os dados da equipe, componentes, links (Tinkercad, Código, Apoio), foto do protótipo e todas as <strong>12 Etapas de Desenvolvimento</strong> estão completos e atualizados.
             </p>
           </div>
         </div>
 
-        <div class="bg-caena-bg/80 border border-caena-gold/30 rounded-xl p-3.5 flex items-start gap-3">
-          <div class="w-8 h-8 rounded-lg bg-caena-gold/20 text-caena-gold flex items-center justify-center shrink-0 mt-0.5">
+        <div class="bg-caena-bg/80 border border-caena-gold/30 rounded-xl p-3 sm:p-3.5 flex items-start gap-2.5 sm:gap-3">
+          <div class="w-8 h-8 rounded-lg bg-caena-gold/20 text-caena-gold flex items-center justify-center shrink-0 mt-0.5 text-sm">
             <i class="fa-solid fa-book-journal-whills"></i>
           </div>
-          <div>
+          <div class="min-w-0">
             <h4 class="font-display font-bold text-white text-xs sm:text-sm">Atualizem o Diário de Bordo das aulas</h4>
-            <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">
+            <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5 leading-relaxed">
               Não esqueçam de registrar os avanços, dúvidas e próximos passos no <strong>Diário de Bordo</strong>! Ele faz parte da avaliação da equipe.
             </p>
           </div>
         </div>
 
-        <div class="bg-emerald-950/30 border border-emerald-500/40 rounded-xl p-3.5 flex items-start gap-3">
-          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+        <div class="bg-emerald-950/30 border border-emerald-500/40 rounded-xl p-3 sm:p-3.5 flex items-start gap-2.5 sm:gap-3">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5 text-sm">
             <i class="fa-solid fa-person-chalkboard"></i>
           </div>
-          <div>
+          <div class="min-w-0">
             <h4 class="font-display font-bold text-emerald-300 text-xs sm:text-sm">Projeto já finalizado? Treinem a apresentação!</h4>
-            <p class="text-xs text-slate-200 mt-0.5 leading-relaxed">
+            <p class="text-[11px] sm:text-xs text-slate-200 mt-0.5 leading-relaxed">
               As equipes que já concluíram o protótipo devem focar agora em <strong>estruturar e ensaiar a apresentação final</strong> (divisão de falas, demonstração prática e impacto vital).
             </p>
           </div>
         </div>
       </div>
 
-      <div class="flex justify-end pt-3 border-t border-white/10 relative z-10">
-        <button onclick="closeDeadlineNoticeModal()" class="w-full sm:w-auto gradient-tech hover:opacity-95 text-slate-950 font-display font-bold px-6 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg shadow-caena-orange/25 transition transform active:scale-95 cursor-pointer">
+      <!-- Rodapé fixo -->
+      <div class="flex justify-end p-4 sm:p-6 pt-3 sm:pt-4 border-t border-white/10 relative z-10 shrink-0 bg-caena-surface/40">
+        <button onclick="closeDeadlineNoticeModal()" class="w-full sm:w-auto gradient-tech hover:opacity-95 text-slate-950 font-display font-bold px-6 py-3 sm:py-2.5 rounded-xl text-xs sm:text-sm shadow-lg shadow-caena-orange/25 transition transform active:scale-95 cursor-pointer">
           Entendido! Vamos finalizar 🚀
         </button>
       </div>
@@ -730,6 +829,7 @@
 
     const state = {
       teams: [],
+      pastProjects: [],
       selectedTeamId: null,
       viewMode: 'detail',
       searchQuery: '',
@@ -743,7 +843,8 @@
     let pendingRender = false;
     let isInitialLoad = true;
     let hasShownDeadlineNotice = false;
-    let modalCustomComponents = []; // Componentes personalizados ativos no modal
+    let confirmCallback = null;
+    let notesDebounceTimers = {};
 
     // Evita re-renderização abrupta enquanto o usuário digita
     window.addEventListener('focusin', (e) => {
@@ -774,35 +875,61 @@
         .replace(/'/g, '&#39;');
     }
 
-    function normalizeLogs(team) {
-      if (!team || !team.logs) return [];
-      const arr = Array.isArray(team.logs) ? team.logs : Object.values(team.logs);
-      return arr.filter(Boolean);
+    function getTeamName(team) {
+      if (!team) return '';
+      return team.teamName || team.name || '';
     }
 
-    // Normaliza componentes tanto no formato antigo (array de strings) quanto no novo ({name, qty})
-    function normalizeComponents(team) {
-      if (!team || !team.components) return [];
-      const raw = Array.isArray(team.components) ? team.components : Object.values(team.components);
-      return raw.filter(Boolean).map(item => {
-        if (typeof item === 'string') return { name: item, qty: 1 };
-        return { name: String(item.name || '').trim(), qty: Math.max(1, parseInt(item.qty, 10) || 1) };
-      }).filter(c => c.name);
-    }
-
-    function normalizeStepStatus(status) {
-      if (!status) return 'pending';
-      const s = String(status).toLowerCase();
-      if (s === 'completed' || s === 'concluido' || s === 'concluído' || s === 'done') return 'completed';
-      if (s === 'in_progress' || s === 'em_andamento' || s === 'andamento' || s === 'progress') return 'in_progress';
-      return 'pending';
+    function getProblemDescription(team) {
+      if (!team) return '';
+      return team.problemDescription || team.problem || '';
     }
 
     function getExtraPoints(team) {
       if (!team) return 0;
-      if (typeof team.extraPoints === 'number') return team.extraPoints;
       if (typeof team.points === 'number') return team.points;
-      return parseInt(team.extraPoints || team.points || 0, 10) || 0;
+      if (typeof team.extraPoints === 'number') return team.extraPoints;
+      return parseInt(team.points || team.extraPoints || 0, 10) || 0;
+    }
+
+    function normalizeLogs(team) {
+      if (!team) return [];
+      const raw = team.logs || team.classLogs;
+      if (!raw) return [];
+      return Array.isArray(raw) ? raw.filter(Boolean) : Object.values(raw).filter(Boolean);
+    }
+
+    function normalizeComponents(item) {
+      if (!item || !item.components) return [];
+      const arr = Array.isArray(item.components) ? item.components : Object.values(item.components);
+      return arr
+        .filter(Boolean)
+        .map(c => {
+          if (typeof c === 'string') return { name: c, qty: 1 };
+          return { name: c.name || '', qty: Math.max(1, parseInt(c.qty, 10) || 1) };
+        })
+        .filter(c => c.name.trim() !== '');
+    }
+
+    function parseMembersList(raw) {
+      if (!raw) return [];
+      if (Array.isArray(raw)) return raw.map(m => String(m).trim()).filter(Boolean);
+      return String(raw)
+        .split(/[\n,;]+/)
+        .map(m => m.trim())
+        .filter(Boolean);
+    }
+
+    const DEADLINE_START_MS = new Date('2026-11-26T00:00:00-03:00').getTime();
+    const DEADLINE_END_MS = new Date('2026-11-26T17:00:00-03:00').getTime();
+
+    function isTodayDeadline() {
+      const now = Date.now();
+      return now >= DEADLINE_START_MS && now <= DEADLINE_END_MS;
+    }
+
+    function isPastDeadline() {
+      return Date.now() > DEADLINE_END_MS;
     }
 
     function calculateMetrics(team) {
@@ -810,31 +937,45 @@
       let inProgress = 0;
       let stepsScore = 0;
       const pillarPct = { ideacao: 0, circuito: 0, design: 0 };
-      const stepsObj = (team && team.steps) ? team.steps : {};
 
-      OFFICIAL_PILLARS.forEach(pillar => {
-        let pDone = 0;
-        let pInProg = 0;
-        pillar.steps.forEach(step => {
-          const st = stepsObj[step.key] || {};
-          const normStatus = normalizeStepStatus(st.status);
-          if (normStatus === 'completed') { completed++; pDone++; }
-          else if (normStatus === 'in_progress') { inProgress++; pInProg++; }
-          const sc = parseFloat(st.score);
-          if (!isNaN(sc) && sc > 0) stepsScore += Math.min(10, sc);
+      OFFICIAL_PILLARS.forEach(p => {
+        let pVal = 0;
+        p.steps.forEach(s => {
+          const st = (team && team.steps && team.steps[s.key]) || { status: 'pending', score: 0 };
+          if (st.status === 'completed') {
+            completed++;
+            pVal += 1;
+          } else if (st.status === 'in_progress') {
+            inProgress++;
+            pVal += 0.5;
+          }
+          stepsScore += Math.max(0, Math.min(10, parseInt(st.score, 10) || 0));
         });
-        pillarPct[pillar.id] = Math.round(((pDone + pInProg * 0.5) / pillar.steps.length) * 100);
+        pillarPct[p.id] = Math.round((pVal / p.steps.length) * 100);
       });
 
-      const totalSteps = 12;
-      const progress = Math.round(((completed + inProgress * 0.5) / totalSteps) * 100);
+      const progress = Math.round(((completed + inProgress * 0.5) / 12) * 100);
       const extraPoints = getExtraPoints(team);
-      const totalPoints = Math.round((stepsScore + extraPoints) * 10) / 10;
-
+      const totalPoints = stepsScore + extraPoints;
       const logs = normalizeLogs(team);
       const openDoubts = logs.filter(l => l.hasOpenDoubt && l.doubts && l.doubts.trim() !== '').length;
 
-      return { completed, inProgress, totalSteps, progress, pillarPct, stepsScore, extraPoints, totalPoints, logsCount: logs.length, openDoubts };
+      return {
+        completed,
+        inProgress,
+        progress,
+        pillarPct,
+        stepsScore,
+        extraPoints,
+        totalPoints,
+        openDoubts,
+        logsCount: logs.length
+      };
+    }
+
+    function isProjectDelayed(team) {
+      if (!isPastDeadline() || !team) return false;
+      return calculateMetrics(team).progress < 100;
     }
 
     function getSortedTeams() {
@@ -843,84 +984,130 @@
         const mB = calculateMetrics(b);
         if (mB.totalPoints !== mA.totalPoints) return mB.totalPoints - mA.totalPoints;
         if (mB.progress !== mA.progress) return mB.progress - mA.progress;
-        return (a.name || '').localeCompare(b.name || '');
+        return (a.projectName || getTeamName(a)).localeCompare(b.projectName || getTeamName(b));
       });
     }
 
-    function hideLoader() {
+    function hideGlobalLoader() {
       const loader = document.getElementById('globalLoader');
-      if (loader && loader.style.opacity !== '0') {
+      if (loader && !loader.dataset.hidden) {
+        loader.dataset.hidden = 'true';
         loader.style.opacity = '0';
         setTimeout(() => {
           if (loader.parentNode) loader.remove();
-          openDeadlineNoticeModal(false);
-        }, 450);
-      } else if (!hasShownDeadlineNotice) {
-        openDeadlineNoticeModal(false);
+          if (!hasShownDeadlineNotice) {
+            hasShownDeadlineNotice = true;
+            window.openDeadlineNoticeModal();
+          }
+        }, 350);
       }
     }
 
     // =========================================================================
-    // SINCRONIZAÇÃO FIREBASE
+    // SINCRONIZAÇÃO COM O FIREBASE (SEMESTRE ATUAL + SEMESTRES PASSADOS)
     // =========================================================================
     function saveState() {
-      set(ref(db, 'projetos_caena/equipes'), state.teams)
-        .catch((err) => {
-          console.error('Erro ao salvar no Firebase:', err);
-          showToast('Erro de conexão ao salvar na nuvem.', 'error');
-        });
+      set(ref(db, 'projetos_caena/equipes'), state.teams).catch((err) => {
+        console.error('Erro ao salvar equipes no Firebase:', err);
+        window.showToast('Erro de conexão ao salvar na nuvem.', 'error');
+      });
+    }
+
+    function savePastProjectsState() {
+      set(ref(db, 'projetos_caena/semestres_passados'), state.pastProjects).catch((err) => {
+        console.error('Erro ao salvar projetos anteriores no Firebase:', err);
+        window.showToast('Erro de conexão ao salvar na nuvem.', 'error');
+      });
     }
 
     onValue(ref(db, 'projetos_caena/equipes'), (snapshot) => {
       try {
         const data = snapshot.val();
-        state.teams = data ? (Array.isArray(data) ? data.filter(Boolean) : Object.values(data).filter(Boolean)) : [];
+        const rawList = data ? (Array.isArray(data) ? data : Object.values(data)) : [];
+        state.teams = rawList.filter(Boolean);
 
-        if (state.teams.length > 0) {
-          if (!state.selectedTeamId || !state.teams.some(t => t.id === state.selectedTeamId)) {
-            const sorted = getSortedTeams();
-            state.selectedTeamId = sorted[0].id;
-          }
-        } else {
+        if (state.teams.length > 0 && (!state.selectedTeamId || !state.teams.some(t => t.id === state.selectedTeamId))) {
+          state.selectedTeamId = state.teams[0].id;
+        } else if (state.teams.length === 0) {
           state.selectedTeamId = null;
         }
 
         if (isInitialLoad) {
-          renderAll();
           isInitialLoad = false;
-          setTimeout(hideLoader, 250);
+          renderAll();
+          setDefaultLogDate();
+          setTimeout(hideGlobalLoader, 200);
+        } else if (isUserTyping) {
+          pendingRender = true;
         } else {
+          renderAll();
+        }
+      } catch (err) {
+        console.error('Erro ao processar dados:', err);
+        hideGlobalLoader();
+        window.showToast('Erro ao carregar alguns dados.', 'error');
+      }
+    }, (error) => {
+      console.error('Erro Firebase:', error);
+      hideGlobalLoader();
+      renderAll();
+      window.showToast('Sem resposta da nuvem. Verifique a conexão.', 'error');
+    });
+
+    onValue(ref(db, 'projetos_caena/semestres_passados'), (snapshot) => {
+      try {
+        const data = snapshot.val();
+        const rawList = data ? (Array.isArray(data) ? data : Object.values(data)) : [];
+        state.pastProjects = rawList.filter(Boolean);
+        if (!isInitialLoad) {
           if (isUserTyping) pendingRender = true;
           else renderAll();
         }
       } catch (err) {
-        console.error('Erro ao processar dados do Firebase:', err);
-        hideLoader();
+        console.error('Erro ao carregar projetos de semestres passados:', err);
       }
     }, (error) => {
-      console.error('Erro Firebase:', error);
-      showToast('Erro de conexão ou permissão no banco de dados.', 'error');
-      hideLoader();
+      console.error('Erro Firebase (semestres passados):', error);
     });
 
-    // Segurança contra travamento de rede
-    setTimeout(hideLoader, 5000);
+    // Garantia de segurança: nunca travar na tela de carregamento
+    setTimeout(() => {
+      if (isInitialLoad) {
+        isInitialLoad = false;
+        renderAll();
+        setDefaultLogDate();
+      }
+      hideGlobalLoader();
+    }, 4500);
 
     // =========================================================================
-    // CONTADOR REGRESSIVO (26 DE NOVEMBRO DE 2026)
+    // CONTADOR REGRESSIVO (HOJE ATÉ 17H + PROJETOS ATRASADOS APÓS O PRAZO)
     // =========================================================================
     function updateCountdown() {
-      const target = new Date('2026-11-26T23:59:59-03:00').getTime();
       const now = Date.now();
-      const diff = target - now;
+      const diff = DEADLINE_END_MS - now;
 
       const timerEl = document.getElementById('countdownTimer');
       const classEl = document.getElementById('classCountdown');
       if (!timerEl || !classEl) return;
 
-      if (diff <= 0) {
-        timerEl.innerText = 'Prazo encerrado!';
-        classEl.innerText = 'Dia da Apresentação Final!';
+      if (isPastDeadline()) {
+        const delayedCount = state.teams.filter(t => isProjectDelayed(t)).length;
+        timerEl.innerHTML = `<span class="text-red-400">Prazo encerrado!</span>`;
+        if (delayedCount > 0) {
+          classEl.innerHTML = `<span class="text-red-400 font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i>${delayedCount} projeto${delayedCount > 1 ? 's' : ''} atrasado${delayedCount > 1 ? 's' : ''}</span>`;
+        } else {
+          classEl.innerHTML = `<span class="text-emerald-400 font-bold"><i class="fa-solid fa-circle-check mr-1"></i>Todos os projetos entregues!</span>`;
+        }
+        return;
+      }
+
+      if (isTodayDeadline()) {
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+        timerEl.innerHTML = `<span class="text-caena-gold">A entrega do projeto é HOJE!</span>`;
+        classEl.innerHTML = `<span class="text-red-300 font-bold">Restam ${hours}h ${minutes}m ${seconds}s (até 17h)</span>`;
         return;
       }
 
@@ -933,66 +1120,69 @@
       classEl.innerText = `Falta(m) ~${classesLeft} aula${classesLeft > 1 ? 's' : ''} (1/sem)`;
     }
     updateCountdown();
-    setInterval(updateCountdown, 60000);
+    setInterval(updateCountdown, 1000);
 
     // =========================================================================
     // RENDERIZAÇÃO PRINCIPAL
     // =========================================================================
+    function updateAdminUI() {
+      const btn = document.getElementById('btnAdminMode');
+      if (btn) {
+        if (state.isAdmin) {
+          btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-medium transition cursor-pointer';
+          btn.innerHTML = '<i class="fa-solid fa-unlock"></i><span class="hidden sm:inline">Modo Professor</span>';
+        } else {
+          btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-500/10 hover:bg-slate-500/20 border border-slate-500/30 text-slate-300 font-medium transition cursor-pointer';
+          btn.innerHTML = '<i class="fa-solid fa-lock"></i><span class="hidden sm:inline">Modo Professor</span>';
+        }
+      }
+      document.querySelectorAll('.admin-only').forEach(el => {
+        el.classList.toggle('hidden', !state.isAdmin);
+      });
+    }
+
+    function updateViewButtons() {
+      const activeCls = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-caena-orange text-slate-950 cursor-pointer';
+      const inactiveCls = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white cursor-pointer';
+      const activePastCls = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-purple-500 text-white cursor-pointer inline-flex items-center gap-1.5';
+      const inactivePastCls = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white cursor-pointer inline-flex items-center gap-1.5';
+
+      document.getElementById('btnViewDetail').className = state.viewMode === 'detail' ? activeCls : inactiveCls;
+      document.getElementById('btnViewOverview').className = state.viewMode === 'overview' ? activeCls : inactiveCls;
+      document.getElementById('btnViewInventory').className = state.viewMode === 'inventory' ? activeCls : inactiveCls;
+      document.getElementById('btnViewPast').className = state.viewMode === 'past' ? activePastCls : inactivePastCls;
+      document.getElementById('pastProjectsCountBadge').innerText = state.pastProjects.length;
+    }
+
     function renderAll() {
-      updateAdminUI();
+      updateViewButtons();
+      updateCountdown();
       renderKPIs();
       renderTeamSelector();
 
-      const emptySec = document.getElementById('emptyStateSection');
-      const overviewSec = document.getElementById('classOverviewSection');
-      const inventorySec = document.getElementById('inventorySection');
-      const workspaceSec = document.getElementById('activeTeamWorkspace');
+      const hasTeams = state.teams.length > 0;
+      const isPastView = state.viewMode === 'past';
 
-      // Atualiza estado visual dos botões de aba
-      const btnDetail = document.getElementById('btnViewDetail');
-      const btnOverview = document.getElementById('btnViewOverview');
-      const btnInventory = document.getElementById('btnViewInventory');
+      document.getElementById('emptyStateSection').classList.toggle('hidden', hasTeams || isPastView);
+      document.getElementById('activeTeamWorkspace').classList.toggle('hidden', !hasTeams || state.viewMode !== 'detail');
+      document.getElementById('classOverviewSection').classList.toggle('hidden', !hasTeams || state.viewMode !== 'overview');
+      document.getElementById('inventorySection').classList.toggle('hidden', !hasTeams || state.viewMode !== 'inventory');
+      document.getElementById('pastProjectsSection').classList.toggle('hidden', !isPastView);
 
-      [btnDetail, btnOverview, btnInventory].forEach(b => {
-        if (!b) return;
-        b.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white cursor-pointer';
-      });
-      const activeBtn = state.viewMode === 'overview' ? btnOverview : (state.viewMode === 'inventory' ? btnInventory : btnDetail);
-      if (activeBtn) activeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-caena-orange text-slate-950 cursor-pointer';
-
-      if (state.teams.length === 0) {
-        emptySec.classList.remove('hidden');
-        overviewSec.classList.add('hidden');
-        inventorySec.classList.add('hidden');
-        workspaceSec.classList.add('hidden');
-        return;
+      if (isPastView) {
+        renderPastProjects();
+      } else if (hasTeams) {
+        if (state.viewMode === 'detail') renderActiveTeamWorkspace();
+        else if (state.viewMode === 'overview') renderOverview();
+        else if (state.viewMode === 'inventory') renderInventory();
       }
-
-      emptySec.classList.add('hidden');
-
-      if (state.viewMode === 'overview') {
-        overviewSec.classList.remove('hidden');
-        inventorySec.classList.add('hidden');
-        workspaceSec.classList.add('hidden');
-        renderOverview();
-      } else if (state.viewMode === 'inventory') {
-        overviewSec.classList.add('hidden');
-        inventorySec.classList.remove('hidden');
-        workspaceSec.classList.add('hidden');
-        renderInventory();
-      } else {
-        overviewSec.classList.add('hidden');
-        inventorySec.classList.add('hidden');
-        workspaceSec.classList.remove('hidden');
-        renderActiveTeamWorkspace();
-      }
+      updateAdminUI();
     }
 
     function renderKPIs() {
       const totalTeams = state.teams.length;
       let sumProgress = 0;
       let totalCompleted = 0;
-      let totalPossible = totalTeams * 12;
       let totalOpenDoubts = 0;
       let totalLogs = 0;
 
@@ -1004,23 +1194,12 @@
         totalLogs += m.logsCount;
       });
 
-      const avgProgress = totalTeams > 0 ? Math.round(sumProgress / totalTeams) : 0;
-
       document.getElementById('kpiTotalTeams').innerText = totalTeams;
-      document.getElementById('kpiAvgProgress').innerText = `${avgProgress}%`;
-      document.getElementById('kpiCompletedSteps').innerText = `${totalCompleted}/${totalPossible}`;
+      document.getElementById('kpiAvgProgress').innerText = totalTeams ? `${Math.round(sumProgress / totalTeams)}%` : '0%';
+      document.getElementById('kpiCompletedSteps').innerText = `${totalCompleted}/${totalTeams * 12}`;
       document.getElementById('kpiOpenDoubts').innerText = totalOpenDoubts;
-      document.getElementById('kpiTotalLogs').innerText = `(${totalLogs} aulas)`;
-
-      const badge = document.getElementById('doubtFilterBadge');
-      const iconBox = document.getElementById('kpiDoubtsIconBox');
-      if (state.globalDoubtFilter) {
-        badge.classList.remove('hidden');
-        iconBox.classList.add('doubt-pulse');
-      } else {
-        badge.classList.add('hidden');
-        iconBox.classList.remove('doubt-pulse');
-      }
+      document.getElementById('kpiTotalLogs').innerText = `(${totalLogs} aula${totalLogs === 1 ? '' : 's'} no diário)`;
+      document.getElementById('doubtFilterBadge').classList.toggle('hidden', !state.globalDoubtFilter);
     }
 
     function renderTeamSelector() {
@@ -1034,9 +1213,11 @@
         if (state.globalDoubtFilter && m.openDoubts === 0) return false;
         if (!q) return true;
         const rolesStr = t.roles ? Object.values(t.roles).join(' ').toLowerCase() : '';
-        return (t.name || '').toLowerCase().includes(q) ||
+        const compStr = normalizeComponents(t).map(c => c.name).join(' ').toLowerCase();
+        return getTeamName(t).toLowerCase().includes(q) ||
                (t.projectName || '').toLowerCase().includes(q) ||
-               rolesStr.includes(q);
+               rolesStr.includes(q) ||
+               compStr.includes(q);
       });
 
       countBadge.innerText = `${filtered.length} de ${state.teams.length}`;
@@ -1049,28 +1230,35 @@
       container.innerHTML = filtered.map(team => {
         const rankIndex = sorted.findIndex(x => x.id === team.id) + 1;
         const m = calculateMetrics(team);
+        const delayed = isProjectDelayed(team);
         const isActive = team.id === state.selectedTeamId && state.viewMode === 'detail';
         const medal = rankIndex === 1 ? '🥇' : rankIndex === 2 ? '🥈' : rankIndex === 3 ? '🥉' : `#${rankIndex}`;
+        const teamLabel = getTeamName(team) || 'Equipe sem nome';
+        const projectLabel = team.projectName || 'Projeto sem título';
+        const cardBorderClass = isActive
+          ? 'team-tab-active'
+          : (delayed ? 'border-red-500/70 bg-red-950/20 doubt-pulse' : 'border-white/10');
 
         return `
-          <button onclick="selectTeam('${escapeHtml(team.id)}')" class="text-left p-3.5 rounded-xl glass-card border ${isActive ? 'team-tab-active' : 'border-white/10'} flex flex-col justify-between gap-2 cursor-pointer">
+          <button onclick="selectTeam('${escapeHtml(team.id)}')" class="text-left p-3.5 rounded-xl glass-card border ${cardBorderClass} flex flex-col justify-between gap-2 cursor-pointer">
             <div class="flex items-start justify-between gap-2 w-full">
               <div class="min-w-0">
-                <div class="flex items-center gap-1.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="text-xs font-mono font-bold text-caena-gold">${medal}</span>
-                  <span class="font-display font-bold text-sm text-white truncate">${escapeHtml(team.name)}</span>
+                  <span class="font-display font-bold text-sm text-white truncate">${escapeHtml(projectLabel)}</span>
+                  ${delayed ? `<span class="px-1.5 py-0.5 rounded bg-red-500/25 border border-red-500/50 text-red-300 font-mono text-[9px] font-bold">ATRASADO</span>` : ''}
                 </div>
-                <p class="text-xs text-slate-400 truncate mt-0.5">${escapeHtml(team.projectName)}</p>
+                <p class="text-xs text-slate-400 truncate mt-0.5">${escapeHtml(teamLabel)}</p>
               </div>
               <span class="shrink-0 px-2 py-0.5 rounded-md bg-caena-gold/15 border border-caena-gold/30 text-caena-gold font-mono text-[11px] font-bold">${m.totalPoints} pts</span>
             </div>
             <div class="w-full space-y-1.5">
               <div class="w-full h-1.5 bg-caena-bg rounded-full overflow-hidden">
-                <div class="h-full gradient-tech rounded-full" style="width:${m.progress}%"></div>
+                <div class="h-full ${delayed ? 'bg-red-500' : 'gradient-tech'} rounded-full" style="width:${m.progress}%"></div>
               </div>
               <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
-                <span>${m.progress}% concluído</span>
-                ${m.openDoubts > 0 ? `<span class="text-red-400 font-bold"><i class="fa-solid fa-circle-exclamation"></i> ${m.openDoubts} dúvida(s)</span>` : `<span>${m.logsCount} aula(s)</span>`}
+                <span class="${delayed ? 'text-red-300 font-bold' : ''}">${m.progress}% concluído</span>
+                ${m.openDoubts > 0 ? `<span class="text-red-400 font-bold"><i class="fa-solid fa-circle-exclamation"></i> ${m.openDoubts} dúvida(s)</span>` : `<span>${m.logsCount} aula${m.logsCount === 1 ? '' : 's'} no diário</span>`}
               </div>
             </div>
           </button>
@@ -1083,14 +1271,25 @@
       if (!team) return;
 
       const m = calculateMetrics(team);
+      const delayed = isProjectDelayed(team);
       const sorted = getSortedTeams();
       const rank = sorted.findIndex(x => x.id === team.id) + 1;
+      const teamLabel = getTeamName(team) || 'Equipe';
+      const problemText = getProblemDescription(team) || 'Problema não descrito.';
 
-      document.getElementById('activeTeamBadge').innerText = `#${rank} • ${team.name || 'Equipe'}`;
+      document.getElementById('activeTeamBadge').innerText = `#${rank} • ${teamLabel}`;
       document.getElementById('activeProjectName').innerText = team.projectName || 'Projeto sem título';
-      document.getElementById('activeProjectProblem').innerText = team.problem || 'Problema não descrito.';
+      document.getElementById('activeProjectProblem').innerText = problemText;
       document.getElementById('activeTeamPointsTotal').innerText = `${m.totalPoints} pts`;
       document.getElementById('activeTeamPointsExtra').innerText = m.extraPoints;
+
+      const delayedBadge = document.getElementById('activeTeamDelayedBadge');
+      const headerCard = document.getElementById('activeTeamHeaderCard');
+      if (delayedBadge) delayedBadge.classList.toggle('hidden', !delayed);
+      if (headerCard) {
+        headerCard.classList.toggle('border-red-500/60', delayed);
+        headerCard.classList.toggle('doubt-pulse', delayed);
+      }
 
       document.getElementById('activeTeamProgressPct').innerText = `${m.progress}%`;
       document.getElementById('activeTeamProgressBar').style.width = `${m.progress}%`;
@@ -1098,25 +1297,19 @@
       document.getElementById('pillarPctCircuito').innerText = `${m.pillarPct.circuito}%`;
       document.getElementById('pillarPctDesign').innerText = `${m.pillarPct.design}%`;
 
-      // Imagem do protótipo com fallback seguro
+      // Imagem do protótipo
       const imgEl = document.getElementById('activeTeamImage');
-      imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = DEFAULT_IMAGE_SVG; };
-      imgEl.src = (team.imageUrl && team.imageUrl.trim()) ? team.imageUrl.trim() : DEFAULT_IMAGE_SVG;
+      imgEl.onerror = () => { imgEl.src = DEFAULT_IMAGE_SVG; };
+      imgEl.src = (team.imageUrl && team.imageUrl.trim() !== '') ? team.imageUrl : DEFAULT_IMAGE_SVG;
 
-      // Componentes da equipe
+      // Componentes
       const comps = normalizeComponents(team);
       const compsEl = document.getElementById('activeTeamComponents');
-      if (comps.length === 0) {
-        compsEl.innerHTML = `<span class="text-xs text-slate-500 italic">Nenhum componente selecionado</span>`;
-      } else {
-        compsEl.innerHTML = comps.map(c => `
-          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-caena-bg border border-white/10 text-[11px] text-slate-200 font-mono">
-            <span class="text-caena-gold font-bold">${c.qty}x</span> ${escapeHtml(c.name)}
-          </span>
-        `).join('');
-      }
+      compsEl.innerHTML = comps.length
+        ? comps.map(c => `<span class="px-2 py-1 rounded bg-white/5 border border-white/10 text-[11px] text-slate-200 inline-flex items-center gap-1.5">${escapeHtml(c.name)} <span class="bg-caena-orange/20 text-caena-orange px-1.5 rounded font-mono font-bold text-[10px]">x${c.qty}</span></span>`).join('')
+        : `<span class="text-xs text-slate-500 italic">Nenhum componente listado</span>`;
 
-      // Links (Tinkercad, Código, Drive)
+      // Links (Tinkercad, Código, Apoio)
       const linksEl = document.getElementById('activeTeamLinks');
       let linksHtml = '';
       if (team.tinkercadUrl) {
@@ -1126,154 +1319,137 @@
         linksHtml += `<a href="${escapeHtml(team.codeUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/30 text-purple-300 text-xs font-medium flex items-center gap-1.5 transition"><i class="fa-solid fa-code"></i> Código</a>`;
       }
       if (team.driveUrl) {
-        linksHtml += `<a href="${escapeHtml(team.driveUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/30 text-blue-300 text-xs font-medium flex items-center gap-1.5 transition"><i class="fa-brands fa-google-drive"></i> Drive</a>`;
+        linksHtml += `<a href="${escapeHtml(team.driveUrl)}" target="_blank" rel="noopener noreferrer" title="Link de apoio ao projeto" class="px-2.5 py-1.5 rounded-lg bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/30 text-blue-300 text-xs font-medium flex items-center gap-1.5 transition"><i class="fa-solid fa-link"></i> Apoio</a>`;
       }
       linksEl.innerHTML = linksHtml || `<span class="text-[11px] text-slate-500 italic">Sem links anexados</span>`;
 
-      // Papéis da equipe
+      // Responsáveis na bancada
       const roles = team.roles || {};
       document.getElementById('activeTeamRolesGrid').innerHTML = ROLE_DEFINITIONS.map(r => `
-        <div class="bg-caena-bg/70 border border-white/10 rounded-xl p-3 flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg border ${r.bg} ${r.color} flex items-center justify-center shrink-0">
-            <i class="fa-solid ${r.icon}"></i>
-          </div>
+        <div class="bg-white/5 p-3 rounded-xl flex items-center gap-3 border border-white/10">
+          <div class="w-9 h-9 rounded-lg border ${r.bg} ${r.color} flex items-center justify-center shrink-0"><i class="fa-solid ${r.icon}"></i></div>
           <div class="min-w-0">
-            <p class="text-[10px] font-mono uppercase text-slate-400">${r.label}</p>
+            <p class="text-[10px] font-mono text-slate-400 uppercase">${r.label}</p>
             <p class="text-xs font-bold text-white truncate">${escapeHtml(roles[r.key] || 'Não definido')}</p>
           </div>
         </div>
       `).join('');
 
-      // Renderiza as 12 Etapas (preservando a interface escura original aprovada)
+      // 12 Etapas
       renderPillars(team, m);
 
       // Diário de bordo
-      document.getElementById('logFormTeamName').innerText = team.name || '';
+      document.getElementById('logFormTeamName').innerText = team.projectName || teamLabel;
       renderTeamLogs(team);
       updateAdminUI();
     }
 
-    function renderPillars(team, metrics) {
-      const container = document.getElementById('pillarsContainer');
-      const stepsObj = team.steps || {};
-
-      container.innerHTML = OFFICIAL_PILLARS.map(pillar => {
-        const pct = metrics.pillarPct[pillar.id] || 0;
-        const stepsHtml = pillar.steps.map(step => {
-          const st = stepsObj[step.key] || {};
-          const status = normalizeStepStatus(st.status);
-          const notes = st.notes || '';
-          const score = (st.score !== undefined && st.score !== null && st.score !== '') ? st.score : '';
-
-          return `
-            <div class="bg-[#0E1730] border border-white/10 rounded-xl p-3.5 space-y-2.5">
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <h4 class="font-display font-bold text-sm text-white leading-snug">${step.label}</h4>
-                  <p class="text-[11px] text-slate-400">${step.hint}</p>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <select onchange="updateStepStatus('${step.key}', this.value)" class="rounded-lg bg-[#162244] border border-white/15 px-2 py-1 text-[11px] font-semibold text-white focus:outline-none focus:border-caena-orange cursor-pointer">
-                    <option value="pending" ${status === 'pending' ? 'selected' : ''}>⏳ Pendente</option>
-                    <option value="in_progress" ${status === 'in_progress' ? 'selected' : ''}>⚡ Em Andamento</option>
-                    <option value="completed" ${status === 'completed' ? 'selected' : ''}>✅ Concluído</option>
-                  </select>
-                  <div class="flex items-center gap-1 bg-caena-gold/10 border border-caena-gold/30 rounded-lg px-1.5 py-0.5" title="Nota do Professor (0 a 10)">
-                    <span class="text-[10px] font-mono text-caena-gold">★</span>
-                    <input type="number" min="0" max="10" step="0.5" value="${escapeHtml(score)}" placeholder="-" ${state.isAdmin ? '' : 'disabled'} onchange="updateStepScore('${step.key}', this.value)" class="w-8 bg-transparent text-center font-mono text-xs font-bold text-caena-gold focus:outline-none disabled:opacity-70" />
+    function renderPillars(team, m) {
+      document.getElementById('pillarsContainer').innerHTML = OFFICIAL_PILLARS.map(p => `
+        <div class="glass-panel p-4 sm:p-5 rounded-2xl border-t-4 ${p.id === 'ideacao' ? 'border-caena-gold' : p.id === 'circuito' ? 'border-caena-orange' : 'border-emerald-400'}">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-xl ${p.bgBadge} flex items-center justify-center text-lg"><i class="fa-solid ${p.icon}"></i></div>
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-white">${p.title}</h3>
+                <p class="text-[11px] text-slate-400">${p.subtitle}</p>
+              </div>
+            </div>
+            <span class="text-xs font-mono font-bold px-2 py-1 rounded-lg ${p.bgBadge}">${m.pillarPct[p.id]}%</span>
+          </div>
+          <div class="space-y-3">
+            ${p.steps.map(s => {
+              const d = (team.steps && team.steps[s.key]) || { status: 'pending', notes: '', score: 0 };
+              let badgeStyle = 'bg-slate-500/20 text-slate-300 border-slate-500/40';
+              let cardStyle = 'border-white/5';
+              if (d.status === 'completed') {
+                badgeStyle = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+                cardStyle = 'border-emerald-500/30 bg-emerald-950/10';
+              } else if (d.status === 'in_progress') {
+                badgeStyle = 'bg-caena-gold/20 text-caena-gold border-caena-gold/40';
+                cardStyle = 'border-caena-gold/30 bg-amber-950/10';
+              }
+              return `
+                <div class="bg-caena-bg/80 p-3.5 rounded-xl border ${cardStyle} transition">
+                  <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-2.5">
+                    <div>
+                      <h4 class="text-sm font-bold text-white">${s.label}</h4>
+                      <p class="text-[10px] text-slate-400">${s.hint}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <input type="number" id="scoreInput_${s.key}" onblur="handleStepScoreInput('${s.key}', this.value)" value="${d.score || 0}" min="0" max="10" ${!state.isAdmin ? 'readonly title="Nota (Apenas professor)"' : 'title="Nota (0 a 10)"'} class="w-12 bg-caena-surface border border-white/10 text-white text-xs text-center rounded p-1 focus:border-caena-gold focus:outline-none ${!state.isAdmin ? 'opacity-50 cursor-not-allowed' : ''}">
+                      <select onchange="handleStepStatusChange('${s.key}', this.value)" class="text-[11px] font-mono font-semibold rounded p-1 border ${badgeStyle} bg-caena-surface focus:outline-none cursor-pointer">
+                        <option value="pending" ${d.status === 'pending' ? 'selected' : ''}>⏳ Pendente</option>
+                        <option value="in_progress" ${d.status === 'in_progress' ? 'selected' : ''}>⚡ Andamento</option>
+                        <option value="completed" ${d.status === 'completed' ? 'selected' : ''}>✅ Concluído</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-[10px] text-slate-400 mb-1.5">
+                      <span class="flex items-center gap-1"><i class="fa-regular fa-comment-dots text-caena-gold"></i> Notas da etapa:</span>
+                      <span id="saveIndicator_${s.key}" class="text-emerald-400 opacity-0 transition">Salvo ✓</span>
+                    </div>
+                    <textarea onblur="handleStepNotesInput('${s.key}', this.value)" rows="2" placeholder="Descreva o que foi feito nesta etapa..." class="w-full bg-caena-surface/50 border border-white/5 text-[11px] text-slate-200 p-2.5 rounded-lg focus:border-caena-gold focus:outline-none resize-y">${escapeHtml(d.notes || '')}</textarea>
                   </div>
                 </div>
-              </div>
-              <div>
-                <label class="block text-[11px] text-slate-400 mb-1"><i class="fa-regular fa-comment-dots text-caena-gold mr-1"></i>Notas da etapa:</label>
-                <textarea rows="3" onblur="updateStepNotes('${step.key}', this.value)" placeholder="Descreva os progressos e definições desta sub-etapa..." class="w-full rounded-lg bg-[#162244]/80 border border-white/10 p-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-caena-orange resize-y">${escapeHtml(notes)}</textarea>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        return `
-          <div class="glass-panel rounded-2xl p-4 sm:p-5 border ${pillar.borderClass} flex flex-col gap-4">
-            <div class="flex items-center justify-between gap-3 pb-3 border-b border-white/10">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl ${pillar.bgBadge} flex items-center justify-center text-base shrink-0">
-                  <i class="fa-solid ${pillar.icon}"></i>
-                </div>
-                <div>
-                  <h3 class="font-display font-bold text-base text-white">${pillar.title}</h3>
-                  <p class="text-[11px] text-slate-400">${pillar.subtitle}</p>
-                </div>
-              </div>
-              <span class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold ${pillar.bgBadge}">${pct}%</span>
-            </div>
-            <div class="w-full h-1.5 bg-caena-bg rounded-full overflow-hidden -mt-1">
-              <div class="h-full gradient-tech transition-all duration-500" style="width:${pct}%"></div>
-            </div>
-            <div class="space-y-3 flex-1">
-              ${stepsHtml}
-            </div>
+              `;
+            }).join('')}
           </div>
-        `;
-      }).join('');
+        </div>
+      `).join('');
     }
 
     function renderTeamLogs(team) {
-      const logs = normalizeLogs(team);
-      const countBadge = document.getElementById('teamLogsCountBadge');
-      const timeline = document.getElementById('teamLogsTimeline');
+      const allLogs = normalizeLogs(team);
+      const logs = allLogs.filter(l => state.teamLogFilter === 'all' || (l.hasOpenDoubt && l.doubts && l.doubts.trim() !== ''));
 
-      const btnAll = document.getElementById('filterLogsAll');
-      const btnDoubts = document.getElementById('filterLogsDoubts');
-      if (state.teamLogFilter === 'doubts') {
-        btnDoubts.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-red-500 text-white flex items-center gap-1.5 cursor-pointer';
-        btnAll.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-white/5 text-slate-300 border border-white/10 cursor-pointer';
-      } else {
-        btnAll.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-caena-orange text-slate-950 cursor-pointer';
-        btnDoubts.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-white/5 text-slate-300 border border-white/10 flex items-center gap-1.5 cursor-pointer';
-      }
+      document.getElementById('teamLogsCountBadge').innerText = `${logs.length} aula${logs.length === 1 ? '' : 's'} no diário`;
+      document.getElementById('filterLogsAll').className = state.teamLogFilter === 'all'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-caena-orange text-slate-950 cursor-pointer'
+        : 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-white/5 text-slate-300 border border-white/10 cursor-pointer';
+      document.getElementById('filterLogsDoubts').className = state.teamLogFilter === 'doubts'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-red-500 text-white flex items-center gap-1.5 cursor-pointer'
+        : 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-white/5 text-slate-300 border border-white/10 flex items-center gap-1.5 cursor-pointer';
 
-      const sortedLogs = [...logs].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
-      const filtered = state.teamLogFilter === 'doubts'
-        ? sortedLogs.filter(l => l.hasOpenDoubt && l.doubts && l.doubts.trim() !== '')
-        : sortedLogs;
-
-      countBadge.innerText = `${filtered.length} registro(s)`;
-
-      if (filtered.length === 0) {
-        timeline.innerHTML = `<div class="text-center py-8 text-xs text-slate-400 bg-caena-bg/40 rounded-xl border border-white/5">Nenhum registro de aula encontrado. Preencha o formulário acima para iniciar o Diário de Bordo!</div>`;
+      const container = document.getElementById('teamLogsTimeline');
+      if (logs.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400 bg-caena-bg/40 rounded-xl border border-white/5">Nenhum registro encontrado no Diário de Bordo.</div>`;
         return;
       }
 
-      timeline.innerHTML = filtered.map(log => {
-        const hasDoubt = log.hasOpenDoubt && log.doubts && log.doubts.trim() !== '';
-        const formattedDate = log.date ? log.date.split('-').reverse().join('/') : 'Sem data';
-
+      container.innerHTML = logs.map(l => {
+        const hasDoubt = l.hasOpenDoubt && l.doubts && l.doubts.trim() !== '';
+        const formattedDate = l.date ? l.date.split('-').reverse().join('/') : '-';
         return `
-          <div class="glass-card rounded-xl p-4 space-y-3 border ${hasDoubt ? 'border-red-500/40' : 'border-white/10'}">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/10">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-md bg-caena-orange/20 text-caena-gold font-mono text-xs font-bold">${escapeHtml(log.lesson || 'Aula')}</span>
-                <span class="text-xs font-mono text-slate-400"><i class="fa-regular fa-calendar mr-1"></i>${formattedDate}</span>
-                ${hasDoubt ? `<span class="px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-500/30 text-[10px] font-mono font-bold">DÚVIDA ABERTA</span>` : ''}
+          <div class="glass-card p-4 rounded-xl border ${hasDoubt ? 'border-red-500/50 shadow-lg shadow-red-500/10' : 'border-white/10'}">
+            <div class="flex flex-wrap justify-between items-center pb-2.5 border-b border-white/10 mb-3 gap-2">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="bg-caena-orange/20 text-caena-gold font-bold px-2.5 py-1 rounded-md">${escapeHtml(l.lesson || 'Aula')}</span>
+                <span class="text-slate-300 px-2.5 py-1 border border-white/10 rounded-md font-mono">${escapeHtml(formattedDate)}</span>
+                ${hasDoubt ? '<span class="bg-red-500 text-white px-2 py-1 rounded-md font-bold animate-pulse"><i class="fa-solid fa-hand mr-1"></i> Dúvida</span>' : ''}
               </div>
               <div class="flex items-center gap-1.5">
-                ${hasDoubt ? `<button onclick="resolveLogDoubt('${escapeHtml(log.id)}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 text-[11px] font-semibold transition cursor-pointer"><i class="fa-solid fa-check mr-1"></i>Resolver Dúvida</button>` : ''}
-                <button onclick="editClassLog('${escapeHtml(log.id)}')" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 text-xs transition cursor-pointer" title="Editar registro"><i class="fa-solid fa-pen"></i></button>
-                <button onclick="confirmDeleteLog('${escapeHtml(log.id)}')" class="admin-only p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/25 text-red-400 text-xs transition hidden cursor-pointer" title="Excluir registro (Prof.)"><i class="fa-solid fa-trash-can"></i></button>
+                ${l.doubts && l.doubts.trim() !== '' ? `<button onclick="toggleDoubtResolved('${escapeHtml(l.id)}')" title="${l.hasOpenDoubt ? 'Marcar dúvida como resolvida' : 'Reabrir dúvida'}" class="text-[10px] px-2 py-1 rounded font-bold transition cursor-pointer ${l.hasOpenDoubt ? 'bg-emerald-500 hover:bg-emerald-600 text-slate-950' : 'bg-white/10 hover:bg-white/20 text-slate-300'}"><i class="fa-solid ${l.hasOpenDoubt ? 'fa-check' : 'fa-rotate-left'}"></i></button>` : ''}
+                <button onclick="editClassLog('${escapeHtml(l.id)}')" title="Editar registro" class="px-2 py-1 bg-white/5 hover:bg-white/15 text-slate-300 rounded transition cursor-pointer"><i class="fa-solid fa-pen text-[10px]"></i></button>
+                <button onclick="confirmDeleteClassLog('${escapeHtml(l.id)}')" title="Excluir registro (Apenas Prof.)" class="admin-only px-2 py-1 bg-red-500/10 hover:bg-red-500/25 text-red-400 rounded transition hidden cursor-pointer"><i class="fa-solid fa-trash text-[10px]"></i></button>
               </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-              <div class="bg-emerald-950/20 border border-emerald-500/20 rounded-lg p-3">
-                <p class="font-bold text-emerald-400 mb-1"><i class="fa-solid fa-rocket mr-1"></i>Avanços</p>
-                <p class="text-slate-200 whitespace-pre-line">${escapeHtml(log.advances || '-')}</p>
+              <div class="bg-emerald-950/20 p-3 rounded-lg border border-emerald-500/20">
+                <b class="text-emerald-400 block mb-1">Avanços</b>
+                <p class="text-slate-200 whitespace-pre-wrap leading-relaxed">${escapeHtml(l.advances || '')}</p>
               </div>
-              <div class="bg-red-950/20 border border-red-500/20 rounded-lg p-3">
-                <p class="font-bold text-red-400 mb-1"><i class="fa-solid fa-circle-question mr-1"></i>Dúvidas</p>
-                <p class="text-slate-200 whitespace-pre-line">${escapeHtml(log.doubts || 'Nenhuma dúvida registrada.')}</p>
+              <div class="${hasDoubt ? 'bg-red-950/30 border-red-500/40' : 'bg-white/5 border-white/5'} p-3 rounded-lg border flex flex-col justify-between gap-2">
+                <div>
+                  <b class="${hasDoubt ? 'text-red-400' : 'text-slate-400'} block mb-1">Dúvidas</b>
+                  <p class="text-slate-200 whitespace-pre-wrap leading-relaxed">${l.doubts && l.doubts.trim() ? escapeHtml(l.doubts) : '<span class="text-slate-500 italic">Nenhuma dúvida registrada</span>'}</p>
+                </div>
+                <input type="text" onchange="saveProfessorReply('${escapeHtml(l.id)}', this.value)" value="${escapeHtml(l.professorReply || '')}" placeholder="Orientação do professor..." ${!state.isAdmin ? 'readonly title="Apenas professor"' : ''} class="w-full bg-caena-bg p-1.5 rounded text-caena-gold text-[11px] border border-white/10 focus:border-caena-gold focus:outline-none ${!state.isAdmin ? 'opacity-60 cursor-not-allowed' : ''}" />
               </div>
-              <div class="bg-amber-950/20 border border-caena-gold/20 rounded-lg p-3">
-                <p class="font-bold text-caena-gold mb-1"><i class="fa-solid fa-forward-step mr-1"></i>Próximos Passos</p>
-                <p class="text-slate-200 whitespace-pre-line">${escapeHtml(log.nextSteps || '-')}</p>
+              <div class="bg-amber-950/20 p-3 rounded-lg border border-caena-gold/20">
+                <b class="text-caena-gold block mb-1">Próximos Passos</b>
+                <p class="text-slate-200 whitespace-pre-wrap leading-relaxed">${escapeHtml(l.nextSteps || '')}</p>
               </div>
             </div>
           </div>
@@ -1286,27 +1462,32 @@
       const rankingEl = document.getElementById('rankingContainer');
       const gridEl = document.getElementById('overviewGridContainer');
 
-      // Pódio Top 3
       const top3 = sorted.slice(0, 3);
       const podiumOrder = top3.length === 3 ? [top3[1], top3[0], top3[2]] : top3;
 
       rankingEl.innerHTML = podiumOrder.map(team => {
         const pos = sorted.findIndex(x => x.id === team.id) + 1;
         const m = calculateMetrics(team);
+        const delayed = isProjectDelayed(team);
         const isFirst = pos === 1;
         const medal = pos === 1 ? '🥇 1º Lugar' : pos === 2 ? '🥈 2º Lugar' : '🥉 3º Lugar';
-        const border = pos === 1 ? 'border-caena-gold/60 bg-caena-gold/10' : pos === 2 ? 'border-slate-300/40 bg-white/5' : 'border-amber-700/50 bg-amber-900/10';
+        const border = delayed
+          ? 'border-red-500/70 bg-red-950/20 doubt-pulse'
+          : (pos === 1 ? 'border-caena-gold/60 bg-caena-gold/10' : pos === 2 ? 'border-slate-300/40 bg-white/5' : 'border-amber-700/50 bg-amber-900/10');
 
         return `
           <div onclick="selectTeam('${escapeHtml(team.id)}')" class="rounded-2xl p-5 border ${border} cursor-pointer transition hover:scale-[1.02] ${isFirst ? 'md:py-7 shadow-xl shadow-caena-gold/10' : ''}">
             <div class="flex items-center justify-between mb-2">
-              <span class="font-mono text-xs font-bold ${isFirst ? 'text-caena-gold' : 'text-slate-300'}">${medal}</span>
+              <div class="flex items-center gap-1.5">
+                <span class="font-mono text-xs font-bold ${isFirst ? 'text-caena-gold' : 'text-slate-300'}">${medal}</span>
+                ${delayed ? `<span class="px-1.5 py-0.5 rounded bg-red-500/25 border border-red-500/50 text-red-300 font-mono text-[9px] font-bold">ATRASADO</span>` : ''}
+              </div>
               <span class="font-display font-bold text-lg text-caena-gold">${m.totalPoints} pts</span>
             </div>
-            <h4 class="font-display font-bold text-lg text-white truncate">${escapeHtml(team.name)}</h4>
-            <p class="text-xs text-slate-300 truncate mb-3">${escapeHtml(team.projectName)}</p>
+            <h4 class="font-display font-bold text-lg text-white truncate">${escapeHtml(team.projectName || 'Projeto sem título')}</h4>
+            <p class="text-xs text-slate-400 truncate mb-3">${escapeHtml(getTeamName(team) || '-')}</p>
             <div class="w-full h-2 bg-caena-bg rounded-full overflow-hidden">
-              <div class="h-full gradient-tech" style="width:${m.progress}%"></div>
+              <div class="h-full ${delayed ? 'bg-red-500' : 'gradient-tech'}" style="width:${m.progress}%"></div>
             </div>
             <div class="flex justify-between text-[11px] font-mono text-slate-400 mt-2">
               <span>Progresso: ${m.progress}%</span>
@@ -1316,25 +1497,28 @@
         `;
       }).join('');
 
-      // Grid completo de acompanhamento
       gridEl.innerHTML = sorted.map((team, idx) => {
         const m = calculateMetrics(team);
+        const delayed = isProjectDelayed(team);
         return `
-          <div onclick="selectTeam('${escapeHtml(team.id)}')" class="glass-card rounded-xl p-4 space-y-3 cursor-pointer">
+          <div onclick="selectTeam('${escapeHtml(team.id)}')" class="glass-card rounded-xl p-4 space-y-3 cursor-pointer border ${delayed ? 'border-red-500/70 bg-red-950/20 doubt-pulse' : 'border-white/10'}">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
-                <span class="text-[11px] font-mono text-caena-gold font-bold">#${idx + 1}</span>
-                <h4 class="font-display font-bold text-base text-white truncate">${escapeHtml(team.name)}</h4>
-                <p class="text-xs text-slate-400 truncate">${escapeHtml(team.projectName)}</p>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[11px] font-mono text-caena-gold font-bold">#${idx + 1}</span>
+                  ${delayed ? `<span class="px-1.5 py-0.5 rounded bg-red-500/25 border border-red-500/50 text-red-300 font-mono text-[9px] font-bold">ATRASADO</span>` : ''}
+                </div>
+                <h4 class="font-display font-bold text-base text-white truncate">${escapeHtml(team.projectName || 'Projeto sem título')}</h4>
+                <p class="text-xs text-slate-400 truncate">${escapeHtml(getTeamName(team) || '-')}</p>
               </div>
               <span class="px-2 py-1 rounded-lg bg-caena-gold/15 text-caena-gold font-mono text-xs font-bold shrink-0">${m.totalPoints} pts</span>
             </div>
             <div class="w-full h-2 bg-caena-bg rounded-full overflow-hidden">
-              <div class="h-full gradient-tech" style="width:${m.progress}%"></div>
+              <div class="h-full ${delayed ? 'bg-red-500' : 'gradient-tech'}" style="width:${m.progress}%"></div>
             </div>
             <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
-              <span>${m.completed}/12 etapas (${m.progress}%)</span>
-              <span>${m.logsCount} diário(s)</span>
+              <span class="${delayed ? 'text-red-300 font-bold' : ''}">${m.completed}/12 etapas (${m.progress}%)</span>
+              <span>${m.logsCount} aula${m.logsCount === 1 ? '' : 's'} no diário</span>
             </div>
           </div>
         `;
@@ -1347,32 +1531,30 @@
 
       state.teams.forEach(team => {
         const comps = normalizeComponents(team);
-        const projLabel = team.projectName || team.name || 'Projeto sem nome';
+        const projLabel = team.projectName || getTeamName(team) || 'Projeto sem nome';
         comps.forEach(c => {
-          const key = c.name.trim();
-          if (!map[key]) map[key] = { name: key, totalQty: 0, projects: [] };
-          map[key].totalQty += c.qty;
-          map[key].projects.push({ project: projLabel, qty: c.qty });
+          if (!map[c.name]) map[c.name] = { total: 0, projects: [] };
+          map[c.name].total += c.qty;
+          map[c.name].projects.push({ name: projLabel, qty: c.qty });
         });
       });
 
-      const items = Object.values(map).sort((a, b) => b.totalQty - a.totalQty || a.name.localeCompare(b.name));
-
-      if (items.length === 0) {
-        container.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-slate-400">Nenhum componente cadastrado pelas equipes ainda.</div>`;
+      const keys = Object.keys(map).sort((a, b) => map[b].total - map[a].total);
+      if (keys.length === 0) {
+        container.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-slate-400">Nenhum componente registrado pelas equipes ainda.</div>`;
         return;
       }
 
-      container.innerHTML = items.map(item => `
-        <div class="glass-card rounded-xl p-4 flex flex-col justify-between gap-3">
-          <div class="flex items-start justify-between gap-2">
-            <h4 class="font-display font-bold text-sm text-white">${escapeHtml(item.name)}</h4>
-            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 font-mono text-xs font-bold shrink-0">${item.totalQty} un.</span>
+      container.innerHTML = keys.map(name => `
+        <div class="glass-card p-4 rounded-xl border border-emerald-500/20 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between border-b border-white/10 pb-2">
+            <span class="text-sm font-bold text-white">${escapeHtml(name)}</span>
+            <span class="text-lg font-display font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-lg" title="Total Necessário">${map[name].total}</span>
           </div>
-          <div class="space-y-1 border-t border-white/10 pt-2">
-            <p class="text-[10px] font-mono uppercase text-slate-400">Projetos solicitantes:</p>
+          <div>
+            <p class="text-[10px] font-mono text-slate-400 uppercase mb-1.5">Requisitado por (Projeto):</p>
             <div class="flex flex-wrap gap-1.5">
-              ${item.projects.map(p => `<span class="px-2 py-0.5 rounded bg-caena-bg border border-white/10 text-[11px] text-slate-200">${escapeHtml(p.project)} <strong class="text-caena-gold">(${p.qty}x)</strong></span>`).join('')}
+              ${map[name].projects.map(p => `<span class="text-[10px] text-slate-200 bg-white/5 border border-white/10 px-2 py-0.5 rounded inline-flex items-center gap-1">${escapeHtml(p.name)} <strong class="text-caena-orange">x${p.qty}</strong></span>`).join('')}
             </div>
           </div>
         </div>
@@ -1380,8 +1562,123 @@
     }
 
     // =========================================================================
-    // INTERAÇÕES DE EQUIPE, ETAPAS E DIÁRIO
+    // RENDERIZAÇÃO: PROJETOS DE SEMESTRES PASSADOS (EXPOSIÇÃO)
     // =========================================================================
+    function renderPastProjects() {
+      const container = document.getElementById('pastProjectsContainer');
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const filtered = state.pastProjects.filter(p => {
+        if (!q) return true;
+        const membersStr = parseMembersList(p.members).join(' ').toLowerCase();
+        const repairersStr = parseMembersList(p.repairers).join(' ').toLowerCase();
+        const compsStr = normalizeComponents(p).map(c => c.name).join(' ').toLowerCase();
+        return (p.projectName || '').toLowerCase().includes(q) ||
+               (p.semester || '').toLowerCase().includes(q) ||
+               (p.problemDescription || '').toLowerCase().includes(q) ||
+               membersStr.includes(q) ||
+               repairersStr.includes(q) ||
+               compsStr.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full text-center py-12 px-4 rounded-2xl bg-caena-bg/50 border border-white/10 space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-purple-500/15 border border-purple-500/30 text-purple-300 flex items-center justify-center text-2xl mx-auto">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+            <h4 class="font-display font-bold text-base text-white">${state.pastProjects.length === 0 ? 'Nenhum projeto de semestre passado cadastrado' : 'Nenhum projeto encontrado para esta busca'}</h4>
+            <p class="text-xs text-slate-400 max-w-md mx-auto">Adicione projetos de turmas anteriores que participarão da exposição com seus respectivos membros e informações básicas.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(proj => {
+        const members = parseMembersList(proj.members);
+        const repairers = parseMembersList(proj.repairers);
+        const comps = normalizeComponents(proj);
+        const imgSrc = (proj.imageUrl && proj.imageUrl.trim() !== '') ? escapeHtml(proj.imageUrl) : DEFAULT_IMAGE_SVG;
+
+        let linksHtml = '';
+        if (proj.tinkercadUrl) {
+          linksHtml += `<a href="${escapeHtml(proj.tinkercadUrl)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-caena-gold/15 hover:bg-caena-gold/25 border border-caena-gold/30 text-caena-gold text-[11px] font-medium flex items-center gap-1 transition"><i class="fa-solid fa-cube"></i> Tinkercad</a>`;
+        }
+        if (proj.codeUrl) {
+          linksHtml += `<a href="${escapeHtml(proj.codeUrl)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/30 text-purple-300 text-[11px] font-medium flex items-center gap-1 transition"><i class="fa-solid fa-code"></i> Código</a>`;
+        }
+        if (proj.driveUrl) {
+          linksHtml += `<a href="${escapeHtml(proj.driveUrl)}" target="_blank" rel="noopener noreferrer" title="Link de apoio ao projeto" class="px-2 py-1 rounded-lg bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/30 text-blue-300 text-[11px] font-medium flex items-center gap-1 transition"><i class="fa-solid fa-link"></i> Apoio</a>`;
+        }
+
+        return `
+          <div class="glass-card rounded-2xl overflow-hidden border border-purple-500/25 flex flex-col justify-between">
+            <div>
+              <div class="relative bg-caena-bg/70 border-b border-white/10">
+                <img src="${imgSrc}" onerror="this.src='${DEFAULT_IMAGE_SVG}'" alt="${escapeHtml(proj.projectName || 'Projeto')}" class="w-full h-44 object-cover" />
+                ${proj.semester ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-caena-bg/85 backdrop-blur-md border border-purple-400/40 text-purple-200 font-mono text-[10px] font-bold"><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(proj.semester)}</span>` : ''}
+                <div class="absolute top-3 right-3 flex items-center gap-1.5">
+                  <button onclick="openPastProjectModal('${escapeHtml(proj.id)}')" title="Editar projeto" class="w-8 h-8 rounded-lg bg-caena-bg/85 hover:bg-caena-orange text-white hover:text-slate-950 border border-white/15 flex items-center justify-center text-xs transition cursor-pointer"><i class="fa-solid fa-pen"></i></button>
+                  <button onclick="confirmDeletePastProject('${escapeHtml(proj.id)}')" title="Excluir projeto (Apenas Prof.)" class="admin-only w-8 h-8 rounded-lg bg-red-500/85 hover:bg-red-600 text-white border border-red-400/40 flex items-center justify-center text-xs transition hidden cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+                </div>
+              </div>
+
+              <div class="p-4 space-y-3.5">
+                <div>
+                  <h4 class="font-display font-bold text-lg text-white leading-snug">${escapeHtml(proj.projectName || 'Projeto sem nome')}</h4>
+                  <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">${escapeHtml(proj.problemDescription || 'Sem descrição.')}</p>
+                </div>
+
+                <div class="bg-caena-bg/60 border border-white/10 rounded-xl p-3">
+                  <p class="text-[10px] font-mono uppercase text-purple-300 mb-1.5 flex items-center gap-1.5"><i class="fa-solid fa-user-group"></i> Membros</p>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${members.length ? members.map(m => `<span class="px-2 py-0.5 rounded-md bg-purple-500/15 border border-purple-500/30 text-slate-100 text-[11px] font-medium">${escapeHtml(m)}</span>`).join('') : '<span class="text-[11px] text-slate-500 italic">Nenhum membro informado</span>'}
+                  </div>
+                </div>
+
+                ${repairers.length ? `
+                  <div class="bg-emerald-950/25 border border-emerald-500/30 rounded-xl p-3">
+                    <p class="text-[10px] font-mono uppercase text-emerald-300 mb-1.5 flex items-center gap-1.5"><i class="fa-solid fa-screwdriver-wrench"></i> Reparo para a Formatura</p>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${repairers.map(r => `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-100 text-[11px] font-medium">${escapeHtml(r)}</span>`).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+
+                ${comps.length ? `
+                  <div>
+                    <p class="text-[10px] font-mono uppercase text-slate-400 mb-1.5"><i class="fa-solid fa-microchip text-caena-orange mr-1"></i>Componentes</p>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${comps.map(c => `<span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] text-slate-300 inline-flex items-center gap-1">${escapeHtml(c.name)} <strong class="text-caena-orange">x${c.qty}</strong></span>`).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="px-4 py-3 border-t border-white/10 bg-caena-bg/40 flex flex-wrap items-center gap-2">
+              ${linksHtml || '<span class="text-[11px] text-slate-500 italic">Sem links anexados</span>'}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // AÇÕES E INTERAÇÕES DO USUÁRIO
+    // =========================================================================
+    function setDefaultLogDate() {
+      const el = document.getElementById('logDateInput');
+      if (el && !el.value) {
+        const now = new Date();
+        el.value = now.toISOString().split('T')[0];
+        const day = now.getDay();
+        const sel = document.getElementById('logLessonSelect');
+        if (day === 2 && sel) sel.value = 'Terça-feira';
+        if (day === 4 && sel) sel.value = 'Quinta-feira';
+      }
+    }
+
     window.selectTeam = (id) => {
       state.selectedTeamId = id;
       state.viewMode = 'detail';
@@ -1393,12 +1690,11 @@
       renderAll();
     };
 
-    window.handleSearchTeams = (val) => {
-      state.searchQuery = val || '';
-      const clearBtn = document.getElementById('clearSearchBtn');
-      if (state.searchQuery.trim()) clearBtn.classList.remove('hidden');
-      else clearBtn.classList.add('hidden');
+    window.handleSearchTeams = (q) => {
+      state.searchQuery = q || '';
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.searchQuery);
       renderTeamSelector();
+      if (state.viewMode === 'past') renderPastProjects();
     };
 
     window.clearTeamSearch = () => {
@@ -1408,152 +1704,274 @@
 
     window.toggleGlobalDoubtFilter = () => {
       state.globalDoubtFilter = !state.globalDoubtFilter;
-      renderKPIs();
-      renderTeamSelector();
-    };
-
-    window.updateStepStatus = (stepKey, value) => {
-      const team = state.teams.find(t => t.id === state.selectedTeamId);
-      if (!team) return;
-      if (!team.steps) team.steps = {};
-      if (!team.steps[stepKey]) team.steps[stepKey] = { status: 'pending', notes: '', score: 0 };
-      team.steps[stepKey].status = value;
-      saveState();
       renderAll();
-      showToast('Status da etapa atualizado!');
     };
 
-    window.updateStepNotes = (stepKey, value) => {
+    window.setTeamLogFilter = (filter) => {
+      state.teamLogFilter = filter;
       const team = state.teams.find(t => t.id === state.selectedTeamId);
-      if (!team) return;
-      if (!team.steps) team.steps = {};
-      if (!team.steps[stepKey]) team.steps[stepKey] = { status: 'pending', notes: '', score: 0 };
-      if (team.steps[stepKey].notes !== value) {
-        team.steps[stepKey].notes = value;
-        saveState();
-        showToast('Notas salvas!');
+      if (team) renderTeamLogs(team);
+    };
+
+    window.toggleLogForm = () => {
+      const form = document.getElementById('classLogForm');
+      if (form) {
+        setDefaultLogDate();
+        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const adv = document.getElementById('logAdvancesInput');
+        if (adv) adv.focus();
       }
     };
 
-    window.updateStepScore = (stepKey, value) => {
+    window.resetClassLogForm = () => {
+      document.getElementById('editingLogId').value = '';
+      document.getElementById('logAdvancesInput').value = '';
+      document.getElementById('logDoubtsInput').value = '';
+      document.getElementById('logNextStepsInput').value = '';
+      document.getElementById('logHasOpenDoubt').checked = true;
+      document.getElementById('logSubmitBtnText').innerText = 'Salvar Registro';
+      setDefaultLogDate();
+    };
+
+    window.handleSaveClassLog = (e) => {
+      e.preventDefault();
+      const team = state.teams.find(t => t.id === state.selectedTeamId);
+      if (!team) return;
+
+      const editingId = document.getElementById('editingLogId').value;
+      const doubtsText = document.getElementById('logDoubtsInput').value.trim();
+      const logs = normalizeLogs(team);
+      const existing = editingId ? logs.find(l => l.id === editingId) : null;
+
+      const logEntry = {
+        id: editingId || ('log-' + Date.now()),
+        lesson: document.getElementById('logLessonSelect').value,
+        date: document.getElementById('logDateInput').value,
+        advances: document.getElementById('logAdvancesInput').value.trim(),
+        doubts: doubtsText,
+        hasOpenDoubt: document.getElementById('logHasOpenDoubt').checked && doubtsText !== '',
+        nextSteps: document.getElementById('logNextStepsInput').value.trim(),
+        professorReply: existing ? (existing.professorReply || '') : ''
+      };
+
+      if (editingId) {
+        const idx = logs.findIndex(l => l.id === editingId);
+        if (idx > -1) logs[idx] = logEntry;
+      } else {
+        logs.unshift(logEntry);
+      }
+
+      team.logs = logs;
+      saveState();
+      window.resetClassLogForm();
+      renderAll();
+      window.showToast('Registro salvo no Diário de Bordo!');
+    };
+
+    window.editClassLog = (logId) => {
+      const team = state.teams.find(t => t.id === state.selectedTeamId);
+      if (!team) return;
+      const log = normalizeLogs(team).find(l => l.id === logId);
+      if (!log) return;
+
+      document.getElementById('editingLogId').value = log.id;
+      document.getElementById('logLessonSelect').value = log.lesson || 'Terça-feira';
+      document.getElementById('logDateInput').value = log.date || '';
+      document.getElementById('logAdvancesInput').value = log.advances || '';
+      document.getElementById('logDoubtsInput').value = log.doubts || '';
+      document.getElementById('logHasOpenDoubt').checked = !!log.hasOpenDoubt;
+      document.getElementById('logNextStepsInput').value = log.nextSteps || '';
+      document.getElementById('logSubmitBtnText').innerText = 'Atualizar Registro';
+      document.getElementById('classLogForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    window.toggleDoubtResolved = (logId) => {
+      const team = state.teams.find(t => t.id === state.selectedTeamId);
+      if (!team) return;
+      const logs = normalizeLogs(team);
+      const log = logs.find(l => l.id === logId);
+      if (log) {
+        log.hasOpenDoubt = !log.hasOpenDoubt;
+        team.logs = logs;
+        saveState();
+        renderAll();
+      }
+    };
+
+    window.saveProfessorReply = (logId, text) => {
       if (!state.isAdmin) {
-        showToast('Ative o Modo Professor para alterar notas.', 'error');
+        window.showToast('Apenas o professor pode registrar orientações.', 'error');
+        return;
+      }
+      const team = state.teams.find(t => t.id === state.selectedTeamId);
+      if (!team) return;
+      const logs = normalizeLogs(team);
+      const log = logs.find(l => l.id === logId);
+      if (log) {
+        log.professorReply = text.trim();
+        team.logs = logs;
+        saveState();
+        window.showToast('Orientação salva!');
+      }
+    };
+
+    window.confirmDeleteClassLog = (logId) => {
+      if (!state.isAdmin) {
+        window.showToast('Apenas o professor pode excluir registros.', 'error');
+        return;
+      }
+      openConfirmModal('Excluir Registro?', 'Tem certeza que deseja remover esta aula do Diário de Bordo?', () => {
+        const team = state.teams.find(t => t.id === state.selectedTeamId);
+        if (team) {
+          team.logs = normalizeLogs(team).filter(l => l.id !== logId);
+          saveState();
+          renderAll();
+          window.showToast('Registro excluído.');
+        }
+      });
+    };
+
+    window.handleStepStatusChange = (key, val) => {
+      const team = state.teams.find(t => t.id === state.selectedTeamId);
+      if (!team) return;
+      if (!team.steps) team.steps = {};
+      if (!team.steps[key]) team.steps[key] = { status: 'pending', notes: '', score: 0 };
+      team.steps[key].status = val;
+      saveState();
+      renderAll();
+    };
+
+    window.handleStepNotesInput = (key, val) => {
+      const team = state.teams.find(t => t.id === state.selectedTeamId);
+      if (!team) return;
+      if (!team.steps) team.steps = {};
+      if (!team.steps[key]) team.steps[key] = { status: 'pending', notes: '', score: 0 };
+      team.steps[key].notes = val;
+      saveState();
+      const ind = document.getElementById(`saveIndicator_${key}`);
+      if (ind) {
+        ind.classList.remove('opacity-0');
+        clearTimeout(notesDebounceTimers[key]);
+        notesDebounceTimers[key] = setTimeout(() => ind.classList.add('opacity-0'), 1500);
+      }
+    };
+
+    window.handleStepScoreInput = (key, val) => {
+      if (!state.isAdmin) {
+        window.showToast('Apenas o professor pode atribuir notas.', 'error');
+        renderActiveTeamWorkspace();
         return;
       }
       const team = state.teams.find(t => t.id === state.selectedTeamId);
       if (!team) return;
       if (!team.steps) team.steps = {};
-      if (!team.steps[stepKey]) team.steps[stepKey] = { status: 'pending', notes: '', score: 0 };
-      let num = parseFloat(value);
-      if (isNaN(num)) num = 0;
-      num = Math.max(0, Math.min(10, num));
-      team.steps[stepKey].score = num;
+      if (!team.steps[key]) team.steps[key] = { status: 'pending', notes: '', score: 0 };
+      let num = parseInt(val, 10);
+      if (isNaN(num) || num < 0) num = 0;
+      if (num > 10) num = 10;
+      team.steps[key].score = num;
+      const inputEl = document.getElementById(`scoreInput_${key}`);
+      if (inputEl) inputEl.value = num;
       saveState();
       renderAll();
-      showToast(`Nota ${num} salva!`);
     };
 
     window.adjustTeamPoints = (delta) => {
-      if (!state.isAdmin) return;
+      if (!state.isAdmin) {
+        window.showToast('Apenas o professor pode alterar pontos extras.', 'error');
+        return;
+      }
       const team = state.teams.find(t => t.id === state.selectedTeamId);
       if (!team) return;
-      team.extraPoints = getExtraPoints(team) + delta;
+      const updatedPoints = getExtraPoints(team) + delta;
+      team.points = updatedPoints;
+      team.extraPoints = updatedPoints;
       saveState();
       renderAll();
     };
 
     // =========================================================================
-    // MODAL DE CADASTRO / EDIÇÃO DE EQUIPE (PRESERVA PROGRESSO!)
+    // HELPER DE COMPONENTES PARA MODAIS
     // =========================================================================
-    function renderModalComponentsGrid(selectedList) {
-      const grid = document.getElementById('modalComponentsGrid');
-      const selectedMap = {};
-      (selectedList || []).forEach(c => { selectedMap[c.name] = c.qty; });
+    function buildComponentsGrid(gridId, savedComps) {
+      const savedNames = savedComps.map(c => c.name);
+      const allNames = [...new Set([...AVAILABLE_COMPONENTS, ...savedNames])];
 
-      const allNames = [...AVAILABLE_COMPONENTS];
-      modalCustomComponents.forEach(name => {
-        if (!allNames.includes(name)) allNames.push(name);
-      });
-
-      grid.innerHTML = allNames.map((name, idx) => {
-        const isChecked = selectedMap[name] !== undefined;
-        const qty = isChecked ? selectedMap[name] : 1;
+      document.getElementById(gridId).innerHTML = allNames.map(name => {
         const isCustom = !AVAILABLE_COMPONENTS.includes(name);
-
+        const found = savedComps.find(c => c.name === name);
+        const isChecked = !!found;
+        const qty = found ? found.qty : 1;
+        const deleteBtn = isCustom
+          ? `<button type="button" onclick="this.closest('.component-item').remove()" class="text-red-400 hover:text-red-300 opacity-75 group-hover:opacity-100 transition-opacity ml-1 cursor-pointer" title="Remover"><i class="fa-solid fa-xmark"></i></button>`
+          : '';
         return `
-          <div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-caena-bg border border-white/10 group">
-            <label class="flex items-center gap-2 cursor-pointer min-w-0 flex-1">
-              <input type="checkbox" class="comp-checkbox accent-caena-orange" data-name="${escapeHtml(name)}" ${isChecked ? 'checked' : ''} onchange="toggleCompQtyInput(this)" />
-              <span class="text-slate-200 truncate" title="${escapeHtml(name)}">${escapeHtml(name)}</span>
+          <div class="flex items-center justify-between p-2 rounded-lg bg-caena-bg border border-white/10 relative group component-item">
+            <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+              <input type="checkbox" value="${escapeHtml(name)}" ${isChecked ? 'checked' : ''} onchange="this.closest('.component-item').querySelector('input[type=number]').disabled = !this.checked" class="accent-caena-orange shrink-0">
+              <span class="text-slate-200 truncate pr-2 text-[11px]">${escapeHtml(name)}</span>
             </label>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <input type="number" min="1" max="99" value="${qty}" class="comp-qty w-11 rounded bg-caena-surface border border-caena-border px-1.5 py-0.5 text-center font-mono text-xs text-caena-gold ${isChecked ? '' : 'opacity-40'}" ${isChecked ? '' : 'disabled'} />
-              ${isCustom ? `<button type="button" onclick="removeCustomComponent('${escapeHtml(name)}')" title="Remover componente" class="text-red-400 hover:text-red-300 px-1 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>` : ''}
+            <div class="flex items-center gap-1 shrink-0">
+              <input type="number" min="1" max="99" value="${qty}" ${!isChecked ? 'disabled' : ''} class="w-12 rounded bg-caena-surface border border-caena-border px-1 py-0.5 text-[10px] text-center text-white focus:border-caena-orange outline-none disabled:opacity-30 transition-opacity">
+              ${deleteBtn}
             </div>
           </div>
         `;
       }).join('');
     }
 
-    window.toggleCompQtyInput = (checkbox) => {
-      const row = checkbox.closest('div');
-      const qtyInput = row ? row.querySelector('.comp-qty') : null;
-      if (!qtyInput) return;
-      if (checkbox.checked) {
-        qtyInput.disabled = false;
-        qtyInput.classList.remove('opacity-40');
-      } else {
-        qtyInput.disabled = true;
-        qtyInput.classList.add('opacity-40');
-      }
-    };
-
-    function getCurrentModalSelectedComponents() {
-      const items = [];
-      document.querySelectorAll('#modalComponentsGrid .comp-checkbox:checked').forEach(cb => {
-        const row = cb.closest('div');
-        const qtyInput = row ? row.querySelector('.comp-qty') : null;
-        const qty = Math.max(1, parseInt(qtyInput ? qtyInput.value : '1', 10) || 1);
-        items.push({ name: cb.getAttribute('data-name'), qty });
+    function readComponentsFromGrid(gridId) {
+      const components = [];
+      document.querySelectorAll(`#${gridId} .component-item`).forEach(el => {
+        const cb = el.querySelector('input[type="checkbox"]');
+        if (cb && cb.checked) {
+          const qtyInput = el.querySelector('input[type="number"]');
+          components.push({
+            name: cb.value,
+            qty: Math.max(1, parseInt(qtyInput.value, 10) || 1)
+          });
+        }
       });
-      return items;
+      return components;
     }
 
-    window.addNewComponent = () => {
-      const input = document.getElementById('newComponentInput');
-      const val = (input.value || '').trim();
+    window.addNewComponent = (gridId = 'modalComponentsGrid', inputId = 'newComponentInput') => {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const val = input.value.trim();
       if (!val) return;
-      const currentSelected = getCurrentModalSelectedComponents();
-      if (!AVAILABLE_COMPONENTS.includes(val) && !modalCustomComponents.includes(val)) {
-        modalCustomComponents.push(val);
-      }
-      if (!currentSelected.some(c => c.name === val)) {
-        currentSelected.push({ name: val, qty: 1 });
-      }
+      const grid = document.getElementById(gridId);
+      if (!grid) return;
+
+      const div = document.createElement('div');
+      div.className = 'flex items-center justify-between p-2 rounded-lg bg-caena-bg border border-white/10 relative group component-item';
+      div.innerHTML = `
+        <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+          <input type="checkbox" value="${escapeHtml(val)}" checked onchange="this.closest('.component-item').querySelector('input[type=number]').disabled = !this.checked" class="accent-caena-orange shrink-0">
+          <span class="text-slate-200 truncate pr-2 text-[11px]">${escapeHtml(val)}</span>
+        </label>
+        <div class="flex items-center gap-1 shrink-0">
+          <input type="number" min="1" max="99" value="1" class="w-12 rounded bg-caena-surface border border-caena-border px-1 py-0.5 text-[10px] text-center text-white focus:border-caena-orange outline-none transition-opacity">
+          <button type="button" onclick="this.closest('.component-item').remove()" class="text-red-400 hover:text-red-300 opacity-75 group-hover:opacity-100 transition-opacity ml-1 cursor-pointer" title="Remover"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      `;
+      grid.appendChild(div);
       input.value = '';
-      renderModalComponentsGrid(currentSelected);
     };
 
-    window.removeCustomComponent = (name) => {
-      const currentSelected = getCurrentModalSelectedComponents().filter(c => c.name !== name);
-      modalCustomComponents = modalCustomComponents.filter(c => c !== name);
-      renderModalComponentsGrid(currentSelected);
-    };
-
+    // =========================================================================
+    // MODAL DE CADASTRO / EDIÇÃO DE EQUIPE (SEMESTRE ATUAL)
+    // =========================================================================
     window.openTeamModal = (teamId = null) => {
-      const modal = document.getElementById('teamModal');
       const title = document.getElementById('teamModalTitle');
-      document.getElementById('teamForm').reset();
-      modalCustomComponents = [];
+      const team = teamId ? state.teams.find(t => t.id === teamId) : null;
 
-      if (teamId) {
-        const team = state.teams.find(t => t.id === teamId);
-        if (!team) return;
-        title.innerText = `Editar Equipe: ${team.name}`;
+      if (team) {
+        title.innerText = `Editar Projeto: ${team.projectName || getTeamName(team)}`;
         document.getElementById('modalTeamId').value = team.id;
-        document.getElementById('modalTeamName').value = team.name || '';
+        document.getElementById('modalTeamName').value = getTeamName(team);
         document.getElementById('modalProjectName').value = team.projectName || '';
-        document.getElementById('modalProjectProblem').value = team.problem || '';
+        document.getElementById('modalProjectProblem').value = getProblemDescription(team);
         document.getElementById('rolePrompt').value = (team.roles && team.roles.prompt) || '';
         document.getElementById('roleHardware').value = (team.roles && team.roles.hardware) || '';
         document.getElementById('roleCode').value = (team.roles && team.roles.code) || '';
@@ -1562,20 +1980,18 @@
         document.getElementById('modalCodeUrl').value = team.codeUrl || '';
         document.getElementById('modalImageUrl').value = team.imageUrl || '';
         document.getElementById('modalDriveUrl').value = team.driveUrl || '';
-
-        const comps = normalizeComponents(team);
-        comps.forEach(c => {
-          if (!AVAILABLE_COMPONENTS.includes(c.name) && !modalCustomComponents.includes(c.name)) {
-            modalCustomComponents.push(c.name);
-          }
-        });
-        renderModalComponentsGrid(comps);
       } else {
         title.innerText = 'Nova Equipe & Projeto Final';
+        document.getElementById('teamForm').reset();
         document.getElementById('modalTeamId').value = '';
-        renderModalComponentsGrid([]);
       }
 
+      const savedComps = team
+        ? normalizeComponents(team)
+        : AVAILABLE_COMPONENTS.slice(0, 3).map(name => ({ name, qty: 1 }));
+      buildComponentsGrid('modalComponentsGrid', savedComps);
+
+      const modal = document.getElementById('teamModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     };
@@ -1588,28 +2004,31 @@
 
     window.handleSaveTeam = (e) => {
       e.preventDefault();
-      const editingId = (document.getElementById('modalTeamId').value || '').trim();
+      const editingId = document.getElementById('modalTeamId').value.trim();
       const name = document.getElementById('modalTeamName').value.trim();
       const projectName = document.getElementById('modalProjectName').value.trim();
       const problem = document.getElementById('modalProjectProblem').value.trim();
+
       const roles = {
         prompt: document.getElementById('rolePrompt').value.trim(),
         hardware: document.getElementById('roleHardware').value.trim(),
         code: document.getElementById('roleCode').value.trim(),
         tester: document.getElementById('roleTester').value.trim()
       };
-      const components = getCurrentModalSelectedComponents();
+
+      const components = readComponentsFromGrid('modalComponentsGrid');
       const tinkercadUrl = document.getElementById('modalTinkercadUrl').value.trim();
       const codeUrl = document.getElementById('modalCodeUrl').value.trim();
       const imageUrl = document.getElementById('modalImageUrl').value.trim();
       const driveUrl = document.getElementById('modalDriveUrl').value.trim();
 
       if (editingId) {
-        // Atualiza apenas os dados cadastrais, preservando 100% de steps, logs e pontos!
         const existing = state.teams.find(t => t.id === editingId);
         if (existing) {
+          existing.teamName = name;
           existing.name = name;
           existing.projectName = projectName;
+          existing.problemDescription = problem;
           existing.problem = problem;
           existing.roles = roles;
           existing.components = components;
@@ -1619,13 +2038,22 @@
           existing.driveUrl = driveUrl;
           saveState();
           renderAll();
-          showToast('Dados da equipe atualizados (progresso preservado)!');
+          window.showToast('Dados da equipe atualizados (progresso preservado)!');
         }
       } else {
+        const initialSteps = {};
+        OFFICIAL_PILLARS.forEach(p => {
+          p.steps.forEach(s => {
+            initialSteps[s.key] = { status: 'pending', notes: '', score: 0 };
+          });
+        });
+
         const newTeam = {
           id: 'team-' + Date.now(),
+          teamName: name,
           name,
           projectName,
+          problemDescription: problem,
           problem,
           roles,
           components,
@@ -1633,8 +2061,9 @@
           codeUrl,
           imageUrl,
           driveUrl,
+          points: 0,
           extraPoints: 0,
-          steps: {},
+          steps: initialSteps,
           logs: []
         };
         state.teams.push(newTeam);
@@ -1642,158 +2071,262 @@
         state.viewMode = 'detail';
         saveState();
         renderAll();
-        showToast('Nova equipe cadastrada com sucesso!');
+        window.showToast('Nova equipe cadastrada com sucesso!');
       }
 
-      closeTeamModal();
+      window.closeTeamModal();
     };
 
     window.confirmDeleteTeam = (teamId) => {
-      if (!state.isAdmin) return;
+      if (!state.isAdmin) {
+        window.showToast('Apenas o professor pode excluir equipes.', 'error');
+        return;
+      }
       const team = state.teams.find(t => t.id === teamId);
       if (!team) return;
       openConfirmModal(
         'Excluir Equipe?',
-        `Tem certeza que deseja excluir permanentemente a equipe "${team.name}" e todos os seus registros?`,
+        `Tem certeza que deseja excluir permanentemente o projeto "${team.projectName || getTeamName(team)}" e todos os seus registros?`,
         () => {
           state.teams = state.teams.filter(t => t.id !== teamId);
-          state.selectedTeamId = state.teams.length > 0 ? state.teams[0].id : null;
+          state.selectedTeamId = state.teams.length ? state.teams[0].id : null;
           saveState();
           renderAll();
-          showToast('Equipe excluída.', 'info');
+          window.showToast('Equipe removida.');
         }
       );
     };
 
     // =========================================================================
-    // DIÁRIO DE BORDO
+    // MODAL DE CADASTRO / EDIÇÃO DE PROJETO DE SEMESTRE PASSADO
     // =========================================================================
-    window.setDefaultLogDate = () => {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      const dateInput = document.getElementById('logDateInput');
-      const lessonSelect = document.getElementById('logLessonSelect');
-      if (dateInput) dateInput.value = `${y}-${m}-${d}`;
-      if (lessonSelect) {
-        const day = now.getDay(); // 2 = Terça, 4 = Quinta
-        lessonSelect.value = day === 4 ? 'Quinta-feira' : 'Terça-feira';
+    window.openPastProjectModal = (pastId = null) => {
+      const title = document.getElementById('pastProjectModalTitle');
+      const proj = pastId ? state.pastProjects.find(p => p.id === pastId) : null;
+
+      if (proj) {
+        title.innerText = `Editar Projeto: ${proj.projectName || 'Semestre Passado'}`;
+        document.getElementById('modalPastId').value = proj.id;
+        document.getElementById('modalPastProjectName').value = proj.projectName || '';
+        document.getElementById('modalPastSemester').value = proj.semester || '';
+        document.getElementById('modalPastProblem').value = proj.problemDescription || '';
+        document.getElementById('modalPastMembers').value = parseMembersList(proj.members).join(', ');
+        document.getElementById('modalPastRepairers').value = parseMembersList(proj.repairers).join(', ');
+        document.getElementById('modalPastTinkercadUrl').value = proj.tinkercadUrl || '';
+        document.getElementById('modalPastCodeUrl').value = proj.codeUrl || '';
+        document.getElementById('modalPastImageUrl').value = proj.imageUrl || '';
+        document.getElementById('modalPastDriveUrl').value = proj.driveUrl || '';
+      } else {
+        title.innerText = 'Adicionar Projeto de Semestre Passado';
+        document.getElementById('pastProjectForm').reset();
+        document.getElementById('modalPastId').value = '';
       }
-    };
-    window.setDefaultLogDate();
 
-    window.toggleLogForm = () => {
-      const form = document.getElementById('classLogForm');
-      if (form) {
-        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        const adv = document.getElementById('logAdvancesInput');
-        if (adv) adv.focus();
-      }
+      const savedComps = proj ? normalizeComponents(proj) : [];
+      buildComponentsGrid('modalPastComponentsGrid', savedComps);
+
+      const modal = document.getElementById('pastProjectModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     };
 
-    window.setTeamLogFilter = (f) => {
-      state.teamLogFilter = f;
-      renderActiveTeamWorkspace();
+    window.closePastProjectModal = () => {
+      const modal = document.getElementById('pastProjectModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     };
 
-    window.resetClassLogForm = () => {
-      document.getElementById('editingLogId').value = '';
-      document.getElementById('logAdvancesInput').value = '';
-      document.getElementById('logDoubtsInput').value = '';
-      document.getElementById('logNextStepsInput').value = '';
-      document.getElementById('logHasOpenDoubt').checked = true;
-      document.getElementById('logSubmitBtnText').innerText = 'Salvar Registro';
-      window.setDefaultLogDate();
-    };
-
-    window.handleSaveClassLog = (e) => {
+    window.handleSavePastProject = (e) => {
       e.preventDefault();
-      const team = state.teams.find(t => t.id === state.selectedTeamId);
-      if (!team) return;
+      const editingId = document.getElementById('modalPastId').value.trim();
+      const projectName = document.getElementById('modalPastProjectName').value.trim();
+      const semester = document.getElementById('modalPastSemester').value.trim();
+      const problemDescription = document.getElementById('modalPastProblem').value.trim();
+      const members = parseMembersList(document.getElementById('modalPastMembers').value);
+      const repairers = parseMembersList(document.getElementById('modalPastRepairers').value);
+      const components = readComponentsFromGrid('modalPastComponentsGrid');
+      const tinkercadUrl = document.getElementById('modalPastTinkercadUrl').value.trim();
+      const codeUrl = document.getElementById('modalPastCodeUrl').value.trim();
+      const imageUrl = document.getElementById('modalPastImageUrl').value.trim();
+      const driveUrl = document.getElementById('modalPastDriveUrl').value.trim();
 
-      const logs = normalizeLogs(team);
-      const editingLogId = document.getElementById('editingLogId').value;
-      const lesson = document.getElementById('logLessonSelect').value;
-      const date = document.getElementById('logDateInput').value;
-      const advances = document.getElementById('logAdvancesInput').value.trim();
-      const doubts = document.getElementById('logDoubtsInput').value.trim();
-      const hasOpenDoubt = document.getElementById('logHasOpenDoubt').checked && doubts.length > 0;
-      const nextSteps = document.getElementById('logNextStepsInput').value.trim();
-
-      if (editingLogId) {
-        const idx = logs.findIndex(l => l.id === editingLogId);
-        if (idx !== -1) {
-          logs[idx] = { ...logs[idx], lesson, date, advances, doubts, hasOpenDoubt, nextSteps };
+      if (editingId) {
+        const existing = state.pastProjects.find(p => p.id === editingId);
+        if (existing) {
+          existing.projectName = projectName;
+          existing.semester = semester;
+          existing.problemDescription = problemDescription;
+          existing.members = members;
+          existing.repairers = repairers;
+          existing.components = components;
+          existing.tinkercadUrl = tinkercadUrl;
+          existing.codeUrl = codeUrl;
+          existing.imageUrl = imageUrl;
+          existing.driveUrl = driveUrl;
+          savePastProjectsState();
+          renderAll();
+          window.showToast('Projeto de semestre passado atualizado!');
         }
       } else {
-        logs.push({
-          id: 'log-' + Date.now(),
-          lesson,
-          date,
-          advances,
-          doubts,
-          hasOpenDoubt,
-          nextSteps,
-          createdAt: Date.now()
-        });
+        const newPast = {
+          id: 'past-' + Date.now(),
+          projectName,
+          semester,
+          problemDescription,
+          members,
+          repairers,
+          components,
+          tinkercadUrl,
+          codeUrl,
+          imageUrl,
+          driveUrl
+        };
+        state.pastProjects.unshift(newPast);
+        state.viewMode = 'past';
+        savePastProjectsState();
+        renderAll();
+        window.showToast('Projeto de semestre passado adicionado à exposição!');
       }
 
-      team.logs = logs;
-      saveState();
-      resetClassLogForm();
-      renderAll();
-      showToast('Diário de Bordo salvo com sucesso!');
+      window.closePastProjectModal();
     };
 
-    window.editClassLog = (logId) => {
-      const team = state.teams.find(t => t.id === state.selectedTeamId);
-      if (!team) return;
-      const log = normalizeLogs(team).find(l => l.id === logId);
-      if (!log) return;
-
-      document.getElementById('editingLogId').value = log.id;
-      const sel = document.getElementById('logLessonSelect');
-      if (log.lesson === 'Terça-feira' || log.lesson === 'Quinta-feira') sel.value = log.lesson;
-      document.getElementById('logDateInput').value = log.date || '';
-      document.getElementById('logAdvancesInput').value = log.advances || '';
-      document.getElementById('logDoubtsInput').value = log.doubts || '';
-      document.getElementById('logHasOpenDoubt').checked = !!log.hasOpenDoubt;
-      document.getElementById('logNextStepsInput').value = log.nextSteps || '';
-      document.getElementById('logSubmitBtnText').innerText = 'Atualizar Registro';
-      window.toggleLogForm();
-    };
-
-    window.resolveLogDoubt = (logId) => {
-      const team = state.teams.find(t => t.id === state.selectedTeamId);
-      if (!team) return;
-      const logs = normalizeLogs(team);
-      const log = logs.find(l => l.id === logId);
-      if (log) {
-        log.hasOpenDoubt = false;
-        team.logs = logs;
-        saveState();
-        renderAll();
-        showToast('Dúvida marcada como resolvida!');
+    window.confirmDeletePastProject = (pastId) => {
+      if (!state.isAdmin) {
+        window.showToast('Apenas o professor pode excluir projetos.', 'error');
+        return;
       }
-    };
-
-    window.confirmDeleteLog = (logId) => {
-      if (!state.isAdmin) return;
-      openConfirmModal('Excluir Registro?', 'Deseja remover este registro do Diário de Bordo?', () => {
-        const team = state.teams.find(t => t.id === state.selectedTeamId);
-        if (!team) return;
-        team.logs = normalizeLogs(team).filter(l => l.id !== logId);
-        saveState();
-        renderAll();
-        showToast('Registro excluído.', 'info');
-      });
+      const proj = state.pastProjects.find(p => p.id === pastId);
+      if (!proj) return;
+      openConfirmModal(
+        'Excluir Projeto Anterior?',
+        `Tem certeza que deseja remover "${proj.projectName || 'este projeto'}" da aba de semestres passados?`,
+        () => {
+          state.pastProjects = state.pastProjects.filter(p => p.id !== pastId);
+          savePastProjectsState();
+          renderAll();
+          window.showToast('Projeto removido.');
+        }
+      );
     };
 
     // =========================================================================
-    // EXPORTAÇÕES (INVENTÁRIO E RELATÓRIO DE ALUNOS)
+    // MODAIS AUXILIARES, ADMIN E EXPORTAÇÕES
     // =========================================================================
-    function downloadTextFile(filename, content) {
+    function openConfirmModal(title, msg, cb) {
+      document.getElementById('confirmModalTitle').innerText = title;
+      document.getElementById('confirmModalMessage').innerText = msg;
+      confirmCallback = cb;
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    window.closeConfirmModal = () => {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      confirmCallback = null;
+    };
+
+    document.getElementById('confirmModalActionBtn').addEventListener('click', () => {
+      if (confirmCallback) confirmCallback();
+      window.closeConfirmModal();
+    });
+
+    window.openSafetyModal = () => {
+      const modal = document.getElementById('safetyModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeSafetyModal = () => {
+      const modal = document.getElementById('safetyModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.openDeadlineNoticeModal = () => {
+      const modal = document.getElementById('deadlineNoticeModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeDeadlineNoticeModal = () => {
+      const modal = document.getElementById('deadlineNoticeModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.toggleAdminMode = () => {
+      if (state.isAdmin) {
+        state.isAdmin = false;
+        window.showToast('Modo Professor desativado.');
+        renderAll();
+      } else {
+        document.getElementById('adminPasswordInput').value = '';
+        const modal = document.getElementById('adminModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => document.getElementById('adminPasswordInput').focus(), 50);
+      }
+    };
+
+    window.closeAdminModal = () => {
+      const modal = document.getElementById('adminModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.verifyAdminPassword = () => {
+      const pass = document.getElementById('adminPasswordInput').value;
+      if (pass === 'caena2026') {
+        state.isAdmin = true;
+        window.closeAdminModal();
+        window.showToast('Modo Professor ativado!');
+        renderAll();
+      } else {
+        window.showToast('Senha incorreta.', 'error');
+      }
+    };
+
+    window.copyText = (text, message = 'Copiado!') => {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        window.showToast(message);
+      } catch (e) {
+        window.showToast('Não foi possível copiar automaticamente.', 'error');
+      }
+    };
+
+    window.copyTinkercadCode = () => {
+      window.copyText('MRX RNT M63', 'Código da turma Tinkercad copiado!');
+    };
+
+    window.showToast = (msg, type = 'success') => {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const icon = type === 'error' ? 'fa-triangle-exclamation text-red-400' : 'fa-check-circle text-emerald-400';
+      toast.className = `glass-panel rounded-xl px-4 py-3 border ${type === 'error' ? 'border-red-500/40' : 'border-emerald-500/40'} flex items-center gap-3 text-sm text-white shadow-xl transition-opacity duration-300`;
+      toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${escapeHtml(msg)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    };
+
+    function downloadTXT(filename, content) {
       const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1808,187 +2341,59 @@
     window.exportInventoryTXT = () => {
       const map = {};
       state.teams.forEach(team => {
-        const projLabel = team.projectName || team.name || 'Projeto sem nome';
+        const projLabel = team.projectName || getTeamName(team) || 'Projeto sem nome';
         normalizeComponents(team).forEach(c => {
-          if (!map[c.name]) map[c.name] = { name: c.name, totalQty: 0, projects: [] };
-          map[c.name].totalQty += c.qty;
-          map[c.name].projects.push(`${projLabel} (${c.qty}x)`);
+          if (!map[c.name]) map[c.name] = { total: 0, projects: [] };
+          map[c.name].total += c.qty;
+          map[c.name].projects.push({ name: projLabel, qty: c.qty });
         });
       });
-      const items = Object.values(map).sort((a, b) => b.totalQty - a.totalQty);
-      let txt = `INVENTÁRIO DE COMPONENTES - ROBÓTICA CAENA (INCLUSÃO TECH 2026.2)\n`;
-      txt += `Gerado em: ${new Date().toLocaleString('pt-BR')}\n`;
-      txt += `====================================================================\n\n`;
-      items.forEach(item => {
-        txt += `[ ${item.totalQty}x ] ${item.name}\n`;
-        txt += `   Projetos: ${item.projects.join(', ')}\n\n`;
+
+      const keys = Object.keys(map).sort((a, b) => map[b].total - map[a].total);
+      if (keys.length === 0) {
+        window.showToast('Nenhum componente para exportar.', 'error');
+        return;
+      }
+
+      let txt = 'INVENTÁRIO DE COMPONENTES - ROBÓTICA CAENA (INCLUSÃO TECH 2026.2)\n';
+      txt += '==================================================================\n\n';
+      keys.forEach(name => {
+        txt += `${name} — Total: ${map[name].total}\n`;
+        map[name].projects.forEach(p => {
+          txt += `  • ${p.name} (x${p.qty})\n`;
+        });
+        txt += '\n';
       });
-      downloadTextFile('inventario_caena_2026.txt', txt);
-      showToast('Inventário exportado!');
+
+      downloadTXT(`Inventario_CAENA_${new Date().toISOString().slice(0, 10)}.txt`, txt);
+      window.showToast('Lista de inventário exportada!');
     };
 
     window.exportStudentsReportTXT = () => {
-      const sorted = [...state.teams].sort((a, b) => (a.projectName || '').localeCompare(b.projectName || ''));
-      let txt = `RELATÓRIO DE PROJETOS E ESTUDANTES - ROBÓTICA CAENA (2026.2)\n`;
-      txt += `Gerado em: ${new Date().toLocaleString('pt-BR')}\n`;
-      txt += `====================================================================\n\n`;
+      const sorted = [...state.teams].sort((a, b) => (a.projectName || getTeamName(a)).localeCompare(b.projectName || getTeamName(b)));
+      if (sorted.length === 0) {
+        window.showToast('Nenhuma equipe cadastrada.', 'error');
+        return;
+      }
+
+      let txt = 'RELATÓRIO DE PROJETOS E ESTUDANTES - INCLUSÃO TECH CAENA 2026.2\n';
+      txt += '================================================================\n\n';
       sorted.forEach((team, idx) => {
         const m = calculateMetrics(team);
         const r = team.roles || {};
-        txt += `${idx + 1}. PROJETO: ${team.projectName || 'Sem nome'} (Equipe: ${team.name || '-'})\n`;
+        txt += `${idx + 1}. PROJETO: ${team.projectName || 'Sem nome'} (${getTeamName(team) || '-'})\n`;
         txt += `   Progresso: ${m.progress}% | Pontuação Total: ${m.totalPoints} pts\n`;
-        txt += `   - Pesquisa & IA (Prompt): ${r.prompt || 'Não informado'}\n`;
-        txt += `   - Montagem & Circuito (Hardware): ${r.hardware || 'Não informado'}\n`;
-        txt += `   - Programação (Código): ${r.code || 'Não informado'}\n`;
-        txt += `   - Testes & Qualidade (Debugger): ${r.tester || 'Não informado'}\n\n`;
+        txt += `   Problema: ${getProblemDescription(team) || '-'}\n`;
+        txt += `   Estudantes:\n`;
+        txt += `     - Pesquisa & IA (Prompt): ${r.prompt || 'Não definido'}\n`;
+        txt += `     - Montagem & Circuito (Hardware): ${r.hardware || 'Não definido'}\n`;
+        txt += `     - Programação (Código): ${r.code || 'Não definido'}\n`;
+        txt += `     - Testes & Qualidade (Debugger): ${r.tester || 'Não definido'}\n`;
+        txt += '----------------------------------------------------------------\n\n';
       });
-      downloadTextFile('relatorio_alunos_projetos_caena.txt', txt);
-      showToast('Relatório de alunos exportado!');
-    };
 
-    // =========================================================================
-    // MODO PROFESSOR (ADMIN) E MODAIS AUXILIARES
-    // =========================================================================
-    function updateAdminUI() {
-      const btn = document.getElementById('btnAdminMode');
-      if (btn) {
-        if (state.isAdmin) {
-          btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-medium transition cursor-pointer';
-          btn.innerHTML = `<i class="fa-solid fa-unlock"></i><span class="hidden sm:inline">Professor Ativo</span>`;
-        } else {
-          btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-500/10 hover:bg-slate-500/20 border border-slate-500/30 text-slate-300 font-medium transition cursor-pointer';
-          btn.innerHTML = `<i class="fa-solid fa-lock"></i><span class="hidden sm:inline">Modo Professor</span>`;
-        }
-      }
-      document.querySelectorAll('.admin-only').forEach(el => {
-        if (state.isAdmin) el.classList.remove('hidden');
-        else el.classList.add('hidden');
-      });
-    }
-
-    window.toggleAdminMode = () => {
-      if (state.isAdmin) {
-        state.isAdmin = false;
-        renderAll();
-        showToast('Modo Professor desativado.', 'info');
-      } else {
-        const m = document.getElementById('adminModal');
-        document.getElementById('adminPasswordInput').value = '';
-        m.classList.remove('hidden');
-        m.classList.add('flex');
-        setTimeout(() => document.getElementById('adminPasswordInput').focus(), 50);
-      }
-    };
-
-    window.closeAdminModal = () => {
-      const m = document.getElementById('adminModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    };
-
-    window.verifyAdminPassword = () => {
-      const val = document.getElementById('adminPasswordInput').value.trim();
-      if (val === 'caena2026') {
-        state.isAdmin = true;
-        closeAdminModal();
-        renderAll();
-        showToast('Modo Professor ativado!');
-      } else {
-        showToast('Senha incorreta!', 'error');
-      }
-    };
-
-    window.openSafetyModal = () => {
-      const m = document.getElementById('safetyModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    };
-
-    window.closeSafetyModal = () => {
-      const m = document.getElementById('safetyModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    };
-
-    window.openDeadlineNoticeModal = (force = false) => {
-      if (!force && hasShownDeadlineNotice) return;
-      hasShownDeadlineNotice = true;
-      const m = document.getElementById('deadlineNoticeModal');
-      if (m) {
-        m.classList.remove('hidden');
-        m.classList.add('flex');
-      }
-    };
-
-    window.closeDeadlineNoticeModal = () => {
-      const m = document.getElementById('deadlineNoticeModal');
-      if (m) {
-        m.classList.add('hidden');
-        m.classList.remove('flex');
-      }
-    };
-
-    let confirmCallback = null;
-    function openConfirmModal(title, msg, onConfirm) {
-      document.getElementById('confirmModalTitle').innerText = title;
-      document.getElementById('confirmModalMessage').innerText = msg;
-      confirmCallback = onConfirm;
-      const m = document.getElementById('confirmModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    window.closeConfirmModal = () => {
-      const m = document.getElementById('confirmModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-      confirmCallback = null;
-    };
-
-    document.getElementById('confirmModalActionBtn').addEventListener('click', () => {
-      if (typeof confirmCallback === 'function') confirmCallback();
-      window.closeConfirmModal();
-    });
-
-    // =========================================================================
-    // CLIPBOARD E TOASTS
-    // =========================================================================
-    window.copyText = (text, msg = 'Copiado!') => {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(msg);
-      } catch (err) {
-        showToast('Não foi possível copiar automaticamente.', 'error');
-      }
-      document.body.removeChild(ta);
-    };
-
-    window.copyTinkercadCode = () => {
-      window.copyText('MRX RNT M63', 'Código Tinkercad (MRX RNT M63) copiado!');
-    };
-
-    window.showToast = (message, type = 'success') => {
-      const container = document.getElementById('toastContainer');
-      if (!container) return;
-      const el = document.createElement('div');
-      const colors = type === 'error'
-        ? 'bg-red-600 text-white border-red-400'
-        : type === 'info'
-          ? 'bg-slate-800 text-white border-slate-500'
-          : 'bg-emerald-600 text-white border-emerald-400';
-      el.className = `px-4 py-2.5 rounded-xl border text-xs font-semibold shadow-xl pointer-events-auto transition-all duration-300 ${colors}`;
-      el.innerText = message;
-      container.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        setTimeout(() => el.remove(), 300);
-      }, 2800);
+      downloadTXT(`Relatorio_Alunos_CAENA_${new Date().toISOString().slice(0, 10)}.txt`, txt);
+      window.showToast('Relatório de alunos exportado!');
     };
   </script>
 </body>
