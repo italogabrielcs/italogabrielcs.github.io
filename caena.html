@@ -19,6 +19,10 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
+  <!-- Bibliotecas para exportação em PDF A4 Horizontal -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -89,6 +93,45 @@
     input[type=number] { -moz-appearance: textfield; }
 
     .img-preview { width: 100%; height: 160px; object-fit: cover; border-radius: 0.5rem; background-color: rgba(0,0,0,0.2); }
+
+    /* Estilos do Certificado A4 Horizontal (1123px x 794px = 297mm x 210mm @ 96dpi) */
+    #certPreviewViewport {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 297 / 210;
+      border-radius: 0.75rem;
+    }
+    #certStage {
+      width: 1123px;
+      height: 794px;
+      transform-origin: top left;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    @media print {
+      @page { size: A4 landscape; margin: 0; }
+      body { background: #0B132B !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body * { visibility: hidden; }
+      #certPrintArea, #certPrintArea * { visibility: visible; }
+      #certPrintArea {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 297mm !important;
+        height: 210mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        z-index: 99999 !important;
+      }
+      #certStage {
+        transform: none !important;
+        width: 297mm !important;
+        height: 210mm !important;
+      }
+    }
   </style>
 </head>
 
@@ -120,7 +163,7 @@
           <i class="fa-solid fa-cloud-arrow-up text-emerald-400"></i> Firebase Sincronizado
         </span>
         <span class="hidden md:inline-flex items-center gap-1.5 text-caena-gold bg-caena-gold/10 px-2.5 py-1 rounded-md border border-caena-gold/20 font-mono font-bold">
-          v1.19.0
+          v1.21.0
         </span>
       </div>
 
@@ -255,6 +298,10 @@
               <span>Semestres Passados</span>
               <span id="pastProjectsCountBadge" class="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-white/10">0</span>
             </button>
+            <button id="btnViewCert" onclick="setViewMode('certificates')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white cursor-pointer inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-award"></i>
+              <span>Certificados</span>
+            </button>
           </div>
         </div>
       </div>
@@ -330,6 +377,305 @@
           </button>
         </div>
         <div id="pastProjectsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO: GERADOR DE CERTIFICADOS (A4 HORIZONTAL) -->
+    <section id="certificatesSection" class="hidden space-y-6">
+      <div class="glass-panel rounded-2xl p-5 sm:p-6 border-t-4 border-caena-gold">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/10">
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase text-caena-gold bg-caena-gold/15 border border-caena-gold/30 px-2.5 py-0.5 rounded-full mb-1.5">
+              <i class="fa-solid fa-certificate"></i> Emissão Oficial • Formato A4 Paisagem
+            </div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-award text-caena-orange"></i> Gerador de Certificados CAENA
+            </h3>
+            <p class="text-xs text-slate-400 mt-1">Preencha os dados do aluno, envie os logos e assinaturas (salvos automaticamente neste navegador) e exporte em PDF A4 horizontal.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="openBatchCertModal()" class="px-4 py-2.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/35 border border-purple-400/40 text-xs font-semibold text-purple-200 flex items-center gap-2 transition cursor-pointer">
+              <i class="fa-solid fa-layer-group text-purple-300"></i> Gerar em Lote
+            </button>
+            <button onclick="printCertificateA4()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white flex items-center gap-2 transition cursor-pointer">
+              <i class="fa-solid fa-print text-caena-gold"></i> Imprimir A4
+            </button>
+            <button id="btnExportCertPDF" onclick="exportCertificatePDF()" class="gradient-tech hover:opacity-95 text-slate-950 font-display font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-caena-orange/25 transition transform active:scale-95 cursor-pointer">
+              <i class="fa-solid fa-file-pdf text-base"></i> Extrair PDF (A4 Horizontal)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 mt-6">
+          <!-- PAINEL DE CONTROLES (ESQUERDA) -->
+          <div class="xl:col-span-4 space-y-4 min-w-0">
+
+            <!-- Modo Genérico -->
+            <div class="glass-card rounded-xl p-4 border border-caena-gold/30 bg-caena-gold/5">
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" id="certGenericMode" onchange="updateCertificatePreview()" class="mt-1 w-4 h-4 accent-caena-orange rounded cursor-pointer shrink-0" />
+                <div class="min-w-0">
+                  <span class="block text-xs font-bold text-white">Modelo Genérico (Sem Nome)</span>
+                  <span class="block text-[11px] text-slate-400 mt-0.5 leading-snug">Gera o certificado em branco com linha para preenchimento manual na impressão.</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- Dados do Estudante -->
+            <div id="certStudentFields" class="glass-card rounded-xl p-4 space-y-3.5 border border-white/10">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <h4 class="text-xs font-mono uppercase text-caena-gold font-bold flex items-center gap-1.5">
+                  <i class="fa-solid fa-user-graduate"></i> Dados do Estudante
+                </h4>
+                <span id="certThemeBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-caena-orange/20 border border-caena-orange/40 text-caena-gold font-bold">Conclusão (≥75%)</span>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-mono text-slate-400 mb-1">Preenchimento rápido (Frequência ClassDojo)</label>
+                <select id="certQuickStudentSelect" onchange="handleQuickSelectStudent(this.value)" class="w-full rounded-lg bg-caena-bg border border-caena-border px-3 py-2 text-xs text-white focus:outline-none focus:border-caena-orange truncate">
+                  <option value="">-- Selecionar aluno (nome + frequência) --</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-mono text-slate-300 mb-1">Nome Completo do Aluno *</label>
+                <input type="text" id="certStudentName" oninput="updateCertificatePreview()" placeholder="Ex: Maria Clara Oliveira Santos" class="w-full rounded-lg bg-caena-bg border border-caena-border px-3 py-2 text-sm text-white focus:outline-none focus:border-caena-orange" />
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-[11px] font-mono text-slate-300">Frequência (% de Presença) *</label>
+                  <span id="certFreqLabel" class="font-mono text-xs font-bold text-emerald-400">100%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <input type="range" id="certAttendanceRange" min="0" max="100" step="0.1" value="100" oninput="syncAttendanceInputs(this.value)" class="flex-1 min-w-0 accent-caena-orange cursor-pointer" />
+                  <input type="number" id="certAttendanceInput" min="0" max="100" step="0.1" value="100" oninput="syncAttendanceInputs(this.value)" class="w-16 shrink-0 rounded-lg bg-caena-bg border border-caena-border px-2 py-1.5 text-xs text-center font-mono font-bold text-white focus:outline-none focus:border-caena-orange" />
+                </div>
+                <p id="certFreqWarning" class="hidden text-[11px] text-sky-300 mt-1.5 bg-sky-950/50 border border-sky-400/30 rounded-lg px-2.5 py-1.5">
+                  <i class="fa-solid fa-palette mr-1"></i> Frequência abaixo de 75%: tema alterado para <strong>Certificado de Participação (Prata/Azul)</strong>.
+                </p>
+              </div>
+            </div>
+
+            <!-- Detalhes do Curso (Opcional) -->
+            <div class="glass-card rounded-xl p-4 space-y-3 border border-white/10">
+              <h4 class="text-xs font-mono uppercase text-slate-300 font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-sliders text-caena-orange"></i> Detalhes do Certificado
+              </h4>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[10px] font-mono text-slate-400 mb-1">Carga Horária</label>
+                  <input type="text" id="certWorkload" value="40 horas" oninput="updateCertificatePreview()" class="w-full rounded-lg bg-caena-bg border border-caena-border px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-caena-orange" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-mono text-slate-400 mb-1">Semestre / Edição</label>
+                  <input type="text" id="certEdition" value="2026.2" oninput="updateCertificatePreview()" class="w-full rounded-lg bg-caena-bg border border-caena-border px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-caena-orange" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[10px] font-mono text-slate-400 mb-1">Local e Data de Emissão</label>
+                <input type="text" id="certDateLocation" value="Salvador - BA, 4 de Dezembro de 2026" oninput="updateCertificatePreview()" class="w-full rounded-lg bg-caena-bg border border-caena-border px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-caena-orange" />
+              </div>
+            </div>
+
+            <!-- Upload de Logos -->
+            <div class="glass-card rounded-xl p-4 space-y-3 border border-white/10">
+              <h4 class="text-xs font-mono uppercase text-caena-gold font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-images"></i> Logos Institucionais (PNG/JPG)
+              </h4>
+              <div class="grid grid-cols-3 gap-2">
+                <!-- Logo Inclusão Tech -->
+                <div class="bg-caena-bg/80 border border-white/10 rounded-lg p-2 text-center space-y-1.5">
+                  <span class="block text-[10px] font-mono text-slate-300 truncate">Inclusão Tech</span>
+                  <div id="thumb_logoInclusao" class="h-10 flex items-center justify-center rounded bg-white/5 overflow-hidden text-[10px] text-slate-500">Sem logo</div>
+                  <div class="flex items-center justify-center gap-1">
+                    <label class="px-2 py-1 rounded bg-caena-orange/20 hover:bg-caena-orange/30 text-caena-gold text-[10px] font-bold cursor-pointer transition">
+                      Enviar
+                      <input type="file" accept="image/*" class="hidden" onchange="handleCertImageUpload('logoInclusao', this)" />
+                    </label>
+                    <button type="button" onclick="removeCertImage('logoInclusao')" title="Remover" class="px-1.5 py-1 rounded bg-red-500/15 hover:bg-red-500/30 text-red-400 text-[10px] cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                  </div>
+                </div>
+
+                <!-- Logo CAENA -->
+                <div class="bg-caena-bg/80 border border-white/10 rounded-lg p-2 text-center space-y-1.5">
+                  <span class="block text-[10px] font-mono text-slate-300 truncate">CAENA</span>
+                  <div id="thumb_logoCaena" class="h-10 flex items-center justify-center rounded bg-white/5 overflow-hidden text-[10px] text-slate-500">Sem logo</div>
+                  <div class="flex items-center justify-center gap-1">
+                    <label class="px-2 py-1 rounded bg-caena-orange/20 hover:bg-caena-orange/30 text-caena-gold text-[10px] font-bold cursor-pointer transition">
+                      Enviar
+                      <input type="file" accept="image/*" class="hidden" onchange="handleCertImageUpload('logoCaena', this)" />
+                    </label>
+                    <button type="button" onclick="removeCertImage('logoCaena')" title="Remover" class="px-1.5 py-1 rounded bg-red-500/15 hover:bg-red-500/30 text-red-400 text-[10px] cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                  </div>
+                </div>
+
+                <!-- Logo SOLEA -->
+                <div class="bg-caena-bg/80 border border-white/10 rounded-lg p-2 text-center space-y-1.5">
+                  <span class="block text-[10px] font-mono text-slate-300 truncate">SOLEA</span>
+                  <div id="thumb_logoSolea" class="h-10 flex items-center justify-center rounded bg-white/5 overflow-hidden text-[10px] text-slate-500">Sem logo</div>
+                  <div class="flex items-center justify-center gap-1">
+                    <label class="px-2 py-1 rounded bg-caena-orange/20 hover:bg-caena-orange/30 text-caena-gold text-[10px] font-bold cursor-pointer transition">
+                      Enviar
+                      <input type="file" accept="image/*" class="hidden" onchange="handleCertImageUpload('logoSolea', this)" />
+                    </label>
+                    <button type="button" onclick="removeCertImage('logoSolea')" title="Remover" class="px-1.5 py-1 rounded bg-red-500/15 hover:bg-red-500/30 text-red-400 text-[10px] cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Upload de Assinaturas -->
+            <div class="glass-card rounded-xl p-4 space-y-3 border border-white/10">
+              <h4 class="text-xs font-mono uppercase text-purple-300 font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-signature"></i> Assinaturas dos Professores
+              </h4>
+              <div class="grid grid-cols-2 gap-2.5">
+                <!-- Assinatura Mauricio Mazza -->
+                <div class="bg-caena-bg/80 border border-white/10 rounded-lg p-2.5 text-center space-y-1.5">
+                  <span class="block text-[11px] font-bold text-white truncate">Mauricio Mazza</span>
+                  <div id="thumb_sigMauricio" class="h-10 flex items-center justify-center rounded bg-white/5 overflow-hidden text-[10px] text-slate-500">Sem imagem</div>
+                  <div class="flex items-center justify-center gap-1">
+                    <label class="px-2.5 py-1 rounded bg-purple-500/20 hover:bg-purple-500/35 text-purple-200 text-[10px] font-bold cursor-pointer transition">
+                      Enviar PNG
+                      <input type="file" accept="image/*" class="hidden" onchange="handleCertImageUpload('sigMauricio', this)" />
+                    </label>
+                    <button type="button" onclick="removeCertImage('sigMauricio')" title="Remover" class="px-1.5 py-1 rounded bg-red-500/15 hover:bg-red-500/30 text-red-400 text-[10px] cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                  </div>
+                </div>
+
+                <!-- Assinatura Italo Gabriel -->
+                <div class="bg-caena-bg/80 border border-white/10 rounded-lg p-2.5 text-center space-y-1.5">
+                  <span class="block text-[11px] font-bold text-white truncate">Italo Gabriel</span>
+                  <div id="thumb_sigItalo" class="h-10 flex items-center justify-center rounded bg-white/5 overflow-hidden text-[10px] text-slate-500">Sem imagem</div>
+                  <div class="flex items-center justify-center gap-1">
+                    <label class="px-2.5 py-1 rounded bg-purple-500/20 hover:bg-purple-500/35 text-purple-200 text-[10px] font-bold cursor-pointer transition">
+                      Enviar PNG
+                      <input type="file" accept="image/*" class="hidden" onchange="handleCertImageUpload('sigItalo', this)" />
+                    </label>
+                    <button type="button" onclick="removeCertImage('sigItalo')" title="Remover" class="px-1.5 py-1 rounded bg-red-500/15 hover:bg-red-500/30 text-red-400 text-[10px] cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                  </div>
+                </div>
+              </div>
+              <p class="text-[10px] text-slate-400">Dica: use imagens com fundo transparente (.png) para melhor acabamento sobre a linha.</p>
+            </div>
+          </div>
+
+          <!-- PRÉ-VISUALIZAÇÃO DO CERTIFICADO A4 HORIZONTAL (DIREITA) -->
+          <div class="xl:col-span-8 flex flex-col gap-3">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span class="font-mono uppercase flex items-center gap-1.5"><i class="fa-solid fa-eye text-caena-gold"></i> Pré-visualização em Tempo Real (A4 Paisagem • 297×210mm)</span>
+              <span id="certPreviewStatusLabel" class="font-mono text-[11px] text-caena-gold">Tema Oficial CAENA</span>
+            </div>
+
+            <div id="certPrintArea" class="p-2 sm:p-3 rounded-2xl bg-black/40 border border-white/10 shadow-2xl">
+              <div id="certPreviewViewport">
+                <!-- PALCO FIXO 1123x794 (A4 LANDSCAPE) -->
+                <div id="certStage" style="background-color:#0B132B; color:#F8FAFC; font-family:'Plus Jakarta Sans', sans-serif; padding:34px; box-sizing:border-box; display:flex; flex-direction:column; position:relative; overflow:hidden;">
+
+                  <!-- Decoração de fundo (grade e brilhos sutis) -->
+                  <div id="certBgGlow1" style="position:absolute; top:-120px; left:-100px; width:420px; height:420px; border-radius:9999px; background:radial-gradient(circle, rgba(255,84,0,0.22) 0%, rgba(255,84,0,0) 70%); pointer-events:none;"></div>
+                  <div id="certBgGlow2" style="position:absolute; bottom:-140px; right:-100px; width:460px; height:460px; border-radius:9999px; background:radial-gradient(circle, rgba(255,184,0,0.18) 0%, rgba(255,184,0,0) 70%); pointer-events:none;"></div>
+
+                  <!-- Moldura Externa -->
+                  <div id="certOuterFrame" style="flex:1; border:2.5px solid #FF5400; border-radius:20px; padding:12px; display:flex; flex-direction:column; position:relative; z-index:2; background:rgba(19, 31, 66, 0.55);">
+                    <!-- Moldura Interna -->
+                    <div id="certInnerFrame" style="flex:1; border:1px solid rgba(255, 184, 0, 0.35); border-radius:14px; padding:34px 48px 30px 48px; display:flex; flex-direction:column; justify-content:space-between; position:relative;">
+
+                      <!-- Cantoneiras Tecnológicas -->
+                      <div class="cert-corner" style="position:absolute; top:-2px; left:-2px; width:28px; height:28px; border-top:4px solid #FFB800; border-left:4px solid #FFB800; border-top-left-radius:14px;"></div>
+                      <div class="cert-corner" style="position:absolute; top:-2px; right:-2px; width:28px; height:28px; border-top:4px solid #FFB800; border-right:4px solid #FFB800; border-top-right-radius:14px;"></div>
+                      <div class="cert-corner" style="position:absolute; bottom:-2px; left:-2px; width:28px; height:28px; border-bottom:4px solid #FFB800; border-left:4px solid #FFB800; border-bottom-left-radius:14px;"></div>
+                      <div class="cert-corner" style="position:absolute; bottom:-2px; right:-2px; width:28px; height:28px; border-bottom:4px solid #FFB800; border-right:4px solid #FFB800; border-bottom-right-radius:14px;"></div>
+
+                      <!-- TOPO: 3 LOGOS (INCLUSÃO TECH, CAENA, SOLEA) -->
+                      <div style="display:flex; align-items:center; justify-content:space-between; gap:24px; padding-bottom:18px; border-bottom:1px solid rgba(255,255,255,0.12);">
+                        <div id="certSlot_logoInclusao" style="flex:1; height:64px; display:flex; align-items:center; justify-content:flex-start;">
+                          <div style="display:inline-flex; align-items:center; gap:10px; padding:8px 16px; border-radius:10px; border:1px dashed rgba(255,184,0,0.45); background:rgba(11,19,43,0.6);">
+                            <span style="font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; color:#FFB800; letter-spacing:1px;">LOGO INCLUSÃO TECH</span>
+                          </div>
+                        </div>
+                        <div id="certSlot_logoCaena" style="flex:1; height:64px; display:flex; align-items:center; justify-content:center;">
+                          <div style="display:inline-flex; align-items:center; gap:10px; padding:8px 16px; border-radius:10px; border:1px dashed rgba(255,184,0,0.45); background:rgba(11,19,43,0.6);">
+                            <span style="font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; color:#FFB800; letter-spacing:1px;">LOGO CAENA</span>
+                          </div>
+                        </div>
+                        <div id="certSlot_logoSolea" style="flex:1; height:64px; display:flex; align-items:center; justify-content:flex-end;">
+                          <div style="display:inline-flex; align-items:center; gap:10px; padding:8px 16px; border-radius:10px; border:1px dashed rgba(255,184,0,0.45); background:rgba(11,19,43,0.6);">
+                            <span style="font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; color:#FFB800; letter-spacing:1px;">LOGO SOLEA</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- CORPO CENTRAL DO CERTIFICADO -->
+                      <div style="text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:12px 24px;">
+                        <div id="certTopPill" style="display:inline-block; padding:8px 22px; line-height:1.2; border-radius:999px; background:rgba(255,84,0,0.18); border:1px solid rgba(255,184,0,0.45); font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; color:#FFB800; letter-spacing:2px; text-transform:uppercase; margin-bottom:16px;">
+                          <span id="certTopPillText" style="display:inline-block; position:relative;">INCLUSÃO TECH <span id="certEditionText">2026.2</span> • ROBÓTICA CAENA</span>
+                        </div>
+
+                        <h1 id="certMainTitle" style="font-family:'Space Grotesk',sans-serif; font-size:48px; font-weight:700; letter-spacing:3px; color:#FFFFFF; margin:0; line-height:1.2; text-transform:uppercase; position:relative;">
+                          CERTIFICADO DE CONCLUSÃO
+                        </h1>
+
+                        <div id="certAccentBar" style="width:110px; height:4px; border-radius:99px; background:#FF5400; margin:20px 0 22px 0;"></div>
+
+                        <p style="font-size:17px; color:#CBD5E1; margin:0 0 12px 0; font-weight:500;">
+                          Certificamos que
+                        </p>
+
+                        <!-- Nome do Aluno ou Linha Genérica -->
+                        <div id="certNameContainer" style="width:100%; max-width:820px; min-height:76px; display:flex; flex-direction:column; align-items:center; justify-content:center; margin-bottom:18px;">
+                          <p id="certRenderedName" style="font-family:'Space Grotesk',sans-serif; font-size:38px; font-weight:700; color:#FFB800; margin:0; line-height:1.2; padding:0 24px; position:relative;">
+                            Nome Completo do Estudante
+                          </p>
+                          <div style="width:520px; max-width:85%; height:2px; background:rgba(255,184,0,0.45); margin-top:12px;"></div>
+                        </div>
+
+                        <p id="certBodyText" style="font-size:17px; color:#E2E8F0; line-height:1.65; max-width:840px; margin:0;">
+                          concluiu com êxito o curso de <strong style="color:#FFFFFF;">Robótica Educacional — Inclusão Tech 2026.2</strong>, promovido pelo <strong style="color:#FFFFFF;">CAENA</strong> em parceria com a <strong style="color:#FFFFFF;">SOLEA</strong>, com carga horária de <strong style="color:#FFB800;">40 horas</strong> e frequência de <strong style="color:#FFB800;">100%</strong>.
+                        </p>
+                      </div>
+
+                      <!-- RODAPÉ: DATA + ASSINATURAS DOS PROFESSORES -->
+                      <div style="display:flex; flex-direction:column; gap:18px;">
+                        <div style="display:flex; align-items:flex-end; justify-content:space-around; gap:60px; padding:0 40px;">
+                          <!-- Professor Mauricio Mazza -->
+                          <div style="flex:1; max-width:340px; text-align:center;">
+                            <div id="certSlot_sigMauricio" style="height:62px; display:flex; align-items:flex-end; justify-content:center; margin-bottom:6px;"></div>
+                            <div id="certSigLine1" style="height:1.5px; background:rgba(255,184,0,0.55); margin-bottom:8px;"></div>
+                            <p style="font-family:'Space Grotesk',sans-serif; font-size:17px; font-weight:700; color:#FFFFFF; margin:0;">Mauricio Mazza</p>
+                            <p style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#94A3B8; margin:3px 0 0 0; text-transform:uppercase; letter-spacing:1px;">Professor • Inclusão Tech / CAENA</p>
+                          </div>
+                          <!-- Selo Central (apenas robozinho centralizado em SVG para alinhamento perfeito no PDF) -->
+                          <div id="certCenterSeal" style="width:74px; height:74px; border-radius:999px; border:2px solid #FFB800; background:rgba(255,84,0,0.16); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-bottom:6px;">
+                            <svg id="certSealIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" style="width:36px; height:36px; color:#FFB800; display:block;" fill="currentColor" aria-hidden="true">
+                              <path d="M320 0c17.7 0 32 14.3 32 32l0 64 120 0c39.8 0 72 32.2 72 72l0 272c0 39.8-32.2 72-72 72l-304 0c-39.8 0-72-32.2-72-72l0-272c0-39.8 32.2-72 72-72l120 0 0-64c0-17.7 14.3-32 32-32zM208 384c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0zm96 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0zm96 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l32 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0zM264 256a40 40 0 1 0 -80 0 40 40 0 1 0 80 0zm152 40a40 40 0 1 0 0-80 40 40 0 1 0 0 80zM48 224l16 0 0 192-16 0c-26.5 0-48-21.5-48-48l0-96c0-26.5 21.5-48 48-48zm544 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-16 0 0-192 16 0z"/>
+                            </svg>
+                          </div>
+
+                          <!-- Professor Italo Gabriel -->
+                          <div style="flex:1; max-width:340px; text-align:center;">
+                            <div id="certSlot_sigItalo" style="height:62px; display:flex; align-items:flex-end; justify-content:center; margin-bottom:6px;"></div>
+                            <div id="certSigLine2" style="height:1.5px; background:rgba(255,184,0,0.55); margin-bottom:8px;"></div>
+                            <p style="font-family:'Space Grotesk',sans-serif; font-size:17px; font-weight:700; color:#FFFFFF; margin:0;">Italo Gabriel</p>
+                            <p style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#94A3B8; margin:3px 0 0 0; text-transform:uppercase; letter-spacing:1px;">Professor • Inclusão Tech / CAENA</p>
+                          </div>
+                        </div>
+
+                        <div style="text-align:center; padding-top:4px;">
+                          <p id="certRenderedDate" style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#94A3B8; margin:0; letter-spacing:0.5px;">
+                            Salvador - BA, 4 de Dezembro de 2026
+                          </p>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -486,7 +832,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
       <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full gradient-tech"></span><span class="font-display font-bold text-white">Inclusão Tech 2026.2 • CAENA</span></div>
       <div class="flex items-center gap-4">
-        <span class="text-caena-gold font-mono font-bold">v1.19.0</span>
+        <span class="text-caena-gold font-mono font-bold">v1.21.0</span>
         <span class="hidden sm:inline">•</span>
         <span>Gestão de Projetos Finais de Robótica</span>
       </div>
@@ -730,6 +1076,78 @@
         <button onclick="closeDeadlineNoticeModal()" class="w-full sm:w-auto gradient-tech hover:opacity-95 text-slate-950 font-display font-bold px-6 py-3 sm:py-2.5 rounded-xl text-xs sm:text-sm shadow-lg shadow-caena-orange/25 transition transform active:scale-95 cursor-pointer">
           Entendido! Vamos finalizar 🚀
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL GERAÇÃO DE CERTIFICADOS EM LOTE -->
+  <div id="batchCertModal" onclick="if(event.target === this) closeBatchCertModal()" class="fixed inset-0 z-[60] hidden items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-sm">
+    <div class="glass-panel rounded-2xl max-w-2xl w-full max-h-[90dvh] flex flex-col border border-purple-400/50 shadow-2xl overflow-hidden">
+      <!-- Cabeçalho -->
+      <div class="flex items-start justify-between gap-3 p-4 sm:p-6 pb-4 border-b border-white/10 shrink-0">
+        <div>
+          <span class="inline-block text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/40 font-bold mb-1">
+            <i class="fa-solid fa-layer-group mr-1"></i> PDF Único Multipáginas • A4 Horizontal
+          </span>
+          <h3 class="font-display text-lg sm:text-xl font-bold text-white">Gerar Certificados em Lote</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Selecione os estudantes abaixo. Cada aluno gera uma página com o tema automático conforme a frequência.</p>
+        </div>
+        <button onclick="closeBatchCertModal()" aria-label="Fechar" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center shrink-0 cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Filtros e Busca -->
+      <div class="p-4 sm:px-6 pb-3 border-b border-white/10 space-y-3 shrink-0 bg-caena-bg/40">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="selectBatchPreset('conclusao')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-[11px] font-semibold transition cursor-pointer">
+            🟢 Conclusão (≥75%)
+          </button>
+          <button type="button" onclick="selectBatchPreset('participacao50')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 text-[11px] font-semibold transition cursor-pointer">
+            🟡 ≥ 50% Presença
+          </button>
+          <button type="button" onclick="selectBatchPreset('abaixo75')" class="px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-300 text-[11px] font-semibold transition cursor-pointer">
+            🔵 Participação (&lt;75%)
+          </button>
+          <button type="button" onclick="selectBatchPreset('all')" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 text-[11px] font-semibold transition cursor-pointer">
+            Todos (79)
+          </button>
+          <button type="button" onclick="selectBatchPreset('none')" class="px-2.5 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-300 text-[11px] font-semibold transition cursor-pointer">
+            Limpar
+          </button>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+          <div class="relative flex-1">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input type="text" id="batchSearchInput" oninput="renderBatchStudentList()" placeholder="Filtrar aluno por nome..." class="w-full pl-8 pr-3 py-2 rounded-lg bg-caena-bg border border-caena-border text-xs text-white placeholder-slate-400 focus:outline-none focus:border-purple-400" />
+          </div>
+          <span id="batchSelectedCounter" class="text-xs font-mono font-bold text-caena-gold shrink-0">0 selecionado(s)</span>
+        </div>
+      </div>
+
+      <!-- Lista de Alunos Rolável -->
+      <div id="batchStudentsList" class="p-4 sm:px-6 space-y-2 overflow-y-auto flex-1"></div>
+
+      <!-- Barra de Progresso (visível durante geração) -->
+      <div id="batchProgressBox" class="hidden px-4 sm:px-6 py-3 bg-purple-950/40 border-t border-purple-500/30 shrink-0 space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span id="batchProgressText" class="text-purple-200 font-medium truncate pr-2">Preparando...</span>
+          <span id="batchProgressPct" class="font-mono font-bold text-caena-gold shrink-0">0%</span>
+        </div>
+        <div class="w-full h-2 bg-caena-bg rounded-full overflow-hidden border border-white/10">
+          <div id="batchProgressBar" class="h-full gradient-tech transition-all duration-200" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Rodapé -->
+      <div class="flex flex-wrap items-center justify-between gap-2 p-4 sm:px-6 border-t border-white/10 bg-caena-surface/40 shrink-0">
+        <p class="text-[11px] text-slate-400">Usa os logos, assinaturas, data e carga horária atuais.</p>
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" id="btnCancelBatch" onclick="closeBatchCertModal()" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-300 cursor-pointer">Fechar</button>
+          <button type="button" id="btnStartBatchPDF" onclick="startBatchCertificateGeneration()" class="gradient-tech hover:opacity-95 text-slate-950 font-display font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow-lg transition cursor-pointer">
+            <i class="fa-solid fa-file-pdf"></i> Gerar PDF em Lote
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -1146,11 +1564,14 @@
       const inactiveCls = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white cursor-pointer';
       const activePastCls = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-purple-500 text-white cursor-pointer inline-flex items-center gap-1.5';
       const inactivePastCls = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white cursor-pointer inline-flex items-center gap-1.5';
+      const activeCertCls = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-caena-gold text-slate-950 cursor-pointer inline-flex items-center gap-1.5';
+      const inactiveCertCls = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white cursor-pointer inline-flex items-center gap-1.5';
 
       document.getElementById('btnViewDetail').className = state.viewMode === 'detail' ? activeCls : inactiveCls;
       document.getElementById('btnViewOverview').className = state.viewMode === 'overview' ? activeCls : inactiveCls;
       document.getElementById('btnViewInventory').className = state.viewMode === 'inventory' ? activeCls : inactiveCls;
       document.getElementById('btnViewPast').className = state.viewMode === 'past' ? activePastCls : inactivePastCls;
+      document.getElementById('btnViewCert').className = state.viewMode === 'certificates' ? activeCertCls : inactiveCertCls;
       document.getElementById('pastProjectsCountBadge').innerText = state.pastProjects.length;
     }
 
@@ -1162,14 +1583,20 @@
 
       const hasTeams = state.teams.length > 0;
       const isPastView = state.viewMode === 'past';
+      const isCertView = state.viewMode === 'certificates';
 
-      document.getElementById('emptyStateSection').classList.toggle('hidden', hasTeams || isPastView);
+      document.getElementById('emptyStateSection').classList.toggle('hidden', hasTeams || isPastView || isCertView);
       document.getElementById('activeTeamWorkspace').classList.toggle('hidden', !hasTeams || state.viewMode !== 'detail');
       document.getElementById('classOverviewSection').classList.toggle('hidden', !hasTeams || state.viewMode !== 'overview');
       document.getElementById('inventorySection').classList.toggle('hidden', !hasTeams || state.viewMode !== 'inventory');
       document.getElementById('pastProjectsSection').classList.toggle('hidden', !isPastView);
+      document.getElementById('certificatesSection').classList.toggle('hidden', !isCertView);
 
-      if (isPastView) {
+      if (isCertView) {
+        populateStudentQuickSelect();
+        updateCertificatePreview();
+        requestAnimationFrame(scaleCertificatePreview);
+      } else if (isPastView) {
         renderPastProjects();
       } else if (hasTeams) {
         if (state.viewMode === 'detail') renderActiveTeamWorkspace();
@@ -2395,6 +2822,691 @@
       downloadTXT(`Relatorio_Alunos_CAENA_${new Date().toISOString().slice(0, 10)}.txt`, txt);
       window.showToast('Relatório de alunos exportado!');
     };
+
+    // =========================================================================
+    // FERRAMENTA DE CERTIFICADOS (A4 HORIZONTAL + TEMA < 75% + MODELO GENÉRICO)
+    // =========================================================================
+    const CERT_STORAGE_KEY = 'caena_cert_assets_v1';
+    const CLASSDOJO_ATTENDANCE_STUDENTS = [
+      { name: 'Kauã Santana', freq: 89.7 },
+      { name: 'Pedro Barreto', freq: 87.1 },
+      { name: 'Safira Franciele Amorim dos Santos', freq: 85.7 },
+      { name: 'Elder Bispo', freq: 82.5 },
+      { name: 'Adelmo Barreto', freq: 80.6 },
+      { name: 'Isaque Messias', freq: 77.5 },
+      { name: 'Thayla Almeida Santos', freq: 75.0 },
+      { name: 'Levi Gonçalves Santos', freq: 67.7 },
+      { name: 'Samuel Bastos', freq: 67.5 },
+      { name: 'Samara Andrade Santos', freq: 66.7 },
+      { name: 'Ryan Santana Gonçalves', freq: 65.0 },
+      { name: 'Eduardo Nabuco', freq: 62.5 },
+      { name: 'Elvis Levi', freq: 62.5 },
+      { name: 'Guilherme Da Silva', freq: 61.8 },
+      { name: 'Ana Julia', freq: 58.1 },
+      { name: 'Wellington Silva', freq: 58.1 },
+      { name: 'Samuel Silva', freq: 57.5 },
+      { name: 'Bryan Cristhian', freq: 52.5 },
+      { name: 'Lucas Santos', freq: 52.5 },
+      { name: 'David Luiz Trindade de Jesus', freq: 50.0 },
+      { name: 'Miguel Bernado Viana Souza', freq: 50.0 },
+      { name: 'Enzo Gabriel', freq: 47.5 },
+      { name: 'Raissa De Jesus Ferreira', freq: 46.4 },
+      { name: 'Kaio Ramos', freq: 45.0 },
+      { name: 'Samuel Amaral', freq: 37.5 },
+      { name: 'Gustavo Luis Silva Sena', freq: 35.0 },
+      { name: 'Yuri Arrodo', freq: 35.0 },
+      { name: 'Gabriel Oliveira', freq: 32.5 },
+      { name: 'Miguel Tayllon Silva Sena', freq: 32.5 },
+      { name: 'Leandro Lucas', freq: 32.3 },
+      { name: 'Fahel Bonfim dos Santos', freq: 30.0 },
+      { name: 'George Samuel', freq: 25.0 },
+      { name: 'Murilo Gabriel Silva Pereira', freq: 22.5 },
+      { name: 'Pietro Novaes', freq: 21.2 },
+      { name: 'Breno Mauricio', freq: 20.0 },
+      { name: 'Eloa Sofia', freq: 20.0 },
+      { name: 'Miguel Oliveira da Silva', freq: 19.2 },
+      { name: 'Douglas Oliveira', freq: 17.4 },
+      { name: 'Karine Alves Conceição', freq: 16.0 },
+      { name: 'Maria Luiza', freq: 15.4 },
+      { name: 'Gabriel Teles', freq: 15.0 },
+      { name: 'Luiz Eduardo Nascimento Costa Santos', freq: 15.0 },
+      { name: 'Tyciane França', freq: 14.7 },
+      { name: 'Pedro Henrique Sena da Cunha', freq: 12.1 },
+      { name: 'Guilherme Aragão', freq: 10.0 },
+      { name: 'Joe Reillier', freq: 10.0 },
+      { name: 'Julia Menezes', freq: 10.0 },
+      { name: 'Mariella Estrela', freq: 10.0 },
+      { name: 'Raquel Vitória Lima Nascimento Jesus', freq: 10.0 },
+      { name: 'Samuel Aragão', freq: 10.0 },
+      { name: 'Caio Alexandre', freq: 8.8 },
+      { name: 'Nicole Souza', freq: 8.8 },
+      { name: 'Davi Almeida de Assis', freq: 8.7 },
+      { name: 'Pamela Couto', freq: 8.7 },
+      { name: 'Cristian Santos', freq: 8.0 },
+      { name: 'Enzo Emanuel', freq: 7.5 },
+      { name: 'Victor Gomes dos Santos', freq: 7.5 },
+      { name: 'Luan Guilherme', freq: 6.7 },
+      { name: 'Wenderson Kaue', freq: 6.7 },
+      { name: 'Ana Julia Santos Gomes', freq: 5.6 },
+      { name: 'Alana Menezes Sobral Santos', freq: 5.0 },
+      { name: 'Laura Freitas', freq: 5.0 },
+      { name: 'Ruan Moisés', freq: 5.0 },
+      { name: 'Levi Oliveira dos Santos', freq: 4.5 },
+      { name: 'Thalita Almeida', freq: 4.5 },
+      { name: 'Dandara De Souza', freq: 3.7 },
+      { name: 'Emanuele Oliveira', freq: 3.7 },
+      { name: 'Paulo Miguel', freq: 3.3 },
+      { name: 'Mateus Santana', freq: 3.2 },
+      { name: 'Gabriel Sousa', freq: 3.1 },
+      { name: 'Pierre Santana Ferreira', freq: 3.1 },
+      { name: 'Marlon Bispo dos Santos', freq: 3.0 },
+      { name: 'Thauan Levi de Santana Silva', freq: 2.9 },
+      { name: 'Arthur José Lima e Lima', freq: 2.5 },
+      { name: 'Eduardo Silva', freq: 2.5 },
+      { name: 'Esther Barbosa', freq: 2.5 },
+      { name: 'Levy Souza', freq: 2.5 },
+      { name: 'Sophia Gabriella', freq: 2.5 },
+      { name: 'Thaila Brito', freq: 2.5 }
+    ];
+
+    const certAssets = {
+      logoInclusao: '',
+      logoCaena: '',
+      logoSolea: '',
+      sigMauricio: '',
+      sigItalo: ''
+    };
+
+    function formatAttendance(val) {
+      const num = Math.max(0, Math.min(100, parseFloat(val) || 0));
+      return Number.isInteger(num) ? `${num}%` : `${num.toFixed(1)}%`;
+    }
+
+    function loadCertAssets() {
+      try {
+        const saved = localStorage.getItem(CERT_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          Object.keys(certAssets).forEach(k => {
+            if (typeof parsed[k] === 'string') certAssets[k] = parsed[k];
+          });
+        }
+      } catch (e) {
+        console.warn('Não foi possível carregar logos/assinaturas salvos:', e);
+      }
+      renderCertAssetSlots();
+    }
+
+    function saveCertAssets() {
+      try {
+        localStorage.setItem(CERT_STORAGE_KEY, JSON.stringify(certAssets));
+      } catch (e) {
+        window.showToast('Imagem grande demais para salvar no navegador, mas funcionará nesta sessão.', 'error');
+      }
+    }
+
+    function populateStudentQuickSelect() {
+      const sel = document.getElementById('certQuickStudentSelect');
+      if (!sel) return;
+      const currentVal = sel.value;
+
+      sel.innerHTML = `<option value="">-- Selecionar aluno (${CLASSDOJO_ATTENDANCE_STUDENTS.length} alunos) --</option>` +
+        CLASSDOJO_ATTENDANCE_STUDENTS.map((s, idx) => {
+          const icon = s.freq >= 75 ? '🟢' : (s.freq >= 50 ? '🟡' : '🔴');
+          return `<option value="${idx}">${icon} ${escapeHtml(s.name)} — ${s.freq.toFixed(1)}%</option>`;
+        }).join('');
+
+      if (currentVal !== '' && CLASSDOJO_ATTENDANCE_STUDENTS[Number(currentVal)]) {
+        sel.value = currentVal;
+      }
+    }
+
+    window.handleQuickSelectStudent = (indexStr) => {
+      if (indexStr === '') return;
+      const student = CLASSDOJO_ATTENDANCE_STUDENTS[Number(indexStr)];
+      if (!student) return;
+
+      const input = document.getElementById('certStudentName');
+      const genericCb = document.getElementById('certGenericMode');
+      if (genericCb && genericCb.checked) genericCb.checked = false;
+      if (input) input.value = student.name;
+
+      document.getElementById('certAttendanceRange').value = student.freq;
+      document.getElementById('certAttendanceInput').value = student.freq;
+      window.updateCertificatePreview();
+    };
+
+    window.syncAttendanceInputs = (val) => {
+      let num = parseFloat(val);
+      if (isNaN(num)) num = 0;
+      if (num < 0) num = 0;
+      if (num > 100) num = 100;
+      num = Math.round(num * 10) / 10;
+      document.getElementById('certAttendanceRange').value = num;
+      document.getElementById('certAttendanceInput').value = num;
+      window.updateCertificatePreview();
+    };
+
+    window.handleCertImageUpload = (slot, inputEl) => {
+      const file = inputEl && inputEl.files && inputEl.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        window.showToast('Selecione um arquivo de imagem (PNG, JPG ou SVG).', 'error');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        certAssets[slot] = ev.target.result;
+        saveCertAssets();
+        renderCertAssetSlots();
+        window.showToast('Imagem carregada no certificado!');
+      };
+      reader.readAsDataURL(file);
+      inputEl.value = '';
+    };
+
+    window.removeCertImage = (slot) => {
+      certAssets[slot] = '';
+      saveCertAssets();
+      renderCertAssetSlots();
+      window.showToast('Imagem removida.');
+    };
+
+    function renderCertAssetSlots() {
+      const logoLabels = {
+        logoInclusao: 'LOGO INCLUSÃO TECH',
+        logoCaena: 'LOGO CAENA',
+        logoSolea: 'LOGO SOLEA'
+      };
+
+      const isLow = isLowAttendanceTheme();
+      const borderCol = isLow ? 'rgba(148,163,184,0.45)' : 'rgba(255,184,0,0.45)';
+      const textCol = isLow ? '#CBD5E1' : '#FFB800';
+
+      ['logoInclusao', 'logoCaena', 'logoSolea'].forEach(slot => {
+        const thumb = document.getElementById(`thumb_${slot}`);
+        const certSlot = document.getElementById(`certSlot_${slot}`);
+        const dataUrl = certAssets[slot];
+
+        if (thumb) {
+          thumb.innerHTML = dataUrl
+            ? `<img src="${dataUrl}" alt="${slot}" class="max-h-9 max-w-full object-contain" />`
+            : 'Sem logo';
+        }
+        if (certSlot) {
+          certSlot.innerHTML = dataUrl
+            ? `<img src="${dataUrl}" alt="${slot}" style="max-height:60px; max-width:240px; object-fit:contain;" />`
+            : `<div style="display:inline-flex; align-items:center; padding:8px 16px; border-radius:10px; border:1px dashed ${borderCol}; background:rgba(11,19,43,0.55);"><span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; color:${textCol}; letter-spacing:1px;">${logoLabels[slot]}</span></div>`;
+        }
+      });
+
+      ['sigMauricio', 'sigItalo'].forEach(slot => {
+        const thumb = document.getElementById(`thumb_${slot}`);
+        const certSlot = document.getElementById(`certSlot_${slot}`);
+        const dataUrl = certAssets[slot];
+
+        if (thumb) {
+          thumb.innerHTML = dataUrl
+            ? `<img src="${dataUrl}" alt="${slot}" class="max-h-9 max-w-full object-contain" />`
+            : 'Sem imagem';
+        }
+        if (certSlot) {
+          certSlot.innerHTML = dataUrl
+            ? `<img src="${dataUrl}" alt="${slot}" style="max-height:60px; max-width:240px; object-fit:contain;" />`
+            : '';
+        }
+      });
+    }
+
+    function isLowAttendanceTheme() {
+      const generic = document.getElementById('certGenericMode')?.checked;
+      const freq = parseFloat(document.getElementById('certAttendanceInput')?.value || '100');
+      return !generic && freq < 75;
+    }
+
+    window.updateCertificatePreview = () => {
+      const generic = document.getElementById('certGenericMode')?.checked || false;
+      const studentName = (document.getElementById('certStudentName')?.value || '').trim();
+      const rawFreq = parseFloat(document.getElementById('certAttendanceInput')?.value || '100');
+      const freq = Math.max(0, Math.min(100, isNaN(rawFreq) ? 0 : rawFreq));
+      const freqFormatted = formatAttendance(freq);
+      const workload = (document.getElementById('certWorkload')?.value || '40 horas').trim();
+      const edition = (document.getElementById('certEdition')?.value || '2026.2').trim();
+      const dateLoc = (document.getElementById('certDateLocation')?.value || 'Salvador - BA, 4 de Dezembro de 2026').trim();
+
+      const lowAttendance = !generic && freq < 75;
+
+      // Atualiza estado dos controles
+      const studentBox = document.getElementById('certStudentFields');
+      if (studentBox) {
+        studentBox.classList.toggle('opacity-45', generic);
+        studentBox.classList.toggle('pointer-events-none', generic);
+      }
+
+      const freqLabel = document.getElementById('certFreqLabel');
+      const freqWarn = document.getElementById('certFreqWarning');
+      const themeBadge = document.getElementById('certThemeBadge');
+      const previewStatus = document.getElementById('certPreviewStatusLabel');
+
+      if (freqLabel) {
+        freqLabel.innerText = freqFormatted;
+        freqLabel.className = lowAttendance ? 'font-mono text-xs font-bold text-sky-300' : 'font-mono text-xs font-bold text-emerald-400';
+      }
+      if (freqWarn) freqWarn.classList.toggle('hidden', !lowAttendance);
+
+      if (themeBadge) {
+        if (generic) {
+          themeBadge.innerText = 'Modelo Genérico';
+          themeBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-200 font-bold';
+        } else if (lowAttendance) {
+          themeBadge.innerText = 'Participação (<75%)';
+          themeBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-300 font-bold';
+        } else {
+          themeBadge.innerText = 'Conclusão (≥75%)';
+          themeBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-caena-orange/20 border border-caena-orange/40 text-caena-gold font-bold';
+        }
+      }
+
+      if (previewStatus) {
+        previewStatus.innerText = generic
+          ? 'Modelo Genérico em Branco • Tema CAENA'
+          : (lowAttendance ? 'Tema Participação (<75% presença) • Prata/Azul' : 'Tema Oficial Conclusão (≥75% presença) • Laranja/Dourado');
+        previewStatus.className = lowAttendance ? 'font-mono text-[11px] text-sky-300' : 'font-mono text-[11px] text-caena-gold';
+      }
+
+      // Paleta dinâmica do certificado
+      const palette = lowAttendance
+        ? {
+            stageBg: '#111927',
+            frameBg: 'rgba(30, 41, 59, 0.72)',
+            outerBorder: '#38BDF8',
+            innerBorder: 'rgba(148, 163, 184, 0.4)',
+            corner: '#94A3B8',
+            accent: '#38BDF8',
+            highlight: '#E2E8F0',
+            pillBg: 'rgba(56, 189, 248, 0.15)',
+            pillBorder: 'rgba(148, 163, 184, 0.45)',
+            pillText: '#7DD3FC',
+            glow1: 'radial-gradient(circle, rgba(56,189,248,0.20) 0%, rgba(56,189,248,0) 70%)',
+            glow2: 'radial-gradient(circle, rgba(148,163,184,0.18) 0%, rgba(148,163,184,0) 70%)',
+            sealBg: 'rgba(56, 189, 248, 0.14)',
+            sealBorder: '#94A3B8',
+            sigLine: 'rgba(148, 163, 184, 0.55)'
+          }
+        : {
+            stageBg: '#0B132B',
+            frameBg: 'rgba(19, 31, 66, 0.55)',
+            outerBorder: '#FF5400',
+            innerBorder: 'rgba(255, 184, 0, 0.35)',
+            corner: '#FFB800',
+            accent: '#FF5400',
+            highlight: '#FFB800',
+            pillBg: 'rgba(255, 84, 0, 0.18)',
+            pillBorder: 'rgba(255, 184, 0, 0.45)',
+            pillText: '#FFB800',
+            glow1: 'radial-gradient(circle, rgba(255,84,0,0.22) 0%, rgba(255,84,0,0) 70%)',
+            glow2: 'radial-gradient(circle, rgba(255,184,0,0.18) 0%, rgba(255,184,0,0) 70%)',
+            sealBg: 'rgba(255, 84, 0, 0.16)',
+            sealBorder: '#FFB800',
+            sigLine: 'rgba(255, 184, 0, 0.55)'
+          };
+
+      const stage = document.getElementById('certStage');
+      if (stage) stage.style.backgroundColor = palette.stageBg;
+      document.getElementById('certBgGlow1').style.background = palette.glow1;
+      document.getElementById('certBgGlow2').style.background = palette.glow2;
+      document.getElementById('certOuterFrame').style.borderColor = palette.outerBorder;
+      document.getElementById('certOuterFrame').style.background = palette.frameBg;
+      document.getElementById('certInnerFrame').style.borderColor = palette.innerBorder;
+      document.querySelectorAll('#certStage .cert-corner').forEach(el => {
+        el.style.borderColor = palette.corner;
+      });
+
+      const pill = document.getElementById('certTopPill');
+      pill.style.background = palette.pillBg;
+      pill.style.borderColor = palette.pillBorder;
+      pill.style.color = palette.pillText;
+      document.getElementById('certEditionText').innerText = edition;
+
+      document.getElementById('certAccentBar').style.background = palette.accent;
+      document.getElementById('certSigLine1').style.background = palette.sigLine;
+      document.getElementById('certSigLine2').style.background = palette.sigLine;
+      document.getElementById('certCenterSeal').style.borderColor = palette.sealBorder;
+      document.getElementById('certCenterSeal').style.background = palette.sealBg;
+      document.getElementById('certSealIcon').style.color = palette.highlight;
+
+      // Títulos e textos
+      const titleEl = document.getElementById('certMainTitle');
+      const nameContainer = document.getElementById('certNameContainer');
+      const bodyEl = document.getElementById('certBodyText');
+      const dateEl = document.getElementById('certRenderedDate');
+
+      if (generic) {
+        titleEl.innerText = 'CERTIFICADO';
+        nameContainer.innerHTML = `<div style="width:76%; height:44px; border-bottom:2px solid ${palette.sigLine}; margin-top:14px;"></div>`;
+        bodyEl.innerHTML = `participou do curso de <strong style="color:#FFFFFF;">Robótica Educacional — Inclusão Tech ${escapeHtml(edition)}</strong>, promovido pelo <strong style="color:#FFFFFF;">CAENA</strong> em parceria com a <strong style="color:#FFFFFF;">SOLEA</strong>, com carga horária de <strong style="color:${palette.highlight};">${escapeHtml(workload)}</strong>.`;
+      } else if (lowAttendance) {
+        titleEl.innerText = 'CERTIFICADO DE PARTICIPAÇÃO';
+        nameContainer.innerHTML = `
+          <p id="certRenderedName" style="font-family:'Space Grotesk',sans-serif; font-size:38px; font-weight:700; color:${palette.accent}; margin:0; line-height:1.2; padding:0 24px; position:relative;">${escapeHtml(studentName || 'Nome Completo do Estudante')}</p>
+          <div style="width:520px; max-width:85%; height:2px; background:${palette.sigLine}; margin-top:12px;"></div>
+        `;
+        bodyEl.innerHTML = `participou das atividades do curso de <strong style="color:#FFFFFF;">Robótica Educacional — Inclusão Tech ${escapeHtml(edition)}</strong>, promovido pelo <strong style="color:#FFFFFF;">CAENA</strong> em parceria com a <strong style="color:#FFFFFF;">SOLEA</strong>, cumprindo carga horária prevista de <strong style="color:${palette.highlight};">${escapeHtml(workload)}</strong> com frequência registrada de <strong style="color:${palette.accent};">${freqFormatted}</strong>.`;
+      } else {
+        titleEl.innerText = 'CERTIFICADO DE CONCLUSÃO';
+        nameContainer.innerHTML = `
+          <p id="certRenderedName" style="font-family:'Space Grotesk',sans-serif; font-size:38px; font-weight:700; color:${palette.highlight}; margin:0; line-height:1.2; padding:0 24px; position:relative;">${escapeHtml(studentName || 'Nome Completo do Estudante')}</p>
+          <div style="width:520px; max-width:85%; height:2px; background:${palette.sigLine}; margin-top:12px;"></div>
+        `;
+        bodyEl.innerHTML = `concluiu com êxito o curso de <strong style="color:#FFFFFF;">Robótica Educacional — Inclusão Tech ${escapeHtml(edition)}</strong>, promovido pelo <strong style="color:#FFFFFF;">CAENA</strong> em parceria com a <strong style="color:#FFFFFF;">SOLEA</strong>, com carga horária de <strong style="color:${palette.highlight};">${escapeHtml(workload)}</strong> e frequência de <strong style="color:${palette.highlight};">${freqFormatted}</strong>.`;
+      }
+
+      dateEl.innerText = dateLoc;
+      renderCertAssetSlots();
+    };
+
+    function scaleCertificatePreview() {
+      const viewport = document.getElementById('certPreviewViewport');
+      const stage = document.getElementById('certStage');
+      if (!viewport || !stage) return;
+      const vw = viewport.clientWidth;
+      if (vw > 0) {
+        const scale = vw / 1123;
+        stage.style.transform = `scale(${scale})`;
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      if (state.viewMode === 'certificates') scaleCertificatePreview();
+    });
+
+    window.printCertificateA4 = () => {
+      window.print();
+    };
+
+    async function captureCurrentCertificateCanvas(lowAttendance) {
+      const stage = document.getElementById('certStage');
+      const offscreen = document.createElement('div');
+      offscreen.style.position = 'fixed';
+      offscreen.style.left = '-9999px';
+      offscreen.style.top = '0';
+      offscreen.style.width = '1123px';
+      offscreen.style.height = '794px';
+      offscreen.style.zIndex = '-1';
+
+      const clone = stage.cloneNode(true);
+      clone.style.transform = 'none';
+      clone.style.position = 'relative';
+
+      // Compensação do deslocamento vertical de baseline do html2canvas nas fontes externas
+      const clonePillText = clone.querySelector('#certTopPillText');
+      if (clonePillText) clonePillText.style.top = '-5px';
+      const cloneTitle = clone.querySelector('#certMainTitle');
+      if (cloneTitle) cloneTitle.style.top = '-6px';
+      const cloneName = clone.querySelector('#certRenderedName');
+      if (cloneName) cloneName.style.top = '-5px';
+
+      offscreen.appendChild(clone);
+      document.body.appendChild(offscreen);
+
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        return await window.html2canvas(clone, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: lowAttendance ? '#111927' : '#0B132B',
+          width: 1123,
+          height: 794
+        });
+      } finally {
+        offscreen.remove();
+      }
+    }
+
+    window.exportCertificatePDF = async () => {
+      const btn = document.getElementById('btnExportCertPDF');
+      const stage = document.getElementById('certStage');
+      if (!stage) return;
+
+      if (typeof window.html2canvas === 'undefined' || typeof window.jspdf === 'undefined') {
+        window.showToast('Bibliotecas de PDF ainda carregando. Tente novamente ou use Imprimir A4.', 'error');
+        return;
+      }
+
+      const generic = document.getElementById('certGenericMode')?.checked || false;
+      const rawName = (document.getElementById('certStudentName')?.value || '').trim();
+
+      if (!generic && !rawName) {
+        window.showToast('Preencha o nome completo do aluno ou marque o Modelo Genérico.', 'error');
+        document.getElementById('certStudentName')?.focus();
+        return;
+      }
+
+      const originalBtnHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Gerando PDF A4...';
+
+      try {
+        const canvas = await captureCurrentCertificateCanvas(isLowAttendanceTheme());
+        const imgData = canvas.toDataURL('image/png');
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({
+          orientation: 'landscape',
+          unit: 'mm',
+          format: 'a4'
+        });
+
+        pdf.addImage(imgData, 'PNG', 0, 0, 297, 210);
+
+        const safeSlug = generic
+          ? 'Generico_CAENA'
+          : rawName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '');
+        pdf.save(`Certificado_${safeSlug || 'Aluno'}.pdf`);
+        window.showToast('Certificado PDF (A4 Horizontal) gerado com sucesso!');
+      } catch (err) {
+        console.error('Erro ao gerar PDF:', err);
+        window.showToast('Erro ao gerar PDF. Tente usar a opção Imprimir A4.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalBtnHtml;
+      }
+    };
+
+    // =========================================================================
+    // GERAÇÃO DE CERTIFICADOS EM LOTE (PDF MULTIPÁGINAS A4 HORIZONTAL)
+    // =========================================================================
+    const batchSelectedIndices = new Set();
+    let isBatchGenerating = false;
+    let cancelBatchRequested = false;
+
+    window.openBatchCertModal = () => {
+      if (batchSelectedIndices.size === 0) {
+        // Por padrão, pré-seleciona os alunos com >= 75% de presença
+        CLASSDOJO_ATTENDANCE_STUDENTS.forEach((s, idx) => {
+          if (s.freq >= 75) batchSelectedIndices.add(idx);
+        });
+      }
+      const searchEl = document.getElementById('batchSearchInput');
+      if (searchEl) searchEl.value = '';
+      renderBatchStudentList();
+
+      const modal = document.getElementById('batchCertModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeBatchCertModal = () => {
+      if (isBatchGenerating) {
+        cancelBatchRequested = true;
+        return;
+      }
+      const modal = document.getElementById('batchCertModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.selectBatchPreset = (preset) => {
+      if (isBatchGenerating) return;
+      batchSelectedIndices.clear();
+      CLASSDOJO_ATTENDANCE_STUDENTS.forEach((s, idx) => {
+        if (preset === 'conclusao' && s.freq >= 75) batchSelectedIndices.add(idx);
+        else if (preset === 'participacao50' && s.freq >= 50) batchSelectedIndices.add(idx);
+        else if (preset === 'abaixo75' && s.freq < 75) batchSelectedIndices.add(idx);
+        else if (preset === 'all') batchSelectedIndices.add(idx);
+      });
+      renderBatchStudentList();
+    };
+
+    window.toggleBatchStudent = (idx, checked) => {
+      if (isBatchGenerating) return;
+      if (checked) batchSelectedIndices.add(idx);
+      else batchSelectedIndices.delete(idx);
+      updateBatchCounter();
+    };
+
+    function updateBatchCounter() {
+      const el = document.getElementById('batchSelectedCounter');
+      if (el) el.innerText = `${batchSelectedIndices.size} selecionado${batchSelectedIndices.size === 1 ? '' : 's'}`;
+    }
+
+    window.renderBatchStudentList = () => {
+      const container = document.getElementById('batchStudentsList');
+      if (!container) return;
+      const q = (document.getElementById('batchSearchInput')?.value || '').trim().toLowerCase();
+
+      const rows = CLASSDOJO_ATTENDANCE_STUDENTS
+        .map((s, idx) => ({ ...s, idx }))
+        .filter(s => !q || s.name.toLowerCase().includes(q));
+
+      if (rows.length === 0) {
+        container.innerHTML = `<p class="text-center text-xs text-slate-400 py-6">Nenhum aluno encontrado.</p>`;
+      } else {
+        container.innerHTML = rows.map(s => {
+          const checked = batchSelectedIndices.has(s.idx);
+          const isConclusao = s.freq >= 75;
+          const icon = isConclusao ? '🟢' : (s.freq >= 50 ? '🟡' : '🔴');
+          const badge = isConclusao
+            ? `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-caena-orange/20 border border-caena-orange/40 text-caena-gold">Conclusão</span>`
+            : `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-500/20 border border-sky-400/40 text-sky-300">Participação</span>`;
+
+          return `
+            <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-caena-bg/70 hover:bg-caena-bg border ${checked ? 'border-purple-400/50' : 'border-white/10'} cursor-pointer transition">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleBatchStudent(${s.idx}, this.checked)" class="w-4 h-4 accent-caena-orange rounded shrink-0 cursor-pointer" />
+                <span class="text-xs shrink-0">${icon}</span>
+                <span class="text-xs sm:text-sm font-medium text-white truncate">${escapeHtml(s.name)}</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="font-mono text-xs font-bold ${isConclusao ? 'text-emerald-400' : 'text-slate-300'}">${s.freq.toFixed(1)}%</span>
+                ${badge}
+              </div>
+            </label>
+          `;
+        }).join('');
+      }
+      updateBatchCounter();
+    };
+
+    window.startBatchCertificateGeneration = async () => {
+      if (isBatchGenerating) return;
+      if (batchSelectedIndices.size === 0) {
+        window.showToast('Selecione pelo menos 1 estudante para gerar o lote.', 'error');
+        return;
+      }
+      if (typeof window.html2canvas === 'undefined' || typeof window.jspdf === 'undefined') {
+        window.showToast('Bibliotecas de PDF ainda carregando. Tente novamente.', 'error');
+        return;
+      }
+
+      const selectedList = [...batchSelectedIndices]
+        .sort((a, b) => a - b)
+        .map(idx => CLASSDOJO_ATTENDANCE_STUDENTS[idx])
+        .filter(Boolean);
+
+      // Salva o estado atual do formulário para restaurar ao final
+      const prevGeneric = document.getElementById('certGenericMode').checked;
+      const prevName = document.getElementById('certStudentName').value;
+      const prevFreq = document.getElementById('certAttendanceInput').value;
+
+      const btnStart = document.getElementById('btnStartBatchPDF');
+      const btnCancel = document.getElementById('btnCancelBatch');
+      const progressBox = document.getElementById('batchProgressBox');
+      const progressText = document.getElementById('batchProgressText');
+      const progressPct = document.getElementById('batchProgressPct');
+      const progressBar = document.getElementById('batchProgressBar');
+
+      isBatchGenerating = true;
+      cancelBatchRequested = false;
+      btnStart.disabled = true;
+      btnStart.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Gerando...';
+      btnCancel.innerText = 'Cancelar';
+      progressBox.classList.remove('hidden');
+
+      try {
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({
+          orientation: 'landscape',
+          unit: 'mm',
+          format: 'a4'
+        });
+
+        document.getElementById('certGenericMode').checked = false;
+
+        for (let i = 0; i < selectedList.length; i++) {
+          if (cancelBatchRequested) break;
+          const student = selectedList[i];
+          const pct = Math.round(((i + 1) / selectedList.length) * 100);
+
+          progressText.innerText = `Gerando ${i + 1} de ${selectedList.length}: ${student.name}`;
+          progressPct.innerText = `${pct}%`;
+          progressBar.style.width = `${pct}%`;
+
+          document.getElementById('certStudentName').value = student.name;
+          document.getElementById('certAttendanceRange').value = student.freq;
+          document.getElementById('certAttendanceInput').value = student.freq;
+          window.updateCertificatePreview();
+
+          // Aguarda um frame para o DOM atualizar antes da captura
+          await new Promise(r => requestAnimationFrame(r));
+
+          const canvas = await captureCurrentCertificateCanvas(student.freq < 75);
+          const imgData = canvas.toDataURL('image/jpeg', 0.94);
+
+          if (i > 0) pdf.addPage('a4', 'landscape');
+          pdf.addImage(imgData, 'JPEG', 0, 0, 297, 210);
+        }
+
+        if (cancelBatchRequested) {
+          window.showToast('Geração em lote cancelada.', 'error');
+        } else {
+          const dateSlug = new Date().toISOString().slice(0, 10);
+          pdf.save(`Certificados_Lote_CAENA_${selectedList.length}alunos_${dateSlug}.pdf`);
+          window.showToast(`Lote com ${selectedList.length} certificado(s) gerado com sucesso!`);
+        }
+      } catch (err) {
+        console.error('Erro ao gerar lote de certificados:', err);
+        window.showToast('Erro durante a geração em lote. Tente com menos alunos por vez.', 'error');
+      } finally {
+        // Restaura o estado anterior do preview
+        document.getElementById('certGenericMode').checked = prevGeneric;
+        document.getElementById('certStudentName').value = prevName;
+        document.getElementById('certAttendanceRange').value = prevFreq;
+        document.getElementById('certAttendanceInput').value = prevFreq;
+        window.updateCertificatePreview();
+
+        isBatchGenerating = false;
+        cancelBatchRequested = false;
+        btnStart.disabled = false;
+        btnStart.innerHTML = '<i class="fa-solid fa-file-pdf"></i> Gerar PDF em Lote';
+        btnCancel.innerText = 'Fechar';
+        progressBox.classList.add('hidden');
+        progressBar.style.width = '0%';
+      }
+    };
+
+    loadCertAssets();
   </script>
 </body>
 </html>
