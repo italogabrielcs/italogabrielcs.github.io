@@ -114,6 +114,7 @@
     @media print {
       @page { size: A4 landscape; margin: 0; }
       body { background: #0B132B !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body.cert-print-light { background: #FFFFFF !important; }
       body * { visibility: hidden; }
       #certPrintArea, #certPrintArea * { visibility: visible; }
       #certPrintArea {
@@ -163,7 +164,7 @@
           <i class="fa-solid fa-cloud-arrow-up text-emerald-400"></i> Firebase Sincronizado
         </span>
         <span class="hidden md:inline-flex items-center gap-1.5 text-caena-gold bg-caena-gold/10 px-2.5 py-1 rounded-md border border-caena-gold/20 font-mono font-bold">
-          v1.21.0
+          v1.21.1
         </span>
       </div>
 
@@ -394,6 +395,14 @@
             <p class="text-xs text-slate-400 mt-1">Preencha os dados do aluno, envie os logos e assinaturas (salvos automaticamente neste navegador) e exporte em PDF A4 horizontal.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5">
+            <div class="inline-flex rounded-xl bg-caena-bg p-1 border border-caena-border">
+              <button type="button" id="btnCertThemeDark" onclick="setCertThemeMode('dark')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-caena-orange text-slate-950 cursor-pointer">
+                <i class="fa-solid fa-moon mr-1"></i> Escuro
+              </button>
+              <button type="button" id="btnCertThemeLight" onclick="setCertThemeMode('light')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white cursor-pointer">
+                <i class="fa-solid fa-droplet-slash mr-1"></i> Claro (Econômico)
+              </button>
+            </div>
             <button onclick="openBatchCertModal()" class="px-4 py-2.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/35 border border-purple-400/40 text-xs font-semibold text-purple-200 flex items-center gap-2 transition cursor-pointer">
               <i class="fa-solid fa-layer-group text-purple-300"></i> Gerar em Lote
             </button>
@@ -589,7 +598,7 @@
                       <div class="cert-corner" style="position:absolute; bottom:-2px; right:-2px; width:28px; height:28px; border-bottom:4px solid #FFB800; border-right:4px solid #FFB800; border-bottom-right-radius:14px;"></div>
 
                       <!-- TOPO: 3 LOGOS (INCLUSÃO TECH, CAENA, SOLEA) -->
-                      <div style="display:flex; align-items:center; justify-content:space-between; gap:24px; padding-bottom:18px; border-bottom:1px solid rgba(255,255,255,0.12);">
+                      <div id="certLogosDivider" style="display:flex; align-items:center; justify-content:space-between; gap:24px; padding-bottom:18px; border-bottom:1px solid rgba(255,255,255,0.12);">
                         <div id="certSlot_logoInclusao" style="flex:1; height:64px; display:flex; align-items:center; justify-content:flex-start;">
                           <div style="display:inline-flex; align-items:center; gap:10px; padding:8px 16px; border-radius:10px; border:1px dashed rgba(255,184,0,0.45); background:rgba(11,19,43,0.6);">
                             <span style="font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; color:#FFB800; letter-spacing:1px;">LOGO INCLUSÃO TECH</span>
@@ -619,7 +628,7 @@
 
                         <div id="certAccentBar" style="width:110px; height:4px; border-radius:99px; background:#FF5400; margin:20px 0 22px 0;"></div>
 
-                        <p style="font-size:17px; color:#CBD5E1; margin:0 0 12px 0; font-weight:500;">
+                        <p id="certLeadText" style="font-size:17px; color:#CBD5E1; margin:0 0 12px 0; font-weight:500;">
                           Certificamos que
                         </p>
 
@@ -643,8 +652,8 @@
                           <div style="flex:1; max-width:340px; text-align:center;">
                             <div id="certSlot_sigMauricio" style="height:62px; display:flex; align-items:flex-end; justify-content:center; margin-bottom:6px;"></div>
                             <div id="certSigLine1" style="height:1.5px; background:rgba(255,184,0,0.55); margin-bottom:8px;"></div>
-                            <p style="font-family:'Space Grotesk',sans-serif; font-size:17px; font-weight:700; color:#FFFFFF; margin:0;">Mauricio Mazza</p>
-                            <p style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#94A3B8; margin:3px 0 0 0; text-transform:uppercase; letter-spacing:1px;">Professor • Inclusão Tech / CAENA</p>
+                            <p id="certSigName1" style="font-family:'Space Grotesk',sans-serif; font-size:17px; font-weight:700; color:#FFFFFF; margin:0;">Mauricio Mazza</p>
+                            <p id="certSigRole1" style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#94A3B8; margin:3px 0 0 0; text-transform:uppercase; letter-spacing:1px;">Professor • Inclusão Tech / CAENA</p>
                           </div>
                           <!-- Selo Central (apenas robozinho centralizado em SVG para alinhamento perfeito no PDF) -->
                           <div id="certCenterSeal" style="width:74px; height:74px; border-radius:999px; border:2px solid #FFB800; background:rgba(255,84,0,0.16); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-bottom:6px;">
@@ -657,8 +666,8 @@
                           <div style="flex:1; max-width:340px; text-align:center;">
                             <div id="certSlot_sigItalo" style="height:62px; display:flex; align-items:flex-end; justify-content:center; margin-bottom:6px;"></div>
                             <div id="certSigLine2" style="height:1.5px; background:rgba(255,184,0,0.55); margin-bottom:8px;"></div>
-                            <p style="font-family:'Space Grotesk',sans-serif; font-size:17px; font-weight:700; color:#FFFFFF; margin:0;">Italo Gabriel</p>
-                            <p style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#94A3B8; margin:3px 0 0 0; text-transform:uppercase; letter-spacing:1px;">Professor • Inclusão Tech / CAENA</p>
+                            <p id="certSigName2" style="font-family:'Space Grotesk',sans-serif; font-size:17px; font-weight:700; color:#FFFFFF; margin:0;">Italo Gabriel</p>
+                            <p id="certSigRole2" style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#94A3B8; margin:3px 0 0 0; text-transform:uppercase; letter-spacing:1px;">Professor • Inclusão Tech / CAENA</p>
                           </div>
                         </div>
 
@@ -832,7 +841,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
       <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full gradient-tech"></span><span class="font-display font-bold text-white">Inclusão Tech 2026.2 • CAENA</span></div>
       <div class="flex items-center gap-4">
-        <span class="text-caena-gold font-mono font-bold">v1.21.0</span>
+        <span class="text-caena-gold font-mono font-bold">v1.21.1</span>
         <span class="hidden sm:inline">•</span>
         <span>Gestão de Projetos Finais de Robótica</span>
       </div>
@@ -2827,6 +2836,8 @@
     // FERRAMENTA DE CERTIFICADOS (A4 HORIZONTAL + TEMA < 75% + MODELO GENÉRICO)
     // =========================================================================
     const CERT_STORAGE_KEY = 'caena_cert_assets_v1';
+    const CERT_THEME_STORAGE_KEY = 'caena_cert_theme_v1';
+    let certThemeMode = 'dark'; // 'dark' | 'light'
     const CLASSDOJO_ATTENDANCE_STUDENTS = [
       { name: 'Kauã Santana', freq: 89.7 },
       { name: 'Pedro Barreto', freq: 87.1 },
@@ -2931,11 +2942,35 @@
             if (typeof parsed[k] === 'string') certAssets[k] = parsed[k];
           });
         }
+        const savedTheme = localStorage.getItem(CERT_THEME_STORAGE_KEY);
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          certThemeMode = savedTheme;
+        }
       } catch (e) {
         console.warn('Não foi possível carregar logos/assinaturas salvos:', e);
       }
+      syncCertThemeButtons();
       renderCertAssetSlots();
     }
+
+    function syncCertThemeButtons() {
+      const btnDark = document.getElementById('btnCertThemeDark');
+      const btnLight = document.getElementById('btnCertThemeLight');
+      const activeCls = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-caena-orange text-slate-950 cursor-pointer';
+      const inactiveCls = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white cursor-pointer';
+      if (btnDark) btnDark.className = certThemeMode === 'dark' ? activeCls : inactiveCls;
+      if (btnLight) btnLight.className = certThemeMode === 'light' ? activeCls : inactiveCls;
+      document.body.classList.toggle('cert-print-light', certThemeMode === 'light');
+    }
+
+    window.setCertThemeMode = (mode) => {
+      certThemeMode = mode === 'light' ? 'light' : 'dark';
+      try {
+        localStorage.setItem(CERT_THEME_STORAGE_KEY, certThemeMode);
+      } catch (e) {}
+      syncCertThemeButtons();
+      window.updateCertificatePreview();
+    };
 
     function saveCertAssets() {
       try {
@@ -3020,8 +3055,14 @@
       };
 
       const isLow = isLowAttendanceTheme();
-      const borderCol = isLow ? 'rgba(148,163,184,0.45)' : 'rgba(255,184,0,0.45)';
-      const textCol = isLow ? '#CBD5E1' : '#FFB800';
+      const isLight = certThemeMode === 'light';
+      const borderCol = isLight
+        ? (isLow ? 'rgba(100,116,139,0.45)' : 'rgba(234,88,12,0.4)')
+        : (isLow ? 'rgba(148,163,184,0.45)' : 'rgba(255,184,0,0.45)');
+      const textCol = isLight
+        ? (isLow ? '#475569' : '#C2410C')
+        : (isLow ? '#CBD5E1' : '#FFB800');
+      const boxBg = isLight ? '#F8FAFC' : 'rgba(11,19,43,0.55)';
 
       ['logoInclusao', 'logoCaena', 'logoSolea'].forEach(slot => {
         const thumb = document.getElementById(`thumb_${slot}`);
@@ -3036,7 +3077,7 @@
         if (certSlot) {
           certSlot.innerHTML = dataUrl
             ? `<img src="${dataUrl}" alt="${slot}" style="max-height:60px; max-width:240px; object-fit:contain;" />`
-            : `<div style="display:inline-flex; align-items:center; padding:8px 16px; border-radius:10px; border:1px dashed ${borderCol}; background:rgba(11,19,43,0.55);"><span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; color:${textCol}; letter-spacing:1px;">${logoLabels[slot]}</span></div>`;
+            : `<div style="display:inline-flex; align-items:center; padding:8px 16px; border-radius:10px; border:1px dashed ${borderCol}; background:${boxBg};"><span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; color:${textCol}; letter-spacing:1px;">${logoLabels[slot]}</span></div>`;
         }
       });
 
@@ -3075,6 +3116,7 @@
       const dateLoc = (document.getElementById('certDateLocation')?.value || 'Salvador - BA, 4 de Dezembro de 2026').trim();
 
       const lowAttendance = !generic && freq < 75;
+      const isLight = certThemeMode === 'light';
 
       // Atualiza estado dos controles
       const studentBox = document.getElementById('certStudentFields');
@@ -3108,56 +3150,122 @@
       }
 
       if (previewStatus) {
+        const modeTag = isLight ? 'Econômico Claro' : 'Escuro Oficial';
         previewStatus.innerText = generic
-          ? 'Modelo Genérico em Branco • Tema CAENA'
-          : (lowAttendance ? 'Tema Participação (<75% presença) • Prata/Azul' : 'Tema Oficial Conclusão (≥75% presença) • Laranja/Dourado');
+          ? `Modelo Genérico em Branco • ${modeTag}`
+          : (lowAttendance ? `Participação (<75% presença) • ${modeTag}` : `Conclusão (≥75% presença) • ${modeTag}`);
         previewStatus.className = lowAttendance ? 'font-mono text-[11px] text-sky-300' : 'font-mono text-[11px] text-caena-gold';
       }
 
-      // Paleta dinâmica do certificado
-      const palette = lowAttendance
-        ? {
-            stageBg: '#111927',
-            frameBg: 'rgba(30, 41, 59, 0.72)',
-            outerBorder: '#38BDF8',
-            innerBorder: 'rgba(148, 163, 184, 0.4)',
-            corner: '#94A3B8',
-            accent: '#38BDF8',
-            highlight: '#E2E8F0',
-            pillBg: 'rgba(56, 189, 248, 0.15)',
-            pillBorder: 'rgba(148, 163, 184, 0.45)',
-            pillText: '#7DD3FC',
-            glow1: 'radial-gradient(circle, rgba(56,189,248,0.20) 0%, rgba(56,189,248,0) 70%)',
-            glow2: 'radial-gradient(circle, rgba(148,163,184,0.18) 0%, rgba(148,163,184,0) 70%)',
-            sealBg: 'rgba(56, 189, 248, 0.14)',
-            sealBorder: '#94A3B8',
-            sigLine: 'rgba(148, 163, 184, 0.55)'
-          }
-        : {
-            stageBg: '#0B132B',
-            frameBg: 'rgba(19, 31, 66, 0.55)',
-            outerBorder: '#FF5400',
-            innerBorder: 'rgba(255, 184, 0, 0.35)',
-            corner: '#FFB800',
-            accent: '#FF5400',
-            highlight: '#FFB800',
-            pillBg: 'rgba(255, 84, 0, 0.18)',
-            pillBorder: 'rgba(255, 184, 0, 0.45)',
-            pillText: '#FFB800',
-            glow1: 'radial-gradient(circle, rgba(255,84,0,0.22) 0%, rgba(255,84,0,0) 70%)',
-            glow2: 'radial-gradient(circle, rgba(255,184,0,0.18) 0%, rgba(255,184,0,0) 70%)',
-            sealBg: 'rgba(255, 84, 0, 0.16)',
-            sealBorder: '#FFB800',
-            sigLine: 'rgba(255, 184, 0, 0.55)'
-          };
+      // Paleta dinâmica do certificado (Escuro ou Claro Econômico de Tinta)
+      const palette = isLight
+        ? (lowAttendance
+            ? {
+                stageBg: '#FFFFFF',
+                frameBg: '#FFFFFF',
+                outerBorder: '#0284C7',
+                innerBorder: 'rgba(2, 132, 199, 0.28)',
+                corner: '#64748B',
+                accent: '#0284C7',
+                highlight: '#0369A1',
+                titleColor: '#0F172A',
+                leadColor: '#475569',
+                bodyColor: '#334155',
+                strongText: '#0F172A',
+                subtleText: '#64748B',
+                dividerColor: 'rgba(15, 23, 42, 0.12)',
+                pillBg: 'rgba(2, 132, 199, 0.08)',
+                pillBorder: 'rgba(2, 132, 199, 0.35)',
+                pillText: '#0369A1',
+                glow1: 'none',
+                glow2: 'none',
+                sealBg: 'rgba(2, 132, 199, 0.08)',
+                sealBorder: '#64748B',
+                sigLine: 'rgba(100, 116, 139, 0.55)'
+              }
+            : {
+                stageBg: '#FFFFFF',
+                frameBg: '#FFFFFF',
+                outerBorder: '#FF5400',
+                innerBorder: 'rgba(255, 84, 0, 0.28)',
+                corner: '#D97706',
+                accent: '#FF5400',
+                highlight: '#D9480F',
+                titleColor: '#0B132B',
+                leadColor: '#475569',
+                bodyColor: '#334155',
+                strongText: '#0B132B',
+                subtleText: '#64748B',
+                dividerColor: 'rgba(15, 23, 42, 0.12)',
+                pillBg: 'rgba(255, 84, 0, 0.08)',
+                pillBorder: 'rgba(255, 84, 0, 0.35)',
+                pillText: '#C2410C',
+                glow1: 'none',
+                glow2: 'none',
+                sealBg: 'rgba(255, 84, 0, 0.08)',
+                sealBorder: '#EA580C',
+                sigLine: 'rgba(234, 88, 12, 0.55)'
+              })
+        : (lowAttendance
+            ? {
+                stageBg: '#111927',
+                frameBg: 'rgba(30, 41, 59, 0.72)',
+                outerBorder: '#38BDF8',
+                innerBorder: 'rgba(148, 163, 184, 0.4)',
+                corner: '#94A3B8',
+                accent: '#38BDF8',
+                highlight: '#E2E8F0',
+                titleColor: '#FFFFFF',
+                leadColor: '#CBD5E1',
+                bodyColor: '#E2E8F0',
+                strongText: '#FFFFFF',
+                subtleText: '#94A3B8',
+                dividerColor: 'rgba(255, 255, 255, 0.12)',
+                pillBg: 'rgba(56, 189, 248, 0.15)',
+                pillBorder: 'rgba(148, 163, 184, 0.45)',
+                pillText: '#7DD3FC',
+                glow1: 'radial-gradient(circle, rgba(56,189,248,0.20) 0%, rgba(56,189,248,0) 70%)',
+                glow2: 'radial-gradient(circle, rgba(148,163,184,0.18) 0%, rgba(148,163,184,0) 70%)',
+                sealBg: 'rgba(56, 189, 248, 0.14)',
+                sealBorder: '#94A3B8',
+                sigLine: 'rgba(148, 163, 184, 0.55)'
+              }
+            : {
+                stageBg: '#0B132B',
+                frameBg: 'rgba(19, 31, 66, 0.55)',
+                outerBorder: '#FF5400',
+                innerBorder: 'rgba(255, 184, 0, 0.35)',
+                corner: '#FFB800',
+                accent: '#FF5400',
+                highlight: '#FFB800',
+                titleColor: '#FFFFFF',
+                leadColor: '#CBD5E1',
+                bodyColor: '#E2E8F0',
+                strongText: '#FFFFFF',
+                subtleText: '#94A3B8',
+                dividerColor: 'rgba(255, 255, 255, 0.12)',
+                pillBg: 'rgba(255, 84, 0, 0.18)',
+                pillBorder: 'rgba(255, 184, 0, 0.45)',
+                pillText: '#FFB800',
+                glow1: 'radial-gradient(circle, rgba(255,84,0,0.22) 0%, rgba(255,84,0,0) 70%)',
+                glow2: 'radial-gradient(circle, rgba(255,184,0,0.18) 0%, rgba(255,184,0,0) 70%)',
+                sealBg: 'rgba(255, 84, 0, 0.16)',
+                sealBorder: '#FFB800',
+                sigLine: 'rgba(255, 184, 0, 0.55)'
+              });
 
       const stage = document.getElementById('certStage');
-      if (stage) stage.style.backgroundColor = palette.stageBg;
+      if (stage) {
+        stage.style.backgroundColor = palette.stageBg;
+        stage.style.color = palette.titleColor;
+      }
       document.getElementById('certBgGlow1').style.background = palette.glow1;
       document.getElementById('certBgGlow2').style.background = palette.glow2;
       document.getElementById('certOuterFrame').style.borderColor = palette.outerBorder;
       document.getElementById('certOuterFrame').style.background = palette.frameBg;
       document.getElementById('certInnerFrame').style.borderColor = palette.innerBorder;
+      const logosDivider = document.getElementById('certLogosDivider');
+      if (logosDivider) logosDivider.style.borderBottomColor = palette.dividerColor;
       document.querySelectorAll('#certStage .cert-corner').forEach(el => {
         el.style.borderColor = palette.corner;
       });
@@ -3175,30 +3283,45 @@
       document.getElementById('certCenterSeal').style.background = palette.sealBg;
       document.getElementById('certSealIcon').style.color = palette.highlight;
 
+      const leadEl = document.getElementById('certLeadText');
+      if (leadEl) leadEl.style.color = palette.leadColor;
+      ['certSigName1', 'certSigName2'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.color = palette.titleColor;
+      });
+      ['certSigRole1', 'certSigRole2'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.color = palette.subtleText;
+      });
+
       // Títulos e textos
       const titleEl = document.getElementById('certMainTitle');
       const nameContainer = document.getElementById('certNameContainer');
       const bodyEl = document.getElementById('certBodyText');
       const dateEl = document.getElementById('certRenderedDate');
 
+      titleEl.style.color = palette.titleColor;
+      bodyEl.style.color = palette.bodyColor;
+      dateEl.style.color = palette.subtleText;
+
       if (generic) {
         titleEl.innerText = 'CERTIFICADO';
         nameContainer.innerHTML = `<div style="width:76%; height:44px; border-bottom:2px solid ${palette.sigLine}; margin-top:14px;"></div>`;
-        bodyEl.innerHTML = `participou do curso de <strong style="color:#FFFFFF;">Robótica Educacional — Inclusão Tech ${escapeHtml(edition)}</strong>, promovido pelo <strong style="color:#FFFFFF;">CAENA</strong> em parceria com a <strong style="color:#FFFFFF;">SOLEA</strong>, com carga horária de <strong style="color:${palette.highlight};">${escapeHtml(workload)}</strong>.`;
+        bodyEl.innerHTML = `participou do curso de <strong style="color:${palette.strongText};">Robótica Educacional — Inclusão Tech ${escapeHtml(edition)}</strong>, promovido pelo <strong style="color:${palette.strongText};">CAENA</strong> em parceria com a <strong style="color:${palette.strongText};">SOLEA</strong>, com carga horária de <strong style="color:${palette.highlight};">${escapeHtml(workload)}</strong>.`;
       } else if (lowAttendance) {
         titleEl.innerText = 'CERTIFICADO DE PARTICIPAÇÃO';
         nameContainer.innerHTML = `
           <p id="certRenderedName" style="font-family:'Space Grotesk',sans-serif; font-size:38px; font-weight:700; color:${palette.accent}; margin:0; line-height:1.2; padding:0 24px; position:relative;">${escapeHtml(studentName || 'Nome Completo do Estudante')}</p>
           <div style="width:520px; max-width:85%; height:2px; background:${palette.sigLine}; margin-top:12px;"></div>
         `;
-        bodyEl.innerHTML = `participou das atividades do curso de <strong style="color:#FFFFFF;">Robótica Educacional — Inclusão Tech ${escapeHtml(edition)}</strong>, promovido pelo <strong style="color:#FFFFFF;">CAENA</strong> em parceria com a <strong style="color:#FFFFFF;">SOLEA</strong>, cumprindo carga horária prevista de <strong style="color:${palette.highlight};">${escapeHtml(workload)}</strong> com frequência registrada de <strong style="color:${palette.accent};">${freqFormatted}</strong>.`;
+        bodyEl.innerHTML = `participou das atividades do curso de <strong style="color:${palette.strongText};">Robótica Educacional — Inclusão Tech ${escapeHtml(edition)}</strong>, promovido pelo <strong style="color:${palette.strongText};">CAENA</strong> em parceria com a <strong style="color:${palette.strongText};">SOLEA</strong>, cumprindo carga horária prevista de <strong style="color:${palette.highlight};">${escapeHtml(workload)}</strong> com frequência registrada de <strong style="color:${palette.accent};">${freqFormatted}</strong>.`;
       } else {
         titleEl.innerText = 'CERTIFICADO DE CONCLUSÃO';
         nameContainer.innerHTML = `
           <p id="certRenderedName" style="font-family:'Space Grotesk',sans-serif; font-size:38px; font-weight:700; color:${palette.highlight}; margin:0; line-height:1.2; padding:0 24px; position:relative;">${escapeHtml(studentName || 'Nome Completo do Estudante')}</p>
           <div style="width:520px; max-width:85%; height:2px; background:${palette.sigLine}; margin-top:12px;"></div>
         `;
-        bodyEl.innerHTML = `concluiu com êxito o curso de <strong style="color:#FFFFFF;">Robótica Educacional — Inclusão Tech ${escapeHtml(edition)}</strong>, promovido pelo <strong style="color:#FFFFFF;">CAENA</strong> em parceria com a <strong style="color:#FFFFFF;">SOLEA</strong>, com carga horária de <strong style="color:${palette.highlight};">${escapeHtml(workload)}</strong> e frequência de <strong style="color:${palette.highlight};">${freqFormatted}</strong>.`;
+        bodyEl.innerHTML = `concluiu com êxito o curso de <strong style="color:${palette.strongText};">Robótica Educacional — Inclusão Tech ${escapeHtml(edition)}</strong>, promovido pelo <strong style="color:${palette.strongText};">CAENA</strong> em parceria com a <strong style="color:${palette.strongText};">SOLEA</strong>, com carga horária de <strong style="color:${palette.highlight};">${escapeHtml(workload)}</strong> e frequência de <strong style="color:${palette.highlight};">${freqFormatted}</strong>.`;
       }
 
       dateEl.innerText = dateLoc;
@@ -3256,7 +3379,7 @@
         return await window.html2canvas(clone, {
           scale: 2,
           useCORS: true,
-          backgroundColor: lowAttendance ? '#111927' : '#0B132B',
+          backgroundColor: certThemeMode === 'light' ? '#FFFFFF' : (lowAttendance ? '#111927' : '#0B132B'),
           width: 1123,
           height: 794
         });
