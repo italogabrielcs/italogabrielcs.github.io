@@ -545,9 +545,10 @@
     .ps-info-col {
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       min-height: 0;
       min-width: 0;
-      gap: 10px;
+      gap: 12px;
       overflow: hidden;
     }
     .ps-head-meta {
@@ -602,7 +603,7 @@
       background: rgba(255, 255, 255, 0.055);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 14px;
-      padding: 10px 14px;
+      padding: 12px 15px;
       flex-shrink: 0;
       min-width: 0;
       max-width: 100%;
@@ -642,11 +643,27 @@
       overflow: hidden;
       position: relative;
     }
-    .ps-vscroll-problem { max-height: 82px; }
+    .ps-vscroll-problem { max-height: 145px; }
     .ps-vscroll-viewport.is-scrolling {
-      height: 82px;
+      height: 145px;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    }
+    /* Mais altura e folga superior/inferior nos slides de Semestres Passados */
+    .ps-past-info .ps-block-problem {
+      padding: 18px 18px 20px;
+    }
+    .ps-past-info .ps-vscroll-problem {
+      max-height: 205px;
+    }
+    .ps-past-info .ps-vscroll-viewport.is-scrolling {
+      height: 205px;
       -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
       mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    }
+    .ps-past-info .ps-vscroll-viewport.is-scrolling .ps-vscroll-copy {
+      padding-top: 10px;
+      padding-bottom: 24px;
     }
     .ps-vscroll-track {
       display: flex;
@@ -779,7 +796,7 @@
       color: #D1FAE5;
     }
     .ps-prog {
-      margin-top: auto;
+      margin-top: 0;
       display: grid;
       grid-template-columns: auto 1fr 1fr 1fr;
       gap: 14px;
@@ -1073,6 +1090,289 @@
       margin: 0;
       font-weight: 500;
     }
+    .ps-thanks-quote {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .ps-quote-author {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #FFD166;
+      text-transform: uppercase;
+    }
+
+    /* Slides de Premiação: Alunos Destaques */
+    .ps-hl-header {
+      text-align: center;
+      margin-top: 6px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .ps-hl-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ps-btn-reveal-all {
+      cursor: pointer;
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 184, 0, 0.55);
+      background: rgba(255, 184, 0, 0.16);
+      color: #FFD166;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .ps-btn-reveal-all:hover {
+      background: #FFB800;
+      color: #0B132B;
+    }
+    .ps-highlights-grid {
+      flex: 1;
+      min-height: 0;
+      margin-top: 14px;
+      display: grid;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .ps-hl-cols-1 {
+      grid-template-columns: minmax(0, 700px);
+      justify-content: center;
+      align-content: center;
+    }
+    .ps-hl-cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+      align-content: center;
+    }
+    .ps-hl-cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+      align-content: center;
+    }
+    .ps-hl-rows-2 {
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      align-content: stretch;
+    }
+    .ps-hl-card {
+      border-radius: 22px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      background: linear-gradient(155deg, rgba(255, 184, 0, 0.15) 0%, rgba(168, 85, 247, 0.10) 58%, rgba(19, 31, 66, 0.78) 100%);
+      border: 2px solid rgba(255, 184, 0, 0.48);
+      box-shadow: 0 18px 40px -14px rgba(255, 184, 0, 0.25);
+      min-height: 0;
+      overflow: hidden;
+    }
+    .ps-hl-card.ps-hl-single {
+      padding: 36px 42px;
+      gap: 16px;
+    }
+    .ps-hl-ico {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      background: rgba(255, 184, 0, 0.2);
+      border: 2px solid rgba(255, 184, 0, 0.55);
+      color: #FFD166;
+      flex-shrink: 0;
+    }
+    .ps-hl-single .ps-hl-ico {
+      width: 88px;
+      height: 88px;
+      font-size: 40px;
+    }
+    .ps-hl-cat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: rgba(255, 84, 0, 0.2);
+      border: 1px solid rgba(255, 184, 0, 0.45);
+      color: #FFD166;
+      max-width: 100%;
+    }
+    .ps-hl-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 29px;
+      font-weight: 700;
+      line-height: 1.12;
+      color: #FFFFFF;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .ps-hl-single .ps-hl-name { font-size: 46px; }
+    .ps-hl-cols-2:not(.ps-hl-rows-2) .ps-hl-name { font-size: 36px; }
+    .ps-hl-note {
+      font-size: 16.5px;
+      line-height: 1.4;
+      color: #E2E8F0;
+      margin: 0;
+      max-width: 92%;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .ps-hl-single .ps-hl-note { font-size: 22px; }
+    .ps-hl-mystery-q {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 1;
+      color: #FFB800;
+    }
+    .ps-hl-empty {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+      border-radius: 22px;
+      border: 2px dashed rgba(255, 184, 0, 0.35);
+      background: rgba(255, 255, 255, 0.03);
+      color: #CBD5E1;
+      margin-top: 16px;
+      padding: 30px;
+    }
+
+    /* Slide Final: Lanche, Visitação & Regras do Laboratório (TV 55") */
+    .ps-visit-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      margin-top: 18px;
+      align-items: stretch;
+    }
+    .ps-rule-card {
+      border-radius: 24px;
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+      border: 3px solid;
+    }
+    .ps-rule-danger {
+      background: linear-gradient(155deg, rgba(239, 68, 68, 0.24) 0%, rgba(127, 29, 29, 0.34) 100%);
+      border-color: rgba(248, 113, 113, 0.82);
+      box-shadow: 0 20px 50px -14px rgba(239, 68, 68, 0.42);
+    }
+    .ps-rule-clean {
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.22) 0%, rgba(6, 78, 59, 0.32) 100%);
+      border-color: rgba(52, 211, 153, 0.78);
+      box-shadow: 0 20px 50px -14px rgba(16, 185, 129, 0.35);
+    }
+    .ps-rule-icons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .ps-rule-ico {
+      width: 82px;
+      height: 82px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      border: 2px solid;
+    }
+    .ps-rule-danger .ps-rule-ico {
+      background: rgba(239, 68, 68, 0.26);
+      border-color: rgba(252, 165, 165, 0.7);
+      color: #FEE2E2;
+    }
+    .ps-rule-clean .ps-rule-ico {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: rgba(110, 231, 183, 0.7);
+      color: #D1FAE5;
+    }
+    .ps-rule-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+    .ps-rule-danger .ps-rule-tag {
+      background: rgba(239, 68, 68, 0.9);
+      color: #FFFFFF;
+    }
+    .ps-rule-clean .ps-rule-tag {
+      background: rgba(16, 185, 129, 0.92);
+      color: #052E16;
+    }
+    .ps-rule-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.12;
+      color: #FFFFFF;
+      margin: 0;
+    }
+    .ps-rule-text {
+      font-size: 20px;
+      line-height: 1.42;
+      margin: 0;
+      font-weight: 500;
+      max-width: 92%;
+    }
+    .ps-rule-danger .ps-rule-text { color: #FECACA; }
+    .ps-rule-clean .ps-rule-text { color: #D1FAE5; }
+    .ps-visit-footer {
+      margin-top: 14px;
+      padding: 12px 24px;
+      border-radius: 16px;
+      background: rgba(255, 184, 0, 0.14);
+      border: 1.5px solid rgba(255, 184, 0, 0.45);
+      color: #FFD166;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      text-align: center;
+      flex-shrink: 0;
+    }
 
     /* ===== Lightbox de Imagem 100% Tela Cheia Sem Bordas (TV 55") ===== */
     .caena-lightbox {
@@ -1156,7 +1456,7 @@
           <i class="fa-solid fa-cloud-arrow-up text-emerald-400"></i> Firebase Sincronizado
         </span>
         <span class="hidden md:inline-flex items-center gap-1.5 text-caena-gold bg-caena-gold/10 px-2.5 py-1 rounded-md border border-caena-gold/20 font-mono font-bold">
-          v1.29.4
+          v1.30.0
         </span>
       </div>
 
@@ -1206,6 +1506,7 @@
           <button id="btnViewCert" onclick="setViewMode('certificates', true)" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition text-slate-300 hover:text-white hover:bg-white/5 cursor-pointer inline-flex items-center gap-1.5">
             <i class="fa-solid fa-award"></i>
             <span>Certificados</span>
+            <i id="certTabLockIcon" class="fa-solid fa-lock text-[10px] opacity-80"></i>
           </button>
           <button id="btnViewPresentation" onclick="setViewMode('presentation', true)" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition text-slate-300 hover:text-white hover:bg-white/5 cursor-pointer inline-flex items-center gap-1.5">
             <i class="fa-solid fa-person-chalkboard"></i>
@@ -1375,7 +1676,21 @@
 
     <!-- SEÇÃO: GERADOR DE CERTIFICADOS (A4 HORIZONTAL) -->
     <section id="certificatesSection" class="hidden space-y-6 scroll-mt-32">
-      <div class="glass-panel rounded-2xl p-5 sm:p-6 border-t-4 border-caena-gold">
+      <!-- Tela de bloqueio exibida quando o Modo Professor está desativado -->
+      <div id="certLockedNotice" class="glass-panel rounded-2xl p-8 sm:p-10 text-center border-t-4 border-caena-gold space-y-4">
+        <div class="w-16 h-16 rounded-2xl bg-caena-gold/15 border border-caena-gold/35 text-caena-gold flex items-center justify-center text-3xl mx-auto">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+        <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Certificados Restritos ao Modo Professor</h3>
+        <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto">
+          A emissão, pré-visualização e exportação de certificados em PDF são exclusivas para professores. Ative o Modo Professor para acessar esta ferramenta.
+        </p>
+        <button type="button" onclick="toggleAdminMode()" class="gradient-tech hover:opacity-95 text-slate-950 font-display font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg shadow-caena-orange/25 inline-flex items-center gap-2 transition cursor-pointer">
+          <i class="fa-solid fa-unlock"></i> Ativar Modo Professor
+        </button>
+      </div>
+
+      <div id="certWorkspaceContent" class="hidden glass-panel rounded-2xl p-5 sm:p-6 border-t-4 border-caena-gold">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/10">
           <div>
             <div class="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase text-caena-gold bg-caena-gold/15 border border-caena-gold/30 px-2.5 py-0.5 rounded-full mb-1.5">
@@ -1662,7 +1977,7 @@
 
             <button type="button" onclick="toggleObrAwardsPanel()" class="px-3.5 py-2 rounded-xl bg-caena-gold/15 hover:bg-caena-gold/25 border border-caena-gold/40 text-caena-gold text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
               <i class="fa-solid fa-trophy"></i>
-              <span>Prêmios OBR</span>
+              <span>Prêmios & Destaques</span>
               <span id="obrAssignedCountBadge" class="px-1.5 py-0.5 rounded-full bg-caena-gold/25 font-mono text-[10px]">0/6</span>
             </button>
 
@@ -1693,6 +2008,66 @@
             </div>
           </div>
           <div id="obrAwardsConfigGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+
+          <!-- Configuração: Premiação de Alunos Destaques -->
+          <div class="pt-4 border-t border-white/10 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h4 class="font-display font-bold text-base text-white flex items-center gap-2">
+                  <i class="fa-solid fa-star text-caena-gold"></i> Premiação de Alunos Destaques
+                  <span id="highlightCountBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-caena-gold/20 border border-caena-gold/40 text-caena-gold">0</span>
+                </h4>
+                <p class="text-[11px] text-slate-400 mt-0.5">Adicione os estudantes homenageados (até 6 por slide). Eles são salvos na nuvem e respeitam o Modo Suspense.</p>
+              </div>
+            </div>
+
+            <form id="highlightStudentForm" onsubmit="addOrUpdateHighlightStudent(event)" class="grid grid-cols-1 md:grid-cols-12 gap-2.5 bg-caena-bg/60 border border-white/10 rounded-xl p-3">
+              <input type="hidden" id="highlightEditingId" value="" />
+              <div class="md:col-span-4">
+                <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Nome do(a) estudante *</label>
+                <input type="text" id="highlightNameInput" list="highlightStudentDatalist" required placeholder="Ex: Nome do(a) aluno(a)" class="w-full rounded-lg bg-caena-surface border border-caena-border px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-caena-gold disabled:opacity-60 disabled:cursor-not-allowed" />
+                <datalist id="highlightStudentDatalist"></datalist>
+              </div>
+              <div class="md:col-span-3">
+                <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Categoria / Título</label>
+                <input type="text" id="highlightCategoryInput" list="highlightCategoryDatalist" placeholder="Ex: Aluno(a) Destaque" class="w-full rounded-lg bg-caena-surface border border-caena-border px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-caena-gold disabled:opacity-60 disabled:cursor-not-allowed" />
+                <datalist id="highlightCategoryDatalist">
+                  <option value="Aluno(a) Destaque"></option>
+                  <option value="Destaque em Programação"></option>
+                  <option value="Destaque em Hardware"></option>
+                  <option value="Espírito Colaborativo"></option>
+                  <option value="Dedicação & Frequência"></option>
+                  <option value="Liderança & Protagonismo"></option>
+                  <option value="Criatividade & Maker"></option>
+                </datalist>
+              </div>
+              <div class="md:col-span-3">
+                <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Motivo curto (opcional)</label>
+                <input type="text" id="highlightNoteInput" placeholder="Ex: Ajudou as equipes na montagem" class="w-full rounded-lg bg-caena-surface border border-caena-border px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-caena-gold disabled:opacity-60 disabled:cursor-not-allowed" />
+              </div>
+              <div class="md:col-span-2 flex items-end gap-1.5">
+                <button type="submit" id="btnSaveHighlightStudent" class="flex-1 gradient-tech hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 font-bold py-2 px-3 rounded-lg text-xs transition cursor-pointer">
+                  <i class="fa-solid fa-plus mr-1"></i>Adicionar
+                </button>
+                <button type="button" id="btnCancelHighlightEdit" onclick="clearHighlightForm()" title="Cancelar edição" class="hidden px-2.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 text-xs transition cursor-pointer">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+            </form>
+
+            <div id="highlightStudentsConfigList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <!-- Configuração: Autoria da Frase no Slide de Agradecimentos -->
+          <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-end gap-3">
+            <div class="flex-1">
+              <label for="presQuoteAuthorInput" class="block text-[11px] font-mono uppercase text-caena-gold font-bold mb-1">
+                <i class="fa-solid fa-quote-left mr-1"></i> Autoria da frase “Boas ideias mudam o mundo para sempre.”
+              </label>
+              <input type="text" id="presQuoteAuthorInput" onchange="handleQuoteAuthorChange(this.value)" onblur="handleQuoteAuthorChange(this.value)" placeholder="Ex: Autor desconhecido" class="w-full rounded-lg bg-caena-bg border border-caena-border px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-caena-gold disabled:opacity-60 disabled:cursor-not-allowed" />
+            </div>
+            <p class="text-[11px] text-slate-400 sm:max-w-xs pb-1">Exibido no slide de <strong>Agradecimentos</strong> (editável no Modo Professor).</p>
+          </div>
         </div>
 
         <!-- Palco da Apresentação (Alvo do Modo Tela Cheia) -->
@@ -1928,6 +2303,9 @@
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" onclick="openShopProductModal()" class="admin-only hidden gradient-tech hover:opacity-95 text-slate-950 font-display font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 shadow-lg transition cursor-pointer">
               <i class="fa-solid fa-plus-circle"></i> Novo Produto
+            </button>
+            <button type="button" onclick="importPhotoCatalogProducts()" class="admin-only hidden px-3.5 py-2 rounded-xl bg-caena-gold/15 hover:bg-caena-gold/30 border border-caena-gold/40 text-caena-gold font-bold text-xs flex items-center gap-1.5 transition cursor-pointer" title="Adiciona à vitrine os 8 produtos identificados nas fotos (sem duplicar itens já existentes)">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Importar Catálogo (8)
             </button>
             <button type="button" onclick="openShopImportModal()" class="admin-only hidden px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 text-sky-200 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer">
               <i class="fa-solid fa-file-import"></i> Importar Pontos
@@ -2316,7 +2694,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
       <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full gradient-tech"></span><span class="font-display font-bold text-white">Inclusão Tech 2026.2 • CAENA</span></div>
       <div class="flex items-center gap-4">
-        <span class="text-caena-gold font-mono font-bold">v1.29.4</span>
+        <span class="text-caena-gold font-mono font-bold">v1.30.0</span>
         <span class="hidden sm:inline">•</span>
         <span>Gestão de Projetos Finais de Robótica</span>
       </div>
@@ -2505,23 +2883,61 @@
           <label class="block text-xs font-mono text-slate-300 mb-1">Descrição curta (opcional)</label>
           <input type="text" id="modalShopProductDesc" placeholder="Detalhes, cor, tamanho..." class="w-full rounded-xl bg-caena-bg border border-caena-border px-3.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-400" />
         </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-mono text-slate-300 mb-1">Ícone do Produto</label>
+            <select id="modalShopProductIcon" onchange="previewShopProductImage()" class="w-full rounded-xl bg-caena-bg border border-caena-border px-3 py-2 text-xs text-white focus:outline-none focus:border-caena-gold cursor-pointer">
+              <option value="fa-solid fa-gift">🎁 Presente / Geral</option>
+              <option value="fa-solid fa-socks">🧦 Meias</option>
+              <option value="fa-solid fa-volume-high">🔊 Caixinha de Som</option>
+              <option value="fa-solid fa-headphones">🎧 Fone de Ouvido</option>
+              <option value="fa-solid fa-headphones-simple">🎧 Fone Sem Fio</option>
+              <option value="fa-solid fa-bullseye">🎯 Laser</option>
+              <option value="fa-brands fa-usb">🔌 Cabo USB</option>
+              <option value="fa-solid fa-plug-circle-bolt">⚡ Cabo Reforçado</option>
+              <option value="fa-solid fa-microchip">💻 Eletrônica / Arduino</option>
+              <option value="fa-solid fa-robot">🤖 Robótica</option>
+              <option value="fa-solid fa-gamepad">🎮 Gamer</option>
+              <option value="fa-solid fa-star">⭐ Especial</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-slate-300 mb-1">Cor do Ícone</label>
+            <select id="modalShopProductColor" onchange="previewShopProductImage()" class="w-full rounded-xl bg-caena-bg border border-caena-border px-3 py-2 text-xs text-white focus:outline-none focus:border-caena-gold cursor-pointer">
+              <option value="emerald">Esmeralda</option>
+              <option value="orange">Laranja</option>
+              <option value="gold">Dourado</option>
+              <option value="sky">Azul</option>
+              <option value="indigo">Índigo</option>
+              <option value="rose">Vermelho / Rosa</option>
+              <option value="purple">Roxo</option>
+              <option value="amber">Âmbar</option>
+            </select>
+          </div>
+        </div>
         <div class="bg-caena-bg/70 border border-white/10 rounded-xl p-3.5 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <label class="text-xs font-mono uppercase text-caena-gold font-bold"><i class="fa-solid fa-camera mr-1"></i> Foto do Produto</label>
+            <label class="text-xs font-mono uppercase text-caena-gold font-bold"><i class="fa-solid fa-camera mr-1"></i> Foto do Produto (opcional)</label>
             <div class="flex items-center gap-1.5">
-              <label class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 text-[11px] font-bold cursor-pointer transition">
+              <label class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 text-[10px] font-bold cursor-pointer transition">
                 <i class="fa-solid fa-upload mr-1"></i> Enviar Foto
                 <input type="file" accept="image/*" class="hidden" onchange="handleShopProductImageUpload(this)" />
               </label>
-              <button type="button" onclick="removeShopProductImage()" class="px-2 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/30 text-red-300 text-[11px] cursor-pointer" title="Remover foto"><i class="fa-solid fa-xmark"></i></button>
+              <button type="button" onclick="removeShopProductImage()" title="Usar ícone em vez de foto" class="px-2 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/30 border border-red-400/35 text-red-300 text-[10px] font-bold transition cursor-pointer">
+                <i class="fa-solid fa-xmark"></i> Remover
+              </button>
             </div>
           </div>
-          <input type="url" id="modalShopProductImageUrl" oninput="previewShopProductImage()" placeholder="Ou cole a URL da foto (.jpg, .png, Google Drive)..." class="w-full rounded-lg bg-caena-surface border border-caena-border px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-400" />
-          <div class="w-full h-36 rounded-lg bg-black/40 border border-white/10 overflow-hidden flex items-center justify-center">
-            <img id="modalShopProductPreview" src="" alt="Prévia do produto" class="w-full h-full object-contain hidden" />
-            <span id="modalShopProductPreviewEmpty" class="text-xs text-slate-500 font-mono">Sem foto selecionada</span>
+
+          <input type="url" id="modalShopProductImageUrl" oninput="previewShopProductImage()" placeholder="Ou cole o link direto da foto (.jpg/.png/Google Drive) — deixe vazio para usar o ícone" class="w-full rounded-lg bg-caena-surface border border-caena-border px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-caena-gold" />
+
+          <div class="w-full h-36 rounded-xl bg-caena-surface/60 border border-dashed border-white/15 flex items-center justify-center overflow-hidden p-2">
+            <img id="modalShopProductPreview" src="" alt="Prévia do produto" referrerpolicy="no-referrer" class="hidden max-h-full max-w-full object-contain rounded-lg" />
+            <div id="modalShopProductPreviewEmpty" class="flex items-center justify-center"></div>
           </div>
+          <p class="text-[10px] text-slate-400">Sem foto informada, a vitrine e o caixa exibem o ícone e a cor selecionados acima.</p>
         </div>
+
         <div class="flex justify-end gap-3 pt-4 border-t border-white/10">
           <button type="button" onclick="closeShopProductModal()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-slate-300 cursor-pointer">Cancelar</button>
           <button type="submit" class="gradient-tech text-slate-950 font-bold px-6 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">Salvar Produto</button>
@@ -2530,13 +2946,13 @@
     </div>
   </div>
 
-  <!-- MODAL CADASTRO / EDIÇÃO DE ALUNO NA LOJA -->
-  <div id="shopStudentModal" onclick="if(event.target === this) closeShopStudentModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="glass-panel rounded-2xl max-w-md w-full p-6 border border-caena-gold/50 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+  <!-- MODAL CADASTRO / EDIÇÃO DE ALUNO NA LOJA (MODO PROFESSOR) -->
+  <div id="shopStudentModal" onclick="if(event.target === this) closeShopStudentModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto">
+    <div class="glass-panel rounded-2xl max-w-md w-full p-6 border border-caena-gold/50 shadow-2xl my-8">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
         <div>
-          <span class="text-[11px] font-mono uppercase text-caena-gold">Carteira de Pontos</span>
-          <h3 id="shopStudentModalTitle" class="font-display text-lg font-bold text-white">Adicionar Aluno</h3>
+          <span class="text-[11px] font-mono uppercase text-caena-gold">Pontos da Loja • Modo Professor</span>
+          <h3 id="shopStudentModalTitle" class="font-display text-xl font-bold text-white">Adicionar Aluno</h3>
         </div>
         <button type="button" onclick="closeShopStudentModal()" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
       </div>
@@ -2778,7 +3194,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     // =========================================================================
     // CONFIGURAÇÃO DO FIREBASE (MESMO BANCO PARA PRESERVAR TODOS OS DADOS)
@@ -2800,6 +3216,115 @@
     const DEFAULT_IMAGE_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='225'%3E%3Crect width='100%25' height='100%25' fill='%23131F42'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='13' fill='%2394A3B8'%3ESem imagem do prot%C3%B3tipo%3C/text%3E%3C/svg%3E";
     const DEFAULT_PRODUCT_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260'%3E%3Crect width='100%25' height='100%25' fill='%23131F42'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%2394A3B8'%3ESem foto do produto%3C/text%3E%3C/svg%3E";
 
+    // Paleta de estilos dos cartões com ícone da Loja
+    const SHOP_ICON_THEMES = {
+      emerald: { bg: 'linear-gradient(135deg, rgba(16,185,129,0.22), rgba(5,150,105,0.08))', border: 'rgba(52,211,153,0.45)', icon: '#6EE7B7', ring: 'rgba(16,185,129,0.28)' },
+      orange:  { bg: 'linear-gradient(135deg, rgba(255,84,0,0.26), rgba(255,184,0,0.09))',  border: 'rgba(255,138,76,0.45)', icon: '#FDBA74', ring: 'rgba(255,84,0,0.3)' },
+      gold:    { bg: 'linear-gradient(135deg, rgba(255,184,0,0.25), rgba(217,119,6,0.09))', border: 'rgba(252,211,77,0.45)', icon: '#FDE047', ring: 'rgba(255,184,0,0.28)' },
+      sky:     { bg: 'linear-gradient(135deg, rgba(56,189,248,0.24), rgba(2,132,199,0.09))', border: 'rgba(125,211,252,0.45)', icon: '#7DD3FC', ring: 'rgba(56,189,248,0.28)' },
+      indigo:  { bg: 'linear-gradient(135deg, rgba(129,140,248,0.24), rgba(79,70,229,0.1))', border: 'rgba(165,180,252,0.45)', icon: '#C7D2FE', ring: 'rgba(129,140,248,0.28)' },
+      rose:    { bg: 'linear-gradient(135deg, rgba(244,63,94,0.24), rgba(190,18,60,0.1))',  border: 'rgba(253,164,175,0.45)', icon: '#FDA4AF', ring: 'rgba(244,63,94,0.28)' },
+      purple:  { bg: 'linear-gradient(135deg, rgba(168,85,247,0.26), rgba(126,34,206,0.1))', border: 'rgba(216,180,254,0.45)', icon: '#E9D5FF', ring: 'rgba(168,85,247,0.3)' },
+      amber:   { bg: 'linear-gradient(135deg, rgba(245,158,11,0.24), rgba(180,83,9,0.1))',  border: 'rgba(252,211,77,0.45)', icon: '#FCD34D', ring: 'rgba(245,158,11,0.28)' }
+    };
+
+    // Catálogo inicial importado das fotos da mesa (ícones em vez de imagens)
+    const INITIAL_SHOP_PRODUCTS = [
+      {
+        id: 'prod-meias-20',
+        name: 'Meias (Par)',
+        price: 20,
+        stock: 8,
+        description: 'Par de meias confortável (cores sortidas)',
+        icon: 'fa-solid fa-socks',
+        iconBadge: '',
+        color: 'indigo',
+        imageUrl: ''
+      },
+      {
+        id: 'prod-caixa-som-bt',
+        name: 'Caixinha de Som Bluetooth',
+        price: 50,
+        stock: 3,
+        description: 'Mini caixa de som Bluetooth 20W',
+        icon: 'fa-solid fa-volume-high',
+        iconBadge: 'fa-brands fa-bluetooth-b',
+        color: 'orange',
+        imageUrl: ''
+      },
+      {
+        id: 'prod-fone-fio',
+        name: 'Fone de Ouvido com Fio',
+        price: 25,
+        stock: 10,
+        description: 'Fone intra-auricular com fio (modelos e cores sortidas)',
+        icon: 'fa-solid fa-headphones',
+        iconBadge: '',
+        color: 'sky',
+        imageUrl: ''
+      },
+      {
+        id: 'prod-fone-sem-fio-tela',
+        name: 'Fone de Ouvido Sem Fio (com telinha)',
+        price: 40,
+        stock: 5,
+        description: 'Fone Bluetooth TWS (E6S) com visor digital de bateria',
+        icon: 'fa-solid fa-headphones-simple',
+        iconBadge: 'fa-solid fa-display',
+        color: 'rose',
+        imageUrl: ''
+      },
+      {
+        id: 'prod-fone-sem-fio-sem-tela',
+        name: 'Fone de Ouvido Sem Fio (sem telinha)',
+        price: 35,
+        stock: 6,
+        description: 'Fone Bluetooth TWS (AirDots) compacto sem visor',
+        icon: 'fa-solid fa-headphones-simple',
+        iconBadge: 'fa-brands fa-bluetooth-b',
+        color: 'gold',
+        imageUrl: ''
+      },
+      {
+        id: 'prod-laser',
+        name: 'Laser',
+        price: 30,
+        stock: 6,
+        description: 'Chaveiro apontador laser (cores sortidas)',
+        icon: 'fa-solid fa-bullseye',
+        iconBadge: '',
+        color: 'purple',
+        imageUrl: ''
+      },
+      {
+        id: 'prod-cabo-usb-comum',
+        name: 'Cabo USB Comum',
+        price: 15,
+        stock: 10,
+        description: 'Cabo de carregamento USB padrão (embalagem TY)',
+        icon: 'fa-brands fa-usb',
+        iconBadge: '',
+        color: 'emerald',
+        imageUrl: ''
+      },
+      {
+        id: 'prod-cabo-usb-reforcado',
+        name: 'Cabo USB Reforçado',
+        price: 30,
+        stock: 2,
+        description: 'Cabo turbo reforçado 20W (1 metro)',
+        icon: 'fa-solid fa-plug-circle-bolt',
+        iconBadge: 'fa-solid fa-shield-halved',
+        color: 'amber',
+        imageUrl: ''
+      }
+    ];
+
+    // Controle de versão da importação para gravar/mesclar os 8 produtos automaticamente uma vez
+    const SHOP_CATALOG_SEED_VERSION = 'catalogo_fotos_v2';
+    const SHOP_CATALOG_STORAGE_KEY = 'caena_shop_catalog_seed_version';
+
+    // Lista padrão de componentes para os formulários de equipe e semestres passados
     const AVAILABLE_COMPONENTS = [
       'Arduino Uno / Nano',
       'Sensor Ultrassônico HC-SR04',
@@ -2812,6 +3337,7 @@
       'Ecodesign (Papelão/Sucata)'
     ];
 
+    // 3 pilares oficiais com as 12 etapas de desenvolvimento dos projetos
     const OFFICIAL_PILLARS = [
       {
         id: 'ideacao',
@@ -2940,7 +3466,9 @@
       teams: [],
       pastProjects: [],
       obrAwards: {},
-      shopProducts: [],
+      highlightStudents: [],
+      quoteAuthor: 'Autor desconhecido',
+      shopProducts: INITIAL_SHOP_PRODUCTS.map(p => ({ ...p })),
       shopStudents: [],
       shopSales: [],
       selectedTeamId: null,
@@ -2956,18 +3484,19 @@
       certThemeMode: 'dark',
       presentationSlideIndex: 0,
       presentationSuspense: false,
-      revealedAwards: {}
+      revealedAwards: {},
+      revealedHighlights: {}
     };
     window.state = state;
 
     let isUserTyping = false;
     let pendingRender = false;
     let isInitialLoad = true;
-    let hasShownDeadlineNotice = false;
     let confirmCallback = null;
     let notesDebounceTimers = {};
     let shopProductUploadedDataUrl = '';
-
+    let isSeedingShopCatalog = false;
+    let shopSeedWriteFailed = false;
     // Evita re-renderização abrupta enquanto o usuário digita
     const isTypingField = (el) => {
       if (!el || !['TEXTAREA', 'INPUT', 'SELECT'].includes(el.tagName)) return false;
@@ -3136,12 +3665,9 @@
       if (loader && !loader.dataset.hidden) {
         loader.dataset.hidden = 'true';
         loader.style.opacity = '0';
+        // Remove apenas a tela de carregamento, sem abrir o aviso de prazo automaticamente
         setTimeout(() => {
           if (loader.parentNode) loader.remove();
-          if (!hasShownDeadlineNotice) {
-            hasShownDeadlineNotice = true;
-            window.openDeadlineNoticeModal();
-          }
         }, 350);
       }
     }
@@ -3170,10 +3696,17 @@
       });
     }
 
-    function saveShopProductsState() {
-      set(ref(db, 'projetos_caena/loja_produtos'), state.shopProducts).catch((err) => {
-        console.error('Erro ao salvar produtos da loja:', err);
-        window.showToast('Erro ao salvar produtos na nuvem.', 'error');
+    function saveHighlightStudentsState() {
+      set(ref(db, 'projetos_caena/alunos_destaques'), state.highlightStudents).catch((err) => {
+        console.error('Erro ao salvar alunos destaques no Firebase:', err);
+        window.showToast('Erro de conexão ao salvar alunos destaques.', 'error');
+      });
+    }
+
+    function saveQuoteAuthorState() {
+      set(ref(db, 'projetos_caena/apresentacao_meta/quoteAuthor'), state.quoteAuthor).catch((err) => {
+        console.error('Erro ao salvar autoria da frase no Firebase:', err);
+        window.showToast('Erro de conexão ao salvar a autoria da frase.', 'error');
       });
     }
 
@@ -3252,19 +3785,165 @@
       }
     }, (err) => console.error('Erro Firebase (prêmios OBR):', err));
 
-    onValue(ref(db, 'projetos_caena/loja_produtos'), (snapshot) => {
+    onValue(ref(db, 'projetos_caena/alunos_destaques'), (snapshot) => {
       try {
         const data = snapshot.val();
         const raw = data ? (Array.isArray(data) ? data : Object.values(data)) : [];
-        state.shopProducts = raw.filter(Boolean);
+        state.highlightStudents = raw.filter(item => item && String(item.name || '').trim() !== '');
         if (!isInitialLoad) {
           if (isUserTyping) pendingRender = true;
           else renderAll();
         }
       } catch (err) {
-        console.error('Erro ao carregar produtos da loja:', err);
+        console.error('Erro ao carregar alunos destaques:', err);
       }
-    }, (err) => console.error('Erro Firebase (loja_produtos):', err));
+    }, (err) => console.error('Erro Firebase (alunos destaques):', err));
+
+    onValue(ref(db, 'projetos_caena/apresentacao_meta/quoteAuthor'), (snapshot) => {
+      try {
+        const val = snapshot.exists() ? String(snapshot.val() || '').trim() : '';
+        state.quoteAuthor = val || 'Autor desconhecido';
+        if (!isInitialLoad) {
+          if (isUserTyping) pendingRender = true;
+          else renderAll();
+        }
+      } catch (err) {
+        console.error('Erro ao carregar autoria da frase:', err);
+      }
+    }, (err) => console.error('Erro Firebase (autoria da frase):', err));
+
+    // Funções de persistência e importação automática do catálogo de 8 produtos
+    function saveShopProductsState() {
+      return set(ref(db, 'projetos_caena/loja_produtos'), state.shopProducts)
+        .then(() => true)
+        .catch((err) => {
+          console.error('Erro ao salvar produtos da loja:', err);
+          window.showToast('Erro ao salvar produtos da loja na nuvem.', 'error');
+          return false;
+        });
+    }
+
+    function readLocalSeedVersion() {
+      try { return localStorage.getItem(SHOP_CATALOG_STORAGE_KEY) || ''; } catch (e) { return ''; }
+    }
+
+    function writeLocalSeedVersion(ver) {
+      try { localStorage.setItem(SHOP_CATALOG_STORAGE_KEY, ver); } catch (e) {}
+    }
+
+    function mergeInitialCatalogIntoList(existingList) {
+      const list = Array.isArray(existingList) ? existingList.filter(Boolean).map(p => ({ ...p })) : [];
+      let added = 0;
+      let enriched = 0;
+
+      INITIAL_SHOP_PRODUCTS.forEach(item => {
+        const match = list.find(
+          p => p.id === item.id || normalizeText(p.name) === normalizeText(item.name)
+        );
+        if (!match) {
+          list.push({ ...item });
+          added++;
+        } else {
+          if (!match.icon) {
+            match.icon = item.icon;
+            enriched++;
+          }
+          if (match.iconBadge === undefined && item.iconBadge) {
+            match.iconBadge = item.iconBadge;
+            enriched++;
+          }
+          if (!match.color) {
+            match.color = item.color;
+            enriched++;
+          }
+        }
+      });
+
+      return { list, added, enriched };
+    }
+
+    onValue(ref(db, 'projetos_caena/loja_produtos'), async (snapshot) => {
+      try {
+        if (isSeedingShopCatalog) return;
+
+        const data = snapshot.val();
+        const raw = data ? (Array.isArray(data) ? data : Object.values(data)) : [];
+        const loaded = raw.filter(Boolean);
+
+        // Verifica se esta versão do catálogo (8 itens das fotos) já foi importada no Firebase ou neste navegador
+        let remoteSeedVersion = '';
+        try {
+          const metaSnap = await get(ref(db, 'projetos_caena/loja_meta/catalogSeedVersion'));
+          remoteSeedVersion = metaSnap.exists() ? String(metaSnap.val() || '') : '';
+        } catch (metaErr) {
+          console.warn('Não foi possível ler loja_meta/catalogSeedVersion:', metaErr);
+        }
+
+        const localSeedVersion = readLocalSeedVersion();
+        const alreadySeeded = remoteSeedVersion === SHOP_CATALOG_SEED_VERSION || localSeedVersion === SHOP_CATALOG_SEED_VERSION;
+        const missingAnyInitial = INITIAL_SHOP_PRODUCTS.some(
+          item => !loaded.some(p => p.id === item.id || normalizeText(p.name) === normalizeText(item.name))
+        );
+
+        // Se ainda não foi importado nesta versão (mesmo que já haja outros itens no banco)
+        // ou se o banco está vazio/falhou gravação anterior, mescla e garante os 8 produtos na vitrine
+        if ((!alreadySeeded && (missingAnyInitial || loaded.length === 0)) || shopSeedWriteFailed) {
+          const { list, added, enriched } = mergeInitialCatalogIntoList(loaded);
+          state.shopProducts = list;
+
+          isSeedingShopCatalog = true;
+          updateViewButtons();
+          if (state.viewMode === 'shop') renderShop();
+
+          const savedOk = await saveShopProductsState();
+          if (savedOk) {
+            shopSeedWriteFailed = false;
+            writeLocalSeedVersion(SHOP_CATALOG_SEED_VERSION);
+            try {
+              await set(ref(db, 'projetos_caena/loja_meta/catalogSeedVersion'), SHOP_CATALOG_SEED_VERSION);
+            } catch (metaWriteErr) {
+              console.warn('Não foi possível gravar loja_meta/catalogSeedVersion:', metaWriteErr);
+            }
+            if (added > 0) {
+              window.showToast(`${added} produto(s) importado(s) para a vitrine da Loja!`);
+            } else if (enriched > 0) {
+              window.showToast('Ícones do catálogo atualizados na Loja!');
+            }
+          } else {
+            // Mantém os 8 itens visíveis localmente mesmo se a nuvem recusar a gravação
+            shopSeedWriteFailed = true;
+          }
+          isSeedingShopCatalog = false;
+        } else {
+          state.shopProducts = loaded;
+        }
+
+        updateViewButtons();
+        if (!isInitialLoad) {
+          if (isUserTyping) pendingRender = true;
+          else renderAll();
+        } else if (state.viewMode === 'shop') {
+          renderShop();
+        }
+      } catch (err) {
+        isSeedingShopCatalog = false;
+        console.error('Erro ao carregar produtos da loja:', err);
+        if (state.shopProducts.length === 0) {
+          state.shopProducts = INITIAL_SHOP_PRODUCTS.map(p => ({ ...p }));
+        }
+        updateViewButtons();
+        if (state.viewMode === 'shop') renderShop();
+      }
+    }, (err) => {
+      console.error('Erro Firebase (loja_produtos):', err);
+      // Fallback: mantém o catálogo de 8 produtos visível mesmo sem resposta do Firebase
+      if (state.shopProducts.length === 0) {
+        state.shopProducts = INITIAL_SHOP_PRODUCTS.map(p => ({ ...p }));
+      }
+      updateViewButtons();
+      if (state.viewMode === 'shop') renderShop();
+      window.showToast('Não foi possível ler a nuvem da Loja; exibindo catálogo padrão.', 'error');
+    });
 
     onValue(ref(db, 'projetos_caena/loja_alunos'), (snapshot) => {
       try {
@@ -3365,6 +4044,19 @@
           ? '<i class="fa-solid fa-unlock text-emerald-400"></i> Modo Professor Ativo'
           : '<i class="fa-solid fa-lock"></i> Liberar Modo Professor';
       }
+      // Bloqueia/libera a aba Certificados exclusivamente para o Modo Professor
+      const certLocked = document.getElementById('certLockedNotice');
+      const certWorkspace = document.getElementById('certWorkspaceContent');
+      const certLockIcon = document.getElementById('certTabLockIcon');
+      if (certLocked) certLocked.classList.toggle('hidden', state.isAdmin);
+      if (certWorkspace) certWorkspace.classList.toggle('hidden', !state.isAdmin);
+      if (certLockIcon) certLockIcon.classList.toggle('hidden', state.isAdmin);
+      if (!state.isAdmin) {
+        const batchModal = document.getElementById('batchCertModal');
+        if (batchModal && !batchModal.classList.contains('hidden')) {
+          window.closeBatchCertModal();
+        }
+      }
       document.querySelectorAll('.admin-only').forEach(el => {
         el.classList.toggle('hidden', !state.isAdmin);
       });
@@ -3418,9 +4110,16 @@
         renderPresentation();
         requestAnimationFrame(scalePresentationSlide);
       } else if (mode === 'certificates') {
-        populateStudentQuickSelect();
-        updateCertificatePreview();
-        requestAnimationFrame(scaleCertificatePreview);
+        // Garante visibilidade antes de escalar o palco A4 ao desbloquear na própria aba
+        const certLocked = document.getElementById('certLockedNotice');
+        const certWorkspace = document.getElementById('certWorkspaceContent');
+        if (certLocked) certLocked.classList.toggle('hidden', state.isAdmin);
+        if (certWorkspace) certWorkspace.classList.toggle('hidden', !state.isAdmin);
+        if (state.isAdmin) {
+          populateStudentQuickSelect();
+          updateCertificatePreview();
+          requestAnimationFrame(scaleCertificatePreview);
+        }
       } else if (mode === 'past') {
         renderPastProjects();
       } else if (mode === 'shop') {
@@ -4706,6 +5405,85 @@
       return state.shopProducts.find(p => p.id === id) || null;
     }
 
+    // Renderiza a área visual do produto (foto se houver; senão ícone estilizado)
+    function renderShopProductVisual(prod, variant = 'card') {
+      const resolvedImg = normalizeImageUrl(prod && prod.imageUrl);
+      if (resolvedImg) {
+        const fallbackSvg = DEFAULT_PRODUCT_SVG.replace(/'/g, '%27');
+        if (variant === 'thumb') {
+          return `<img src="${escapeHtml(resolvedImg)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fallbackSvg}'" alt="${escapeHtml(prod.name)}" class="w-14 h-14 rounded-lg object-cover bg-black/30 shrink-0" />`;
+        }
+        return `<img src="${escapeHtml(resolvedImg)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fallbackSvg}'" alt="${escapeHtml(prod.name)}" onclick="expandShopProductImage('${escapeHtml(prod.id)}')" class="w-full h-44 object-cover cursor-zoom-in" />`;
+      }
+
+      const iconClass = (prod && prod.icon) || 'fa-solid fa-gift';
+      const badgeClass = (prod && prod.iconBadge) || '';
+      const colorKey = (prod && prod.color) || 'emerald';
+      const theme = SHOP_ICON_THEMES[colorKey] || SHOP_ICON_THEMES.emerald;
+
+      if (variant === 'thumb') {
+        return `
+          <div class="relative w-14 h-14 rounded-lg shrink-0 flex items-center justify-center" style="background:${theme.bg}; border:1px solid ${theme.border}; color:${theme.icon};">
+            <i class="${escapeHtml(iconClass)} text-2xl"></i>
+            ${badgeClass ? `<span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-caena-bg border flex items-center justify-center text-[9px]" style="border-color:${theme.border}; color:${theme.icon};"><i class="${escapeHtml(badgeClass)}"></i></span>` : ''}
+          </div>`;
+      }
+
+      return `
+        <div class="w-full h-44 flex items-center justify-center relative overflow-hidden" style="background:${theme.bg};">
+          <div class="absolute w-36 h-36 rounded-full blur-2xl opacity-45 pointer-events-none" style="background:${theme.ring};"></div>
+          <div class="relative w-24 h-24 rounded-3xl flex items-center justify-center shadow-xl" style="background:rgba(11,19,43,0.55); border:1.5px solid ${theme.border}; color:${theme.icon};">
+            <i class="${escapeHtml(iconClass)} text-5xl"></i>
+            ${badgeClass ? `<span class="absolute -bottom-2 -right-2 w-8 h-8 rounded-xl bg-caena-bg border-2 flex items-center justify-center text-xs shadow-lg" style="border-color:${theme.border}; color:${theme.icon};"><i class="${escapeHtml(badgeClass)}"></i></span>` : ''}
+          </div>
+        </div>`;
+    }
+
+    // Importa manualmente os 8 produtos das fotos (adiciona os faltantes ou permite restaurar os valores originais)
+    window.importPhotoCatalogProducts = () => {
+      if (!state.isAdmin) {
+        window.showToast('Ative o Modo Professor para importar o catálogo.', 'error');
+        return;
+      }
+      const { list, added, enriched } = mergeInitialCatalogIntoList(state.shopProducts);
+
+      if (added > 0 || enriched > 0) {
+        state.shopProducts = list;
+        saveShopProductsState().then((ok) => {
+          if (ok) writeLocalSeedVersion(SHOP_CATALOG_SEED_VERSION);
+        });
+        renderShop();
+        window.showToast(added > 0
+          ? `${added} produto(s) importado(s) para a vitrine!`
+          : 'Ícones do catálogo atualizados na vitrine!');
+        return;
+      }
+
+      openConfirmModal(
+        'Restaurar Catálogo das Fotos?',
+        'Os 8 produtos já estão na vitrine. Deseja restaurar nome, preço, estoque e ícone originais deles? (Outros produtos criados por você serão mantidos.)',
+        () => {
+          const updatedList = state.shopProducts.filter(Boolean).map(p => ({ ...p }));
+          INITIAL_SHOP_PRODUCTS.forEach(item => {
+            const idx = updatedList.findIndex(
+              p => p.id === item.id || normalizeText(p.name) === normalizeText(item.name)
+            );
+            if (idx >= 0) {
+              updatedList[idx] = { ...item };
+            } else {
+              updatedList.push({ ...item });
+            }
+          });
+          state.shopProducts = updatedList;
+          saveShopProductsState().then((ok) => {
+            if (ok) writeLocalSeedVersion(SHOP_CATALOG_SEED_VERSION);
+          });
+          renderShop();
+          window.showToast('Catálogo dos 8 produtos restaurado com sucesso!');
+        }
+      );
+    };
+
     function getShopStudentById(id) {
       return state.shopStudents.find(s => s.id === id) || null;
     }
@@ -4851,7 +5629,7 @@
           <div class="glass-card rounded-2xl overflow-hidden border ${outOfStock ? 'border-red-500/30 opacity-75' : 'border-white/10'} flex flex-col justify-between">
             <div>
               <div class="relative bg-caena-bg/70 border-b border-white/10">
-                <img src="${imgSrc}" referrerpolicy="no-referrer" onerror="this.src='${DEFAULT_PRODUCT_SVG}'" alt="${escapeHtml(prod.name)}" ${resolvedImg ? `onclick="expandShopProductImage('${escapeHtml(prod.id)}')"` : ''} class="w-full h-44 object-cover ${resolvedImg ? 'cursor-zoom-in' : ''}" />
+                ${renderShopProductVisual(prod, 'card')}
                 <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-caena-bg/90 backdrop-blur-sm border border-caena-gold/50 text-caena-gold font-mono text-xs font-bold shadow">
                   <i class="fa-solid fa-coins mr-1"></i>${price} pts
                 </span>
@@ -4909,7 +5687,7 @@
 
           return `
             <button type="button" onclick="addToShopCart('${escapeHtml(prod.id)}')" ${disabled ? 'disabled' : ''} class="text-left glass-card p-2.5 rounded-xl border ${inCart > 0 ? 'border-emerald-400/70 bg-emerald-950/20' : 'border-white/10'} hover:border-caena-orange/60 disabled:opacity-45 disabled:cursor-not-allowed flex items-center gap-3 transition cursor-pointer">
-              <img src="${imgSrc}" referrerpolicy="no-referrer" onerror="this.src='${DEFAULT_PRODUCT_SVG}'" alt="${escapeHtml(prod.name)}" class="w-14 h-14 rounded-lg object-cover bg-black/30 shrink-0" />
+              ${renderShopProductVisual(prod, 'thumb')}
               <div class="flex-1 min-w-0">
                 <p class="text-xs font-bold text-white truncate">${escapeHtml(prod.name)}</p>
                 <p class="text-xs font-mono font-bold text-caena-gold mt-0.5">${price} pts</p>
@@ -5276,6 +6054,10 @@
         document.getElementById('modalShopProductPrice').value = prod.price || 1;
         document.getElementById('modalShopProductStock').value = (prod.stock !== null && prod.stock !== undefined && prod.stock !== '') ? prod.stock : '';
         document.getElementById('modalShopProductDesc').value = prod.description || '';
+        const iconSel = document.getElementById('modalShopProductIcon');
+        if (iconSel) iconSel.value = prod.icon || 'fa-solid fa-gift';
+        const colorSel = document.getElementById('modalShopProductColor');
+        if (colorSel) colorSel.value = prod.color || 'emerald';
         if (prod.imageUrl && prod.imageUrl.startsWith('data:')) {
           shopProductUploadedDataUrl = prod.imageUrl;
           document.getElementById('modalShopProductImageUrl').value = '';
@@ -5286,6 +6068,10 @@
         title.textContent = 'Novo Produto da Loja';
         document.getElementById('shopProductForm').reset();
         document.getElementById('modalShopProductId').value = '';
+        const iconSel = document.getElementById('modalShopProductIcon');
+        if (iconSel) iconSel.value = 'fa-solid fa-gift';
+        const colorSel = document.getElementById('modalShopProductColor');
+        if (colorSel) colorSel.value = 'emerald';
       }
       window.previewShopProductImage();
       const modal = document.getElementById('shopProductModal');
@@ -5351,9 +6137,13 @@
         preview.classList.remove('hidden');
         empty.classList.add('hidden');
       } else {
+        const iconClass = document.getElementById('modalShopProductIcon')?.value || 'fa-solid fa-gift';
+        const colorKey = document.getElementById('modalShopProductColor')?.value || 'emerald';
+        const theme = SHOP_ICON_THEMES[colorKey] || SHOP_ICON_THEMES.emerald;
         preview.src = '';
         preview.classList.add('hidden');
         empty.classList.remove('hidden');
+        empty.innerHTML = `<div class="w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg" style="background:${theme.bg}; border:1.5px solid ${theme.border}; color:${theme.icon};"><i class="${escapeHtml(iconClass)} text-4xl"></i></div>`;
       }
     };
 
@@ -5366,6 +6156,8 @@
       const stockRaw = document.getElementById('modalShopProductStock').value.trim();
       const stock = stockRaw === '' ? null : Math.max(0, parseInt(stockRaw, 10) || 0);
       const description = document.getElementById('modalShopProductDesc').value.trim();
+      const icon = document.getElementById('modalShopProductIcon')?.value || 'fa-solid fa-gift';
+      const color = document.getElementById('modalShopProductColor')?.value || 'emerald';
       const urlInput = document.getElementById('modalShopProductImageUrl').value.trim();
       const imageUrl = shopProductUploadedDataUrl || urlInput;
 
@@ -5376,6 +6168,9 @@
           existing.price = price;
           existing.stock = stock;
           existing.description = description;
+          if (existing.icon !== icon) existing.iconBadge = '';
+          existing.icon = icon;
+          existing.color = color;
           existing.imageUrl = imageUrl;
           window.showToast('Produto atualizado!');
         }
@@ -5386,6 +6181,9 @@
           price,
           stock,
           description,
+          icon,
+          iconBadge: '',
+          color,
           imageUrl
         });
         window.showToast('Novo produto cadastrado na loja!');
@@ -5765,6 +6563,14 @@
     // =========================================================================
     // FERRAMENTA DE CERTIFICADOS (A4 HORIZONTAL + TEMA CLARO ECONÔMICO + <75%)
     // =========================================================================
+    function requireAdminForCert() {
+      if (!state.isAdmin) {
+        window.showToast('Acesso restrito ao Modo Professor.', 'error');
+        return false;
+      }
+      return true;
+    }
+
     const CERT_STORAGE_KEY = 'caena_cert_assets_v1';
     const CLASSDOJO_ATTENDANCE_STUDENTS = [];
 
@@ -5858,6 +6664,10 @@
     };
 
     window.handleCertImageUpload = (slot, inputEl) => {
+      if (!requireAdminForCert()) {
+        if (inputEl) inputEl.value = '';
+        return;
+      }
       const file = inputEl && inputEl.files && inputEl.files[0];
       if (!file) return;
       if (!file.type.startsWith('image/')) {
@@ -5876,6 +6686,7 @@
     };
 
     window.removeCertImage = (slot) => {
+      if (!requireAdminForCert()) return;
       certAssets[slot] = '';
       saveCertAssets();
       renderCertAssetSlots();
@@ -6134,11 +6945,13 @@
     }
 
     window.printCertificateA4 = () => {
+      if (!requireAdminForCert()) return;
       window.updateCertificatePreview();
       setTimeout(() => window.print(), 80);
     };
 
     window.exportCertificatePDF = async () => {
+      if (!requireAdminForCert()) return;
       if (!pdfLibsReady()) return;
       const btn = document.getElementById('btnExportCertPDF');
       const original = btn ? btn.innerHTML : '';
@@ -6164,6 +6977,7 @@
     const batchState = { selected: new Set(), running: false, cancel: false };
 
     window.openBatchCertModal = () => {
+      if (!requireAdminForCert()) return;
       if (batchState.selected.size === 0) {
         CLASSDOJO_ATTENDANCE_STUDENTS.forEach((s, i) => { if (s.freq >= 75) batchState.selected.add(i); });
       }
@@ -6235,6 +7049,7 @@
     };
 
     window.startBatchCertificateGeneration = async () => {
+      if (!requireAdminForCert()) return;
       if (batchState.running) return;
       const indices = [...batchState.selected].sort((a, b) => a - b);
       if (!indices.length) { window.showToast('Selecione ao menos um aluno.', 'error'); return; }
@@ -6262,7 +7077,7 @@
         const pdf = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
         let done = 0;
         for (const idx of indices) {
-          if (batchState.cancel) break;
+          if (batchState.cancel || !state.isAdmin) break;
           const s = CLASSDOJO_ATTENDANCE_STUDENTS[idx];
           nameInput.value = s.name;
           range.value = s.freq;
@@ -6386,6 +7201,7 @@
     function buildCoverSlide() {
       const n = state.teams.length;
       const pastN = state.pastProjects.length;
+      const hlN = state.highlightStudents.length;
       const assigned = OBR_AWARD_CATEGORIES.filter(c => getAwardTeam(c.id)).length;
       const inner = `
         <div class="ps-center">
@@ -6397,6 +7213,7 @@
             ${pastN ? `<div class="ps-stat"><b style="color:#C084FC">${pastN}</b><span>Anteriores</span></div>` : ''}
             <div class="ps-stat"><b>${OBR_AWARD_CATEGORIES.length}</b><span>Categorias</span></div>
             <div class="ps-stat"><b>${assigned}</b><span>Premiadas</span></div>
+            ${hlN ? `<div class="ps-stat"><b style="color:#34D399">${hlN}</b><span>Destaques</span></div>` : ''}
           </div>
         </div>`;
       return { id: 'cover', label: 'Abertura', html: psShell(inner, 'Abertura', '#FF5400') };
@@ -6547,7 +7364,7 @@
       const inner = `
         <div class="ps-proj">
           ${psImageBlockRaw(url, projectName, 'Projeto de semestre passado', 'Foto não cadastrada', 'Adicione a URL da foto na aba Semestres Passados.')}
-          <div class="ps-info-col">
+          <div class="ps-info-col ps-past-info">
             <div>
               <div class="ps-head-meta">
                 <span class="ps-eyebrow">Exposição ${idx + 1} de ${total}</span>
@@ -6555,14 +7372,14 @@
               </div>
               <h1 class="ps-title" style="${projectName.length > 40 ? 'font-size:27px;' : ''}">${escapeHtml(projectName)}</h1>
             </div>
-            <div class="ps-block">
+            <div class="ps-block ps-block-problem">
               <h4><i class="fa-solid fa-bullseye"></i> Problema & Impacto Vital</h4>
               ${buildProblemMarqueeHtml(problem)}
             </div>
             <div class="ps-block ps-block-purple">
-              <h4><i class="fa-solid fa-user-group"></i> Equipe Original (${members.length})</h4>
+              <h4><i class="fa-solid fa-user-group"></i> Membros</h4>
               <div class="ps-chips">
-                ${members.length ? members.map(m => `<span class="ps-chip ps-chip-purple">${escapeHtml(m)}</span>`).join('') : '<span style="font-size:14px;color:#CBD5E1;font-style:italic;">Não informado</span>'}
+                ${members.length ? members.map(m => `<span class="ps-chip ps-chip-purple">${escapeHtml(m)}</span>`).join('') : '<span style="font-size:14px;color:#94A3B8;font-style:italic;">Nenhum membro informado</span>'}
               </div>
             </div>
             ${repairers.length ? `
@@ -6578,7 +7395,7 @@
             </div>
           </div>
         </div>`;
-      return { id: `past-${proj.id}`, label: `Ant. ${idx + 1}: ${projectName}`, html: psShell(inner, `Semestre Passado ${idx + 1} / ${total}`, '#A855F7') };
+      return { id: `past-${proj.id}`, label: `Anterior: ${projectName}`, html: psShell(inner, `Exposição ${idx + 1} / ${total}`, '#A855F7') };
     }
 
     function buildAwardsIntroSlide() {
@@ -6595,7 +7412,7 @@
           <span class="ps-pill"><i class="fa-solid fa-trophy"></i> Premiação • Melhores Projetos</span>
           <h1 class="ps-h-lg" style="margin-top:12px;">Categorias inspiradas na <span class="ps-grad">OBR</span></h1>
         </div>
-        <div class="ps-cats" style="margin-top:18px;">${cards}</div>`;
+        <div class="ps-cats" style="margin-top:20px;">${cards}</div>`;
       return { id: 'awards-intro', label: 'Premiação OBR', html: psShell(inner, 'Premiação', '#FFB800') };
     }
 
@@ -6608,7 +7425,7 @@
         right = `
           <div class="ps-winner">
             <div class="ps-winner-tag"><i class="fa-solid fa-medal"></i> Vencedor</div>
-            <div class="ps-mystery"><i class="fa-solid fa-hourglass-half" style="font-size:54px;"></i><div style="font-size:20px;">Vencedor ainda não definido</div><small style="font-size:14px;color:#94A3B8;">Defina em “Prêmios OBR” (Modo Professor).</small></div>
+            <div class="ps-mystery"><i class="fa-solid fa-hourglass-half" style="font-size:54px;"></i><div style="font-size:20px;">Vencedor ainda não definido</div><small style="font-size:13px;color:#64748B;">Defina em “Prêmios & Destaques” (Modo Professor).</small></div>
           </div>`;
       } else if (!visible) {
         right = `
@@ -6635,7 +7452,7 @@
             <div class="ps-trophy" style="background:${cat.badgeBg}; border-color:${cat.badgeBorder}; color:${cat.textColor};"><i class="fa-solid ${cat.icon}"></i></div>
             <p class="ps-award-sub">Prêmio ${idx + 1} de ${OBR_AWARD_CATEGORIES.length}</p>
             <h1 class="ps-award-title" style="color:${cat.textColor};">${escapeHtml(cat.title)}</h1>
-            <p class="ps-award-sub" style="color:#E2E8F0;">${escapeHtml(cat.subtitle)}</p>
+            <p class="ps-award-sub" style="color:#CBD5E1;">${escapeHtml(cat.subtitle)}</p>
             <p class="ps-award-desc">${escapeHtml(cat.description)}</p>
           </div>
           ${right}
@@ -6648,7 +7465,7 @@
         const team = getAwardTeam(cat.id);
         const visible = isAwardVisible(cat.id);
         let win;
-        if (!team) win = `<div class="ps-cat-win" style="color:#94A3B8;font-weight:500;">Sem vencedor definido</div>`;
+        if (!team) win = `<div class="ps-cat-win" style="color:#64748B;font-weight:500;">Sem vencedor definido</div>`;
         else if (!visible) win = `<div class="ps-cat-win" style="color:${cat.textColor};">? ? ?<small>Aguardando revelação</small></div>`;
         else win = `<div class="ps-cat-win">${escapeHtml(team.projectName || getTeamName(team))}<small>${escapeHtml(getTeamName(team))}</small></div>`;
         return `
@@ -6665,17 +7482,93 @@
           <span class="ps-pill"><i class="fa-solid fa-trophy"></i> Quadro de Premiação</span>
           <h1 class="ps-h-lg" style="margin-top:12px;">Parabéns a <span class="ps-grad">todas as equipes!</span></h1>
         </div>
-        <div class="ps-cats" style="margin-top:18px;">${cards}</div>`;
-      return { id: 'summary', label: 'Quadro de Premiação', html: psShell(inner, 'Premiação Final', '#FFB800') };
+        <div class="ps-cats" style="margin-top:20px;">${cards}</div>`;
+      return { id: 'summary', label: 'Quadro de Premiação', html: psShell(inner, 'Encerramento', '#FFB800') };
+    }
+
+    function buildHighlightStudentsSlides() {
+      const list = state.highlightStudents || [];
+      const perSlide = 6;
+
+      if (list.length === 0) {
+        const inner = `
+          <div class="ps-hl-header">
+            <span class="ps-pill"><i class="fa-solid fa-star"></i> Premiação Especial</span>
+            <h1 class="ps-h-lg">Alunos <span class="ps-grad">Destaques</span></h1>
+          </div>
+          <div class="ps-hl-empty">
+            <i class="fa-solid fa-user-graduate" style="font-size:60px; color:#FFB800;"></i>
+            <div style="font-size:24px; font-weight:700; color:#FFFFFF;">Nenhum aluno destaque cadastrado ainda</div>
+            <small style="font-size:16px; color:#CBD5E1; max-width:560px;">Ative o Modo Professor e adicione os estudantes homenageados no painel “Prêmios & Destaques”.</small>
+          </div>`;
+        return [{ id: 'highlights-empty', label: 'Alunos Destaques', html: psShell(inner, 'Alunos Destaques', '#FFB800') }];
+      }
+
+      const totalPages = Math.ceil(list.length / perSlide);
+      const slides = [];
+
+      for (let page = 0; page < totalPages; page++) {
+        const chunk = list.slice(page * perSlide, (page + 1) * perSlide);
+        const count = chunk.length;
+        const colsClass = count === 1 ? 'ps-hl-cols-1' : (count === 2 || count === 4 ? 'ps-hl-cols-2' : 'ps-hl-cols-3');
+        const rowsClass = count >= 4 ? 'ps-hl-rows-2' : '';
+        const hasHidden = !!state.presentationSuspense && chunk.some(item => !state.revealedHighlights[item.id]);
+        const idsJson = escapeHtml(JSON.stringify(chunk.map(item => item.id)));
+
+        const cardsHtml = chunk.map(item => {
+          const visible = !state.presentationSuspense || !!state.revealedHighlights[item.id];
+          const category = (item.category || '').trim() || 'Aluno(a) Destaque';
+          const note = (item.note || '').trim();
+          const cardCls = `ps-hl-card${count === 1 ? ' ps-hl-single' : ''}`;
+
+          if (!visible) {
+            return `
+              <div class="${cardCls}">
+                <span class="ps-hl-cat"><i class="fa-solid fa-medal"></i> ${escapeHtml(category)}</span>
+                <div class="ps-hl-mystery-q">?</div>
+                <button type="button" class="ps-reveal" style="padding:10px 22px; font-size:15px;" onclick="revealHighlight('${escapeHtml(item.id)}')">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Revelar
+                </button>
+              </div>`;
+          }
+
+          return `
+            <div class="${cardCls}">
+              <div class="ps-hl-ico"><i class="fa-solid fa-star"></i></div>
+              <span class="ps-hl-cat"><i class="fa-solid fa-medal"></i> ${escapeHtml(category)}</span>
+              <h2 class="ps-hl-name">${escapeHtml(item.name)}</h2>
+              ${note ? `<p class="ps-hl-note">${escapeHtml(note)}</p>` : ''}
+            </div>`;
+        }).join('');
+
+        const suffix = totalPages > 1 ? ` (${page + 1}/${totalPages})` : '';
+        const inner = `
+          <div class="ps-hl-header">
+            <span class="ps-pill"><i class="fa-solid fa-star"></i> Premiação Especial${suffix}</span>
+            <h1 class="ps-h-lg">Alunos <span class="ps-grad">Destaques</span></h1>
+            ${hasHidden ? `<div class="ps-hl-actions"><button type="button" class="ps-btn-reveal-all" onclick="revealAllHighlights(${idsJson})"><i class="fa-solid fa-wand-magic-sparkles"></i> Revelar todos deste slide</button></div>` : ''}
+          </div>
+          <div class="ps-highlights-grid ${colsClass} ${rowsClass}">${cardsHtml}</div>`;
+
+        slides.push({
+          id: `highlights-${page + 1}`,
+          label: `Alunos Destaques${suffix}`,
+          html: psShell(inner, `Destaques${suffix}`, '#FFB800')
+        });
+      }
+
+      return slides;
     }
 
     function buildThanksSlide() {
+      const author = (state.quoteAuthor || '').trim() || 'Autor desconhecido';
       const inner = `
-        <div class="ps-center" style="justify-content:flex-start; padding-top:10px; gap:14px;">
-          <div class="ps-thanks-hero"><i class="fa-solid fa-heart"></i></div>
+        <div class="ps-center" style="justify-content:flex-start; padding-top:8px; gap:14px;">
+          <div class="ps-thanks-hero" style="width:88px; height:88px; font-size:40px;"><i class="fa-solid fa-heart"></i></div>
           <h1 class="ps-h-lg">Muito <span class="ps-grad">Obrigado!</span></h1>
           <div class="ps-thanks-quote">
-            “A tecnologia ganha sentido de verdade quando transforma vidas e fortalece a nossa comunidade.”
+            <span>“Boas ideias mudam o mundo para sempre.”</span>
+            <cite class="ps-quote-author" style="font-style:normal;">— ${escapeHtml(author)}</cite>
           </div>
           <div class="ps-thanks-grid">
             <div class="ps-thanks-card" style="border-color:rgba(255,184,0,0.4)">
@@ -6701,6 +7594,39 @@
       return { id: 'thanks', label: 'Agradecimentos', html: psShell(inner, 'Encerramento', '#FFB800') };
     }
 
+    function buildVisitAndRulesSlide() {
+      const inner = `
+        <div class="ps-hl-header" style="margin-top:8px; gap:12px;">
+          <span class="ps-pill"><i class="fa-solid fa-utensils"></i> Intervalo & Visitação</span>
+          <h1 class="ps-h-lg" style="font-size:50px;">Hora de <span class="ps-grad">Comer</span> & <span class="ps-grad">Visitar os Projetos!</span></h1>
+          <p class="ps-sub" style="font-size:23px;">Aproveitem o lanche na área externa e conheçam de perto os protótipos das equipes.</p>
+        </div>
+        <div class="ps-visit-grid">
+          <div class="ps-rule-card ps-rule-danger">
+            <span class="ps-rule-tag"><i class="fa-solid fa-triangle-exclamation"></i> Regra do Laboratório</span>
+            <div class="ps-rule-icons">
+              <div class="ps-rule-ico"><i class="fa-solid fa-ban"></i></div>
+              <div class="ps-rule-ico"><i class="fa-solid fa-utensils"></i></div>
+              <div class="ps-rule-ico"><i class="fa-solid fa-mug-hot"></i></div>
+            </div>
+            <h2 class="ps-rule-title">Não pode entrar comendo ou bebendo no laboratório!</h2>
+            <p class="ps-rule-text">Consuma alimentos e bebidas apenas fora da sala para proteger os circuitos, sensores e projetos.</p>
+          </div>
+          <div class="ps-rule-card ps-rule-clean">
+            <span class="ps-rule-tag"><i class="fa-solid fa-leaf"></i> Cuide do Espaço</span>
+            <div class="ps-rule-icons">
+              <div class="ps-rule-ico"><i class="fa-solid fa-trash-can"></i></div>
+            </div>
+            <h2 class="ps-rule-title">Jogue o lixo no lixo!</h2>
+            <p class="ps-rule-text">Ajude a manter o CAENA limpo e organizado durante toda a visitação dos projetos.</p>
+          </div>
+        </div>
+        <div class="ps-visit-footer">
+          Divirtam-se e aproveitem a Mostra Inclusão Tech 2026.2! 🤖
+        </div>`;
+      return { id: 'visit-rules', label: 'Lanche & Visitação', html: psShell(inner, 'Avisos Importantes', '#EF4444') };
+    }
+
     function buildPresentationSlides() {
       const slides = [buildCoverSlide()];
       state.teams.forEach((t, i) => slides.push(buildProjectSlide(t, i, state.teams.length)));
@@ -6711,7 +7637,9 @@
       slides.push(buildAwardsIntroSlide());
       OBR_AWARD_CATEGORIES.forEach((c, i) => slides.push(buildAwardSlide(c, i)));
       slides.push(buildSummarySlide());
+      buildHighlightStudentsSlides().forEach(s => slides.push(s));
       slides.push(buildThanksSlide());
+      slides.push(buildVisitAndRulesSlide());
       return slides;
     }
 
@@ -6722,7 +7650,7 @@
       stage.querySelectorAll('.ps-vscroll-problem').forEach(vp => {
         const copy1 = vp.querySelector('.ps-vscroll-copy:not(.ps-vscroll-copy-dup)');
         if (!copy1) return;
-        const limit = 82;
+        const limit = vp.closest('.ps-past-info') ? 205 : 145;
         const contentH = copy1.scrollHeight;
         if (contentH > limit + 4) {
           const dur = Math.max(10, contentH / 18);
@@ -6816,6 +7744,71 @@
           ? '<i class="fa-solid fa-unlock"></i> Edição liberada (clique para bloquear)'
           : '<i class="fa-solid fa-lock"></i> Liberar Edição (Prof.)';
       }
+
+      renderHighlightsConfigPanel();
+    }
+
+    function getKnownStudentNames() {
+      const set = new Set();
+      state.teams.forEach(t => {
+        if (t && t.roles) {
+          Object.values(t.roles).forEach(n => {
+            const clean = String(n || '').trim();
+            if (clean) set.add(clean);
+          });
+        }
+      });
+      state.shopStudents.forEach(s => {
+        const clean = String((s && s.name) || '').trim();
+        if (clean) set.add(clean);
+      });
+      state.pastProjects.forEach(p => {
+        parseMembersList(p && p.members).forEach(n => set.add(n));
+        parseMembersList(p && p.repairers).forEach(n => set.add(n));
+      });
+      return [...set].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    }
+
+    function renderHighlightsConfigPanel() {
+      const badge = document.getElementById('highlightCountBadge');
+      if (badge) badge.textContent = String(state.highlightStudents.length);
+
+      const dl = document.getElementById('highlightStudentDatalist');
+      if (dl) {
+        dl.innerHTML = getKnownStudentNames().map(n => `<option value="${escapeHtml(n)}"></option>`).join('');
+      }
+
+      ['highlightNameInput', 'highlightCategoryInput', 'highlightNoteInput', 'btnSaveHighlightStudent', 'presQuoteAuthorInput'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = !state.isAdmin;
+      });
+
+      const authorInput = document.getElementById('presQuoteAuthorInput');
+      if (authorInput && document.activeElement !== authorInput) {
+        authorInput.value = state.quoteAuthor || 'Autor desconhecido';
+      }
+
+      const listEl = document.getElementById('highlightStudentsConfigList');
+      if (!listEl) return;
+
+      if (state.highlightStudents.length === 0) {
+        listEl.innerHTML = `<p class="col-span-full text-[11px] text-slate-400 italic py-2">Nenhum aluno destaque adicionado ainda.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = state.highlightStudents.map(item => `
+        <div class="rounded-xl p-2.5 bg-caena-bg/80 border border-caena-gold/30 flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <span class="inline-block text-[9px] font-mono uppercase font-bold px-1.5 py-0.5 rounded bg-caena-orange/20 text-caena-gold mb-1">${escapeHtml(item.category || 'Aluno(a) Destaque')}</span>
+            <p class="text-xs font-bold text-white truncate">${escapeHtml(item.name)}</p>
+            ${item.note ? `<p class="text-[10px] text-slate-400 line-clamp-2 mt-0.5">${escapeHtml(item.note)}</p>` : ''}
+          </div>
+          ${state.isAdmin ? `
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="editHighlightStudent('${escapeHtml(item.id)}')" title="Editar" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-caena-orange text-slate-200 hover:text-slate-950 text-[10px] transition cursor-pointer"><i class="fa-solid fa-pen"></i></button>
+              <button type="button" onclick="removeHighlightStudent('${escapeHtml(item.id)}')" title="Remover" class="w-7 h-7 rounded-lg bg-red-500/15 hover:bg-red-500/35 text-red-300 text-[10px] transition cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+            </div>` : ''}
+        </div>`).join('');
     }
 
     function renderPresentation() {
@@ -6925,7 +7918,119 @@
     window.togglePresentationSuspense = (checked) => {
       state.presentationSuspense = !!checked;
       state.revealedAwards = {};
+      state.revealedHighlights = {};
       renderAll();
+    };
+
+    window.revealHighlight = (id) => {
+      state.revealedHighlights[id] = true;
+      renderAll();
+    };
+
+    window.revealAllHighlights = (ids) => {
+      if (Array.isArray(ids)) {
+        ids.forEach(id => { state.revealedHighlights[id] = true; });
+      }
+      renderAll();
+    };
+
+    window.clearHighlightForm = () => {
+      const form = document.getElementById('highlightStudentForm');
+      if (form) form.reset();
+      const editEl = document.getElementById('highlightEditingId');
+      if (editEl) editEl.value = '';
+      const saveBtn = document.getElementById('btnSaveHighlightStudent');
+      if (saveBtn) saveBtn.innerHTML = '<i class="fa-solid fa-plus mr-1"></i>Adicionar';
+      const cancelBtn = document.getElementById('btnCancelHighlightEdit');
+      if (cancelBtn) cancelBtn.classList.add('hidden');
+    };
+
+    window.editHighlightStudent = (id) => {
+      if (!state.isAdmin) {
+        window.showToast('Apenas o professor pode editar alunos destaques.', 'error');
+        return;
+      }
+      const item = state.highlightStudents.find(h => h.id === id);
+      if (!item) return;
+      document.getElementById('highlightEditingId').value = item.id;
+      document.getElementById('highlightNameInput').value = item.name || '';
+      document.getElementById('highlightCategoryInput').value = item.category || '';
+      document.getElementById('highlightNoteInput').value = item.note || '';
+      const saveBtn = document.getElementById('btnSaveHighlightStudent');
+      if (saveBtn) saveBtn.innerHTML = '<i class="fa-solid fa-check mr-1"></i>Salvar';
+      const cancelBtn = document.getElementById('btnCancelHighlightEdit');
+      if (cancelBtn) cancelBtn.classList.remove('hidden');
+      document.getElementById('highlightNameInput').focus();
+    };
+
+    window.addOrUpdateHighlightStudent = (e) => {
+      e.preventDefault();
+      if (!state.isAdmin) {
+        window.showToast('Ative o Modo Professor para gerenciar alunos destaques.', 'error');
+        return;
+      }
+      const editingId = (document.getElementById('highlightEditingId')?.value || '').trim();
+      const name = (document.getElementById('highlightNameInput')?.value || '').trim();
+      const category = (document.getElementById('highlightCategoryInput')?.value || '').trim() || 'Aluno(a) Destaque';
+      const note = (document.getElementById('highlightNoteInput')?.value || '').trim();
+
+      if (!name) {
+        window.showToast('Informe o nome do(a) estudante.', 'error');
+        return;
+      }
+
+      if (editingId) {
+        const existing = state.highlightStudents.find(h => h.id === editingId);
+        if (existing) {
+          existing.name = name;
+          existing.category = category;
+          existing.note = note;
+          window.showToast('Aluno destaque atualizado!');
+        }
+      } else {
+        state.highlightStudents.push({
+          id: 'hl-' + Date.now(),
+          name,
+          category,
+          note
+        });
+        window.showToast('Aluno destaque adicionado à apresentação!');
+      }
+
+      saveHighlightStudentsState();
+      window.clearHighlightForm();
+      renderAll();
+    };
+
+    window.removeHighlightStudent = (id) => {
+      if (!state.isAdmin) {
+        window.showToast('Apenas o professor pode remover alunos destaques.', 'error');
+        return;
+      }
+      const item = state.highlightStudents.find(h => h.id === id);
+      if (!item) return;
+      openConfirmModal(
+        'Remover Aluno Destaque?',
+        `Deseja remover "${item.name}" da premiação de alunos destaques?`,
+        () => {
+          state.highlightStudents = state.highlightStudents.filter(h => h.id !== id);
+          delete state.revealedHighlights[id];
+          saveHighlightStudentsState();
+          window.clearHighlightForm();
+          renderAll();
+          window.showToast('Aluno destaque removido.');
+        }
+      );
+    };
+
+    window.handleQuoteAuthorChange = (val) => {
+      if (!state.isAdmin) return;
+      const cleaned = String(val || '').trim() || 'Autor desconhecido';
+      if (state.quoteAuthor === cleaned) return;
+      state.quoteAuthor = cleaned;
+      saveQuoteAuthorState();
+      renderPresentation();
+      window.showToast('Autoria da frase salva!');
     };
 
     window.revealAward = (catId) => {
